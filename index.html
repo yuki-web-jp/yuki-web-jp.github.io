@@ -2,94 +2,960 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>yuki web — 小さなお店・宿のホームページ制作（松本悠生）</title>
-<meta name="description" content="小さなお店や宿のホームページを、スマホで見やすい1ページで。制作2万円（税込・月額なし）。">
+<title>YUKI WEB — 小さなお店のホームページ制作</title>
+<meta name="description" content="小さなお店・事業者のためのホームページ制作。スマホで見やすい1ページを作ります。完成したサイトをご覧いただき、ご納得いただけた場合にお支払いです。">
+<meta name="theme-color" content="#F8F3EB">
+<link rel="preload" as="image" href="img/hero/lobby-ps.webp" type="image/webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/lobby-p.webp" type="image/webp" media="(min-width:601px) and (max-resolution:1.49dppx)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/lobby-p2.webp" type="image/webp" media="(min-width:601px) and (min-resolution:1.5dppx)" fetchpriority="high">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 書体は、画面を出すのを待たせないように後から読み込む（届くまでは端末の書体で表示） -->
+<script>window.YWF = new Promise(function (r) { window.__fc = r; setTimeout(r, 5000); });</script>
+<script>/* 作り直し中の「歩いて見る版」: 2026-12-14 から標準。前の版は出さない（オーナー 12/14「消して新しいのに」） */
+(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem('yw-view')}catch(e){}d.classList.add('next');
+var lite=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
+if(s!=='simple'&&!(lite&&s!=='3d'))d.classList.add('tour','gl')})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400;500;600&family=Shippori+Mincho+B1:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all';__fc()">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&display=swap" rel="stylesheet"></noscript>
+<!-- 3D の部品（three.js）の置き場所。読み込むのは、最初の画面が出たあと -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-:root{--ink:#1d1d1b;--sub:#6b6860;--line:#e2ddd2;--bg:#f6f3ec;--card:#fff;--accent:#8a5a3b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
-.wrap{max-width:880px;margin:0 auto;padding:0 22px}
-header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
-.brand{font-size:13px;letter-spacing:.22em;color:var(--sub)}
-h1{font-size:clamp(26px,5.4vw,40px);line-height:1.45;margin:14px 0 18px;font-weight:700;letter-spacing:.02em}
-.lead{color:var(--sub);margin:0;font-size:15px}
-section{padding:48px 0;border-bottom:1px solid var(--line)}
-h2{font-size:13px;letter-spacing:.2em;color:var(--accent);margin:0 0 18px;font-weight:600}
-.price{display:flex;flex-wrap:wrap;gap:14px}
-.box{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.big{font-size:30px;font-weight:700;letter-spacing:.02em}
-.big small{font-size:14px;font-weight:500;color:var(--sub);margin-left:6px}
-.box p{margin:6px 0 0;font-size:14px;color:var(--sub)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.work{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s}
-.work:hover{transform:translateY(-3px)}
-.work img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#ddd}
-.work div{padding:14px 16px 16px}
-.work b{display:block;font-size:15px}
-.work span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:4px}
-.tag{display:inline-block;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:99px;margin-bottom:6px}
-.real{background:#1d1d1b;color:#fff}
-.concept{background:#ece6da;color:#6b6860}
-ol{margin:0;padding-left:1.3em}
-ol li{margin:6px 0}
-.note{font-size:13px;color:var(--sub)}
-.contact a{color:var(--ink)}
-footer{padding:36px 0 60px;font-size:12px;color:var(--sub)}
+/* =====================================================================
+   YUKI WEB — WARM MODERN LUXURY
+   色: アイボリー / ミルクベージュ / グレージュ・トープ / シャンパンゴールド / シルバー / チャコール / くすみブルー
+   作品を足すとき: 下の WORKS 配列（script）に1行足すだけ。画像は img/w/<id>-pc.jpg と -sp.jpg
+   ===================================================================== */
+:root{
+  --ivory:#F8F3EB;--milk:#EFE6D8;--greige:#D9CFC2;--taupe:#8E7F70;--mocha:#4A3D34;--night:#2B231E;
+  --char:#1F1B18;--char2:#2A2521;--gold:#B8975F;--gold-l:#DCC195;--silver:#C9CDD2;--blue:#7E8C97;--blue-d:#5F6C76;
+  --ink:#2A231E;--sub:#7A6B5D;--line:rgba(42,35,30,.13);
+  --serif:'Instrument Serif','Times New Roman',serif;--min:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic Medium','Yu Gothic',Meiryo,system-ui,sans-serif;--en:Inter,system-ui,sans-serif;
+  --pad:clamp(22px,6vw,96px);--ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold-l);color:var(--ink)}
+.min{font-family:var(--min);font-weight:600;letter-spacing:.04em;line-break:strict}
+.ser{font-family:var(--serif);font-weight:400;letter-spacing:0}.it{font-style:italic}
+.lab{font-family:var(--en);font-weight:500;font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.gold{color:var(--gold)}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- ボタン ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:17px 30px 16px;border-radius:99px;font-size:14px;letter-spacing:.1em;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),border-color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(101%);border-radius:inherit;transition:transform .6s var(--ease)}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn .ar{display:inline-block;transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn-dark{background:var(--ink);color:var(--ivory)}.btn-dark::before{background:var(--gold)}
+.btn-line{border:1px solid rgba(42,35,30,.35);color:var(--ink)}.btn-line::before{background:var(--ink)}.btn-line:hover{color:var(--ivory);border-color:var(--ink)}
+.btn-gold{background:linear-gradient(135deg,#E8D3A8,#C9A96E 55%,#E4CC9C);color:var(--night)}.btn-gold::before{background:var(--ivory)}
+.btn-ghost{border:1px solid rgba(240,225,200,.4);color:var(--ivory)}.btn-ghost::before{background:rgba(255,255,255,.1)}
+.tlink{position:relative;display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.12em;padding-bottom:6px}
+.tlink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .6s var(--ease)}
+.tlink:hover::after{transform:scaleX(0)}
+.tlink .ar{transition:transform .5s var(--ease)}.tlink:hover .ar{transform:translateX(6px)}
+
+/* ---------- ナビ ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:30px var(--pad);transition:background .5s,backdrop-filter .5s,padding .5s,color .5s}
+.nav.solid{background:rgba(248,243,235,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);padding-top:16px;padding-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.nav.dark{color:#fff}.nav.dark.solid{background:rgba(24,26,30,.5);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav.open{color:#fff;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.logo{font-family:var(--en);font-weight:500;font-size:13px;letter-spacing:.38em}
+.menu-btn{display:flex;align-items:center;gap:18px;font-family:var(--en);font-size:11px;font-weight:500;letter-spacing:.24em;color:inherit;background:none;border:0;cursor:pointer;padding:8px 0}
+.menu-btn .bars{position:relative;width:38px;height:12px}
+.menu-btn .bars i{position:absolute;right:0;height:1px;background:currentColor;transition:transform .6s var(--ease),width .6s var(--ease),top .6s var(--ease),opacity .4s}
+.menu-btn .bars i:nth-child(1){top:0;width:38px}.menu-btn .bars i:nth-child(2){top:5.5px;width:28px}.menu-btn .bars i:nth-child(3){top:11px;width:18px}
+.menu-btn:hover .bars i{width:38px}
+.open .menu-btn .bars i:nth-child(1){top:5.5px;transform:rotate(20deg);width:34px}.open .menu-btn .bars i:nth-child(2){opacity:0}.open .menu-btn .bars i:nth-child(3){top:5.5px;transform:rotate(-20deg);width:34px}
+/* メニュー（全画面） */
+.menu{position:fixed;inset:0;z-index:55;color:#fff;background:rgba(18,20,24,.78);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:6vw;padding:140px var(--pad) 9vh;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.menu.open{opacity:1;visibility:visible}
+.menu ol{list-style:none;counter-reset:m}
+.menu li{overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu li a{display:flex;align-items:baseline;gap:26px;padding:14px 0 12px;font-family:var(--en);font-weight:200;font-size:clamp(34px,5vw,72px);line-height:1.05;letter-spacing:-.01em;transform:translateY(105%);transition:transform .9s var(--ease),color .4s,padding .5s var(--ease)}
+.menu li a small{font-size:11px;font-weight:500;letter-spacing:.24em;color:rgba(255,255,255,.45);min-width:2.4em}
+.menu li a em{margin-left:auto;font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.5)}
+.menu li a:hover{padding-left:14px;color:var(--gold-l)}
+.menu.open li a{transform:none}
+.menu.open li:nth-child(2) a{transition-delay:.05s}.menu.open li:nth-child(3) a{transition-delay:.1s}.menu.open li:nth-child(4) a{transition-delay:.15s}.menu.open li:nth-child(5) a{transition-delay:.2s}.menu.open li:nth-child(6) a{transition-delay:.25s}
+.menu-side{display:grid;gap:22px;justify-items:start;opacity:0;transform:translateY(20px);transition:opacity .8s .25s var(--ease),transform .8s .25s var(--ease)}
+.menu.open .menu-side{opacity:1;transform:none}
+.menu-side p{font-size:13px;line-height:2;color:rgba(255,255,255,.7)}
+.menu-side .btn-gold{margin-top:6px}
+@media (max-width:860px){.menu{grid-template-columns:1fr;align-items:start;padding-top:120px;gap:44px;overflow:auto}.menu li a{gap:18px;padding:12px 0 10px}.menu li a em{display:none}}
+
+/* ---------- 入口の画面（言葉と作品を先に出す。3D は後から重なる） ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#a9b1ba linear-gradient(180deg,#c6ccd3 0%,#a9b1ba 58%,#8b949f 100%)}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--ov,1);background:
+  linear-gradient(90deg,rgba(14,20,30,.34) 0%,rgba(14,20,30,.14) 36%,rgba(14,20,30,0) 58%),
+  linear-gradient(180deg,rgba(14,20,30,0) 70%,rgba(14,20,30,.14) 100%)}
+.hero-in{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:50%;transform:translateY(calc(-54% + var(--ty,0px)));opacity:var(--ho,1);pointer-events:none;will-change:opacity,transform}
+.hero-ttl{font-family:var(--en);font-weight:200;font-size:clamp(54px,7.3vw,126px);line-height:1.05;letter-spacing:-.022em;text-shadow:0 2px 44px rgba(16,24,36,.34)}
+.hero-ttl.jp{font-family:var(--min);font-weight:600;font-size:clamp(26px,3vw,46px);line-height:1.42;letter-spacing:.05em}
+.hero-sub.jp{letter-spacing:.12em;word-break:keep-all}
+.hero-sub{margin-top:clamp(18px,2.2vw,32px);font-size:clamp(13px,1.15vw,16.5px);font-weight:500;letter-spacing:.2em;color:#fff;text-shadow:0 1px 14px rgba(10,16,26,.6)}
+.hero-note{margin-top:clamp(8px,.9vw,12px);font-size:clamp(11.5px,.95vw,13px);font-weight:500;letter-spacing:.1em;color:#fff;text-shadow:0 0 3px rgba(10,16,26,.7),0 1px 12px rgba(10,16,26,.85)}
+.scroll-c{position:absolute;z-index:3;left:var(--pad);bottom:calc(5vh + 92px);width:88px;height:88px;border-radius:50%;border:1px solid rgba(255,255,255,.65);display:grid;place-items:center;font-family:var(--en);font-size:9.5px;letter-spacing:.26em;color:#fff;transition:background .5s var(--ease),border-color .5s,color .5s;opacity:var(--ho,1)}
+.scroll-c::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:58px;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0));transform-origin:top;animation:drip 2.6s var(--ease) infinite}
+.scroll-c::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(255,255,255,.18);animation:ring 3.4s var(--ease) infinite}
+@keyframes ring{0%{transform:scale(.92);opacity:0}40%{opacity:1}100%{transform:scale(1.18);opacity:0}}
+.scroll-c:hover{background:rgba(255,255,255,.14);border-color:#fff}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* 今いる部屋（左下。スマホではロゴの下） */
+.hero-foot{position:absolute;z-index:3;left:var(--pad);bottom:5vh;display:flex;align-items:center;gap:14px;font-family:var(--en);font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.94);text-shadow:0 1px 10px rgba(6,9,14,.6)}
+.hero-foot i{width:1px;height:12px;background:rgba(255,255,255,.6)}
+.hero-foot b{font-weight:500;letter-spacing:.12em}
+.sp{display:none}
+@media (max-width:860px){
+  .sp{display:inline}.pc{display:none}
+  .hero::before{background:linear-gradient(180deg,rgba(14,20,30,.08) 0%,rgba(14,20,30,0) 30%,rgba(14,20,30,.16) 56%,rgba(14,20,30,.5) 100%)}
+  .hero-in{top:auto;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateY(var(--ty,0px))}
+  .hero-ttl{font-size:clamp(46px,14.4vw,62px)}
+  .hero-ttl.jp{font-size:clamp(20px,6.3vw,25px);white-space:nowrap}
+  .hero-sub{letter-spacing:.14em}
+  .scroll-c{display:none}
+  .hero-foot{left:22px;top:58px;bottom:auto;font-size:10.5px;gap:10px}
+}
+
+/* 業種の帯 */
+.ticker{background:var(--night);color:rgba(240,225,200,.7);overflow:hidden;white-space:nowrap;padding:22px 0;border-top:1px solid rgba(232,206,160,.25)}
+.ticker div{display:inline-flex;gap:56px;padding-right:56px;animation:tick 48s linear infinite}
+.ticker span{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2vw,28px)}
+.ticker b{font-weight:400;color:var(--gold);font-size:12px;align-self:center}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- 見出しの共通 ---------- */
+.sec{position:relative;padding:clamp(96px,13vw,190px) 0}
+.head{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:20px 60px;margin-bottom:clamp(56px,7vw,110px)}
+.head .no{font-family:var(--serif);font-size:15px;letter-spacing:.1em}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9.5vw,150px);line-height:.9;letter-spacing:-.01em}
+.head .jp{grid-column:2;font-family:var(--min);font-weight:600;font-size:clamp(15px,1.3vw,18px);letter-spacing:.2em}
+@media (max-width:860px){.head{grid-template-columns:1fr}.head .jp{grid-column:1}}
+
+/* ---------- WORKS ---------- */
+.works{background:radial-gradient(90vw 60vw at 85% 0%,rgba(201,205,210,.12),rgba(201,205,210,0) 60%),var(--char);color:#EEE7DD}
+.works .head .no,.works .head .jp{color:var(--silver)}
+.works .head h2{background:linear-gradient(176deg,#F7F2EA 10%,#B8BCC2 48%,#EDE6DA 62%,#9EA2A8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.works .intro{max-width:34em;color:#B9B0A4;font-size:14px;margin:-50px 0 clamp(60px,8vw,120px)}
+.work{position:relative;display:grid;grid-template-columns:repeat(12,1fr);align-items:center;gap:0 24px;margin-bottom:clamp(90px,12vw,180px)}
+.work .stage{display:block;position:relative;grid-column:1/9;aspect-ratio:16/10.5;border-radius:6px;background:var(--tone);overflow:visible}
+.work .stage::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(70% 90% at 30% 20%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%)}
+.browser{position:absolute;left:7%;top:50%;width:74%;border-radius:10px;overflow:hidden;background:#111;box-shadow:0 60px 90px -40px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);transform:translateY(calc(-50% + var(--py,0px)))}
+.browser .bar{height:22px;display:flex;align-items:center;gap:6px;padding:0 12px;background:linear-gradient(180deg,#F5EFE6,#E6DCCD)}
+.browser .bar i{width:7px;height:7px;border-radius:50%;background:#CDBFAE}
+.browser img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform 1.4s var(--ease)}
+.phone{position:absolute;right:5%;bottom:-9%;width:23%;border-radius:22px;padding:5px;background:linear-gradient(145deg,#FBF7F0 0%,#D8C9B1 42%,#F4ECDF 58%,#BFAC90 100%);box-shadow:0 50px 70px -30px rgba(0,0,0,.7);transform:translateY(var(--pp,0))}
+.phone img{width:100%;height:auto;border-radius:18px;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.work:hover .browser img{transform:scale(1.035)}
+.work .txt{grid-column:10/13}
+.work .fig{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold-l)}
+.work h3{font-family:var(--min);font-weight:600;font-size:clamp(34px,3.6vw,54px);line-height:1.2;margin:14px 0 4px;letter-spacing:.06em}
+.work .en{font-family:var(--serif);font-style:italic;font-size:22px;color:#B9B0A4}
+.work .kind{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 20px}
+.work .kind span{font-size:11px;letter-spacing:.08em;padding:5px 12px 4px;border:1px solid rgba(238,231,221,.25);border-radius:99px;color:#CFC6BA}
+.work p{font-size:14px;color:#C9C0B4;margin-bottom:26px}
+.work.flip .stage{grid-column:5/13;grid-row:1}.work.flip .txt{grid-column:1/4;grid-row:1}
+.work.flip .phone{right:auto;left:5%}.work.flip .browser{left:auto;right:7%}
+.work.feature .stage{grid-column:1/13;aspect-ratio:16/8}
+.work.feature .browser{left:6%;width:60%}
+.work.feature .phone{right:9%;width:17%;bottom:-12%}
+.work.feature .txt{grid-column:1/7;margin-top:clamp(70px,8vw,120px)}
+.work.feature .txt p{max-width:30em}
+.works .more{text-align:center;color:#9E958A;font-size:13px}
+@media (max-width:860px){
+  .work,.work.flip,.work.feature{display:block;margin-bottom:96px}
+  .work .stage,.work.feature .stage{aspect-ratio:4/3.4;margin-bottom:62px}
+  .work .browser,.work.flip .browser,.work.feature .browser{left:5%;right:auto;width:80%;top:42%}
+  .work .phone,.work.flip .phone,.work.feature .phone{right:5%;left:auto;width:31%;bottom:-12%}
+  .work.feature .txt{margin-top:0}
+}
+
+/* ---------- SERVICE & PRICE ---------- */
+.service{background:linear-gradient(180deg,var(--milk) 0%,#F3EBDF 100%)}
+.service .head .no,.service .head .jp{color:var(--sub)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start}
+.svc h3{font-family:var(--min);font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.5;margin-bottom:26px}
+.svc .note{color:var(--sub);font-size:14px;max-width:28em}
+.inc{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.inc li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.inc li .ser{color:var(--gold);font-size:19px;font-style:italic;white-space:nowrap}
+.price{position:relative;border-radius:28px;padding:clamp(34px,4vw,60px);background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.95);box-shadow:0 60px 120px -60px rgba(90,60,30,.35),inset 0 1px 0 #fff;overflow:hidden}
+.price::before{content:"";position:absolute;right:-30%;top:-40%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(220,193,149,.35),rgba(220,193,149,0) 65%)}
+.price .lab{color:var(--sub)}
+.yen{display:flex;align-items:baseline;gap:8px;font-family:var(--min);font-weight:600;font-size:clamp(64px,8vw,116px);line-height:1;margin:22px 0 8px;letter-spacing:-.01em}
+.yen small{font-size:.36em;letter-spacing:.06em}
+.price .tax{font-size:14px;color:var(--sub)}
+.price dl{margin-top:34px;border-top:1px solid var(--line)}
+.price dl div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.price dt{color:var(--sub)}
+.price dd small{display:block;color:var(--sub);font-size:12px;line-height:1.7;margin-top:2px}
+.price .fine{font-size:12px;color:var(--sub);margin-top:20px}
+@media (max-width:860px){.svc{grid-template-columns:1fr}.price dl div{grid-template-columns:7em 1fr}}
+
+/* 流れ */
+.flow{background:var(--ivory)}
+.flow .head .no,.flow .head .jp{color:var(--sub)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(184,151,95,.15))}
+.steps li{position:relative;padding:0 18px 0 0}
+.steps .n{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--ivory);border:1px solid var(--gold);font-family:var(--serif);font-size:22px;color:var(--gold);position:relative}
+.steps b{display:block;font-family:var(--min);font-weight:600;font-size:15.5px;line-height:1.5;margin:26px 0 10px}
+.steps p{font-size:13px;color:var(--sub);line-height:1.8}
+.flow .after{margin-top:70px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding:30px 36px;border-radius:20px;background:var(--milk)}
+.flow .after p{font-family:var(--min);font-size:clamp(17px,1.6vw,21px)}
+@media (max-width:980px){.steps{grid-template-columns:1fr;gap:34px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(184,151,95,.15))}.steps li{display:grid;grid-template-columns:54px 1fr;gap:0 24px}.steps b{margin:12px 0 6px}.steps p{grid-column:2}}
+
+/* よくある質問 */
+.faq{background:linear-gradient(180deg,#E7DED3,#DDD3C6)}
+.faq .head .no,.faq .head .jp{color:var(--sub)}
+.qa{max-width:980px;border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2em 1fr 30px;align-items:baseline;gap:10px;padding:28px 0;font-family:var(--min);font-weight:600;font-size:clamp(16px,1.5vw,20px)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ser{font-weight:400;font-style:italic;color:var(--gold);font-size:1.3em}
+.qa summary i{position:relative;width:14px;height:14px;justify-self:end;align-self:center}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:0;top:6.5px;width:14px;height:1px;background:var(--ink);transition:transform .5s var(--ease)}
+.qa summary i::after{transform:rotate(90deg)}
+.qa details[open] summary i::after{transform:rotate(0)}
+.qa .ans{padding:0 40px 30px 3.2em;margin-left:10px;color:#5E5146;font-size:14.5px}
+@media (max-width:860px){.qa summary{grid-template-columns:2.4em 1fr 20px;font-size:15.5px;padding:24px 0}.qa .ans{padding:0 10px 26px 2.4em}}
+.qa .ans small{display:block;color:var(--sub);font-size:12.5px;margin-top:6px}
+
+/* ---------- ABOUT ---------- */
+.about{background:radial-gradient(80vw 60vw at 10% 0%,rgba(255,255,255,.12),rgba(255,255,255,0) 60%),linear-gradient(170deg,#8B98A2 0%,#6C7882 100%);color:#F6F1EA;overflow:hidden}
+.about .head .no,.about .head .jp{color:#E3DED6}
+.ab{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px);align-items:start}
+.ab .big{font-family:var(--serif);font-size:clamp(84px,13vw,210px);line-height:.86;letter-spacing:-.02em}
+.ab .big .it{color:var(--gold-l)}
+.ab .state{font-family:var(--min);font-weight:600;font-size:clamp(24px,2.5vw,36px);line-height:1.6;margin-bottom:28px}
+.ab p{font-size:15px;color:#E6E1DA;max-width:32em}
+.vals{list-style:none;margin-top:56px;display:grid;gap:0;border-top:1px solid rgba(246,241,234,.25)}
+.vals li{display:grid;grid-template-columns:4em 1fr;gap:10px;padding:26px 0;border-bottom:1px solid rgba(246,241,234,.25)}
+.vals .ser{font-size:30px;color:var(--gold-l);line-height:1}
+.vals b{display:block;font-family:var(--min);font-weight:600;font-size:19px;margin-bottom:4px}
+.vals span{font-size:13.5px;color:#DCD6CE}
+.about .who{margin-top:40px;font-size:12px;letter-spacing:.2em;color:#E3DED6}
+@media (max-width:860px){.ab{grid-template-columns:1fr}}
+
+/* ---------- CONTACT ---------- */
+.contact{position:relative;overflow:hidden;background:linear-gradient(180deg,#55473D 0%,#3B312A 100%);color:var(--ivory);text-align:center;padding:clamp(120px,15vw,220px) 0 0}
+.contact #stars{position:absolute;inset:0;width:100%;height:100%}
+.contact .wrap{position:relative;z-index:2}
+.contact .lab{color:var(--gold-l)}
+.contact h2{font-family:var(--min);font-weight:600;font-size:clamp(34px,5.4vw,80px);line-height:1.4;margin:30px 0 26px}
+.contact p{color:#DACCBC;font-size:15px}
+.contact .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:44px}
+.contact .mail{margin-top:30px;font-size:13px;color:#BFB1A1}
+.contact .mail a{border-bottom:1px solid rgba(218,204,188,.4)}
+.land{position:relative;z-index:1;height:clamp(180px,22vw,300px);margin-top:clamp(90px,10vw,140px);overflow:hidden}
+.land::before{content:"";position:absolute;left:50%;top:40%;width:520vw;height:520vw;transform:translateX(-50%);border-radius:50%;background:#251E1A;box-shadow:0 0 0 1.5px rgba(232,206,160,.9),0 -10px 40px rgba(236,198,144,.45),0 -60px 160px rgba(236,198,144,.25)}
+footer{position:relative;z-index:2;background:#251E1A;color:#9C8F81;font-size:12px;padding:0 0 46px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center}
+footer .bye{max-width:46em;line-height:1.8}
+
+/* ---------- 動き ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s var(--ease)}
+.mask.on{clip-path:inset(0 0 -20% 0)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.split.on .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.mask,.split .w>span{opacity:1;transform:none;clip-path:none;transition:none}.ticker div,.scroll i{animation:none}}
+
+/* ---------- 表示の切り替え ----------
+   土台は、ふつうに縦に読めるページ（シンプル版）。html に .gl が付くと、3D の空間に切り替わる。
+   3D が動かない端末・読み込めなかったときは、そのままシンプル版で読める */
+html.in-room{overflow:hidden}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.journey{position:relative;background:#0b1018}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;opacity:0;visibility:hidden;transition:opacity 1.3s var(--ease),visibility 0s 1.3s}
+.gl #gl{opacity:1;visibility:visible;transition:opacity 1.3s var(--ease)}
+.gl .hero.cut #gl{opacity:0;transition:opacity .26s}
+.gl .poster{opacity:0;transition:opacity .01s 1.4s}
+.gl .journey{height:calc((var(--screens,12.5) + 1) * 100svh)}
+.gl .journey .hero{position:sticky;top:0}
+.vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,17,25,.36) 0%,rgba(12,17,25,0) 15%,rgba(12,17,25,0) 80%,rgba(12,17,25,.24) 100%),radial-gradient(120% 92% at 50% 46%,rgba(0,0,0,0) 58%,rgba(8,12,20,.22) 100%)}   /* 上と下を少し暗くして、メニューの白い文字を読みやすく */
+/* 光の入口をくぐるときの白い光（3D 版だけ。濃さは world.js が決める） */
+html:not(.gl) .hero-foot,html:not(.gl) .enter,html:not(.gl) .prog,html:not(.gl) .room-end,html:not(.gl) .room-x{display:none}
+/* 右上の切り替えボタン */
+.nav-r{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px)}
+.view-btn{font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:inherit;background:none;border:1px solid currentColor;border-radius:99px;padding:7px 14px 6px;cursor:pointer;white-space:nowrap;transition:background .4s,color .4s}
+.view-btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.view-btn[hidden],.nav.open .view-btn{display:none}
+.menu-side .mail{font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.86);border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px}
+/* 下の案内と「この部屋を見る」 */
+.hint{position:absolute;z-index:4;left:50%;bottom:5vh;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-family:var(--en);font-size:10.5px;letter-spacing:.28em;color:#fff;opacity:var(--hi,1);transition:opacity .6s;text-shadow:0 1px 10px rgba(10,14,20,.5);white-space:nowrap;pointer-events:none}
+.hint i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.7);animation:blink 2.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hint .t3,.hint .ld3,.gl .hint .t2,.ld .hint .t2{display:none}
+.gl .hint .t3,.ld .hint .ld3{display:inline}
+.hint .ld3{font-family:var(--sans);letter-spacing:.16em}
+.enter{position:absolute;z-index:5;left:50%;bottom:calc(5vh - 14px);transform:translate(-50%,16px);display:flex;gap:10px;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.enter.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s}
+.enter .btn{padding:13px 24px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+.btn-hud{background:rgba(18,21,26,.5);border:1px solid rgba(255,255,255,.6);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:var(--sans)}
+.btn-hud::before{background:#fff}.btn-hud:hover{color:var(--ink)}
+/* いつでも押せる「インスタで相談する」 */
+.ig-fix{position:fixed;z-index:53;right:var(--pad);bottom:calc(5vh - 14px);display:inline-flex;align-items:center;gap:10px;padding:13px 22px 12px 17px;border-radius:99px;font-size:13px;letter-spacing:.08em;color:var(--night);background:linear-gradient(135deg,#EBD8AF,#C9A96E 55%,#E6CF9F);box-shadow:0 14px 34px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .5s var(--ease),opacity .4s}
+.ig-fix:hover{transform:translateY(-2px)}
+.ig-fix svg{width:17px;height:17px;flex:none}
+html.menu-on .ig-fix{opacity:0;pointer-events:none}
+/* 進み具合（画面のいちばん下の細い線） */
+.prog{position:fixed;z-index:41;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12);pointer-events:none;transition:opacity .5s}
+.prog i{display:block;height:100%;background:var(--gold-l);transform:scaleX(var(--pg,0));transform-origin:left;transition:transform .5s var(--ease)}
+html.in-room .prog{opacity:0}
+/* 部屋の中身。シンプル版では上から順に並ぶ。3D 版では、タップで開く画面になる */
+.room{position:relative}
+.room.dark{background:var(--char)}.room.light{background:var(--ivory)}
+#room-about{background:#6C7882}#room-contact{background:#251E1A}
+.gl .room{position:fixed;inset:0;z-index:45;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;visibility:hidden;
+  clip-path:circle(0% at var(--cx,50%) var(--cy,80%));transition:clip-path .8s var(--ease),visibility 0s .8s}
+.gl .room.open{visibility:visible;clip-path:circle(150% at var(--cx,50%) var(--cy,80%));transition:clip-path 1.15s var(--ease),visibility 0s}
+.gl .room > .sec:first-child,.gl .room > .contact:first-child{padding-top:clamp(130px,15vw,200px)}
+.room-end{display:flex;justify-content:space-between;align-items:stretch;gap:1px;padding:0 0 84px;border-top:1px solid rgba(128,128,128,.2)}
+.room-end > *{flex:1;display:flex;align-items:center;gap:14px;padding:clamp(28px,4vw,48px) var(--pad);font-size:14px;letter-spacing:.12em;background:none;border:0;color:inherit;cursor:pointer;font-family:var(--sans);transition:background .5s}
+.room-end > *:hover{background:rgba(128,128,128,.08)}
+.rb-next{justify-content:flex-end;text-align:right;font-family:var(--en)!important;font-weight:200;font-size:clamp(22px,2.6vw,36px)!important;letter-spacing:-.01em!important}
+.rb-next small{font-size:10.5px;font-weight:500;letter-spacing:.26em;opacity:.6;margin-right:auto}
+.room.dark .room-end{color:#EEE7DD;background:#191513}.room.light .room-end{color:var(--ink);background:#EFE8DD}
+#room-about .room-end{background:#5F6B74;color:#fff}
+.room-x{position:fixed;z-index:52;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:12px;padding:13px 22px 12px 18px;border-radius:99px;cursor:pointer;
+  font-family:var(--en);font-size:11px;font-weight:500;letter-spacing:.26em;color:#fff;background:rgba(24,26,30,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.35);transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.room-x i{position:relative;width:12px;height:12px}.room-x i::before,.room-x i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#fff;transform:rotate(45deg)}.room-x i::after{transform:rotate(-45deg)}
+html.in-room .room-x{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .5s .5s var(--ease),transform .5s .5s var(--ease),visibility 0s}
+/* 作品の「実際に担当」・料金の理由・自己紹介 */
+.work .kind .real{background:var(--gold-l);border-color:var(--gold-l);color:#1c1713}
+.price .why{margin-top:16px;padding:13px 16px 12px;border-radius:12px;background:rgba(184,151,95,.13);font-size:13px;line-height:1.8;color:var(--mocha)}
+.ab .intro{margin-top:22px}
+.facts{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(246,241,234,.25);border:1px solid rgba(246,241,234,.25);border-radius:14px;overflow:hidden}
+.facts div{background:#73808A;padding:16px 16px 14px}
+.facts dt{font-size:11px;letter-spacing:.18em;color:var(--gold-l)}
+.facts dd{font-size:13.5px;line-height:1.6;margin-top:4px}
+@media (max-width:860px){
+  .view-btn{padding:6px 11px 5px;font-size:10.5px}
+  .enter{bottom:calc(env(safe-area-inset-bottom) + 74px)}
+  .hint{left:22px;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:none;font-size:9.5px;gap:10px;letter-spacing:.22em}
+  .ig-fix{right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);padding:12px 17px 11px 14px;font-size:12.5px;gap:8px}
+  .room-x{left:14px;transform:translate(0,30px);padding:12px 16px 11px 14px;gap:9px;letter-spacing:.2em}
+  html.in-room .room-x{transform:none}
+  .rb-next small{display:none}
+  .room-end > *{padding:26px 22px;font-size:13px}
+  .facts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.hint i,.scroll-c::before,.scroll-c::after{animation:none}}
+</style>
+<style>
+/* ===== 歩いて見る版（2026-12-14 から標準。?old で前の版）。動きは js/tour.js =====
+   写真は引き伸ばさない。部屋の移動は「小さなズーム＋ぼかし＋光」。文字は、すりガラスの板の上に、止まってから出す */
+.t{display:none}
+html.tour{overscroll-behavior:none}
+.tour .hero-in,.tour .scroll-c,.tour .hint,.tour .enter,.tour .hero-foot,.tour #gl,.tour .prog,.tour .vig,.tour .hero::before{display:none}
+.tour .journey{height:100svh}
+.tour .poster{opacity:1;transition:none}
+.tour .t{display:block;position:absolute;inset:0;z-index:2;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.t-sc{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.t-sc.on{visibility:visible}
+.t-tn{position:absolute;inset:0}
+.t-box{position:absolute;transform-origin:var(--ox) var(--oy);will-change:transform}
+.t-box>img{position:absolute;top:0;height:100%;display:block;max-width:none}
+.t-ph{left:var(--cl,0%);width:var(--cw,100%)}
+.t-bl{left:0;width:100%;opacity:0;will-change:opacity;-webkit-mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent 0,transparent 6%,#000 40%);mask-image:radial-gradient(circle at var(--ox) var(--oy),transparent 0,transparent 6%,#000 40%)}
+.t-fx{position:absolute;inset:0;pointer-events:none}
+.t-fx>*{position:absolute}
+.t-vg{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,18,.44) 0,rgba(8,12,18,0) 17%,rgba(8,12,18,0) 74%,rgba(8,12,18,.4) 100%)}
+.t-fl{position:absolute;inset:0;z-index:4;pointer-events:none}
+.t-fl i{position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 16%,rgba(255,255,255,.42) 40%,rgba(255,255,255,0) 70%);opacity:0;will-change:transform,opacity}
+.t-fl b{position:absolute;inset:0;background:#f3f6fa;opacity:0;will-change:opacity}
+.t-dk{position:absolute;inset:0;z-index:5;pointer-events:none;background:#0b0e13;opacity:0}
+/* ①ロビー: 床の光のライン（ひかえめ）・球体 */
+.fx-ln{left:57%;top:66%;width:11%;height:34%;overflow:visible;filter:blur(.7px)}
+.fx-ln polygon{fill:#dcebff;opacity:.26}
+.fx-run{inset:0;will-change:transform}
+.fx-run i{position:absolute;left:-2.2%;top:-3px;width:4.4%;height:6px;border-radius:50%;background:radial-gradient(ellipse,#fff 0,rgba(200,228,255,.6) 40%,rgba(200,228,255,0) 70%)}
+.fx-run.l{animation:fxl 4.6s cubic-bezier(.12,.5,.4,1) infinite}.fx-run.l i{animation:fxlb 4.6s cubic-bezier(.12,.5,.4,1) infinite}
+@keyframes fxl{from{transform:translate(58.5%,100%)}to{transform:translate(67.2%,66.8%)}}
+@keyframes fxlb{0%{transform:rotate(-65deg) scale(1.1);opacity:0}14%{opacity:.62}75%{opacity:.5}100%{transform:rotate(-65deg) scale(.1);opacity:0}}
+.fx-sph{left:76.5%;top:50.4%;width:11.6%;aspect-ratio:1;border-radius:50%;overflow:hidden;mix-blend-mode:soft-light;-webkit-mask-image:radial-gradient(circle,#000 60%,transparent 70%);mask-image:radial-gradient(circle,#000 60%,transparent 70%)}
+.fx-sph i{position:absolute;left:0;top:0;width:400%;height:100%;background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.7) 3%,rgba(255,255,255,0) 6.5%,rgba(255,255,255,0) 13%,rgba(255,255,255,.4) 16%,rgba(255,255,255,0) 19%,rgba(255,255,255,0) 25%);animation:fxr 16s linear infinite}
+@keyframes fxr{to{transform:translateX(-25%)}}
+/* 球体: いつも、ゆっくり息をするように光の輪が動く。近づくと強く光り、「相談する」が出る。押すと光って、相談の窓が開く */
+.t-orb{left:76.3%;top:60.7%;width:11.9%;aspect-ratio:1;margin-top:-5.95%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;--near:0;-webkit-appearance:none;appearance:none;outline:0;color:#fff}
+.t-orb i{position:absolute;inset:-8%;border-radius:50%;border:1px solid rgba(255,255,255,.6);opacity:calc(.26 + var(--near)*.6);box-shadow:0 0 calc(14px + var(--near)*30px) rgba(200,225,255,calc(.22 + var(--near)*.5)),inset 0 0 calc(10px + var(--near)*24px) rgba(220,236,255,calc(.1 + var(--near)*.4));animation:orb 3.8s ease-in-out infinite}
+@keyframes orb{0%,100%{transform:scale(.965)}50%{transform:scale(1.04)}}
+.t-orb:hover i{animation-duration:1.5s}
+.t-orb b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.95),rgba(214,232,255,.5) 38%,rgba(214,232,255,0) 70%);mix-blend-mode:screen;opacity:calc(var(--near)*.42)}
+.t-orb span{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%);padding:7px 15px 6px;border-radius:99px;font-family:var(--sans);font-weight:500;font-size:12px;line-height:1;letter-spacing:.14em;white-space:nowrap;background:rgba(15,19,26,.5);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:min(1,calc(var(--near)*2.4));pointer-events:none}
+.t-orb.show span,.t-orb:focus-visible span{opacity:1}
+.t-orb:focus-visible i{border-color:#fff;opacity:1}
+.t-orb.lit b{animation:orbl .95s ease-out}
+@keyframes orbl{0%{opacity:.45;transform:scale(1)}22%{opacity:1;transform:scale(1.22)}100%{opacity:0;transform:scale(1.9)}}
+/* ②廊下: 床のラインを流れる光・窓の外のネオン・窓を伝う雨 */
+.fx-run.c{animation:fxc 4.4s cubic-bezier(.12,.5,.4,1) infinite}.fx-run.c i{animation:fxcb 4.4s cubic-bezier(.12,.5,.4,1) infinite}
+@keyframes fxc{from{transform:translate(100%,83.3%)}to{transform:translate(73%,62.3%)}}
+@keyframes fxcb{0%{transform:rotate(23.6deg) scale(1.3);opacity:0}12%{opacity:1}78%{opacity:.8}100%{transform:rotate(23.6deg) scale(.14);opacity:0}}
+.fx-rain{left:0;top:0;width:21.2%;height:82%;overflow:hidden;opacity:.5;-webkit-clip-path:polygon(0 3.7%,100% 22.6%,100% 88.4%,0 97.6%);clip-path:polygon(0 3.7%,100% 22.6%,100% 88.4%,0 97.6%)}
+.fx-rain i{position:absolute;left:0;top:-256px;width:100%;height:calc(100% + 256px);background:var(--rain) 0 0/128px 256px;animation:fxrn .9s linear infinite}
+@keyframes fxrn{to{transform:translateY(256px)}}
+.fx-n{width:.5%;aspect-ratio:1;margin:-.25% 0 0 -.25%;border-radius:50%;background:var(--c);box-shadow:0 0 9px 3px var(--c);opacity:0;animation:fxn var(--d) ease-in-out var(--dl) infinite}
+@keyframes fxn{0%,40%,100%{opacity:0}48%{opacity:.9}58%{opacity:.25}68%{opacity:.8}84%{opacity:0}}
+/* ②の壁: 廊下の写真の右の壁・床・天井を、まっすぐな形に直して、奥行きのある空間として置く。--u = 目の高さ1つ分の長さ / --jy = 壁と床の境目の高さ
+   カメラの位置と向きは js/tour.js が決める（廊下の写真を撮った位置から、壁の前まで） */
+.t-bk{position:absolute;inset:0;background:#10141a;visibility:hidden}
+.t-rm{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;will-change:transform}
+/* 柱から柱までの1区切り（壁・床・天井）。1つおきに左右を裏返す */
+.t-seg{position:absolute;top:0;width:calc(var(--u)*4.098 + 1px);height:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.t-seg.f{transform:scaleX(-1)}
+.t-seg>*{position:absolute;left:0;width:100%;opacity:var(--bo,0)}
+.t-seg.x>*{opacity:calc(var(--bo,0)*var(--far,0))}
+/* 廊下に着いて止まった後（.warm）は、壁・床・天井を、目に見えない濃さ（1%）で描いておく（壁のほうへ向きはじめた瞬間に、絵の用意で引っかからないように） */
+.t-wall.warm .t-seg>*{opacity:max(var(--bo,0),.012)}
+.t-wall.warm .t-seg.x>*{opacity:max(calc(var(--bo,0)*var(--far,0)),.012)}
+.t-wall.warm .t-fr.x{opacity:max(calc(var(--fo,0)*var(--far,0)),.012)}
+.t-wall.warm .t-gl,.t-wall.warm .t-gf{opacity:max(var(--bo,0),.012)}
+.t-wall.warm .t-gl.x,.t-wall.warm .t-gf.x{opacity:max(calc(var(--bo,0)*var(--far,0)),.012)}
+.t-bay{top:calc(var(--jy) - var(--u)*2.95);height:calc(var(--u)*2.95);background:url(img/hero/wall-bay.webp) 50% 0/100% calc(var(--u)*3.25) no-repeat}
+.t-bay i{position:absolute;width:1.1%;aspect-ratio:1;margin:-.55% 0 0 -.55%;border-radius:50%;background:#e4f2ff;box-shadow:0 0 12px 5px rgba(190,225,255,.75);opacity:0;animation:fxn 6.2s ease-in-out infinite}
+.t-bay i:nth-child(1){left:43.5%;top:33.7%}.t-bay i:nth-child(2){left:46.1%;top:67.5%;animation-delay:-2.7s}
+.t-flr,.t-cl{height:calc(var(--u)*3.6);background:0 0/200% 100% no-repeat}
+.t-flr{top:var(--jy);transform-origin:50% 0;transform:rotateX(90deg);background-image:url(img/hero/wall-floor.webp)}
+.t-cl{top:calc(var(--jy) - var(--u)*6.55);transform-origin:50% 100%;transform:rotateX(-90deg);background-image:url(img/hero/wall-ceil.webp)}
+.t-flr i{position:absolute;left:0;top:12.4%;margin-top:-5px;width:32%;height:10px;background:linear-gradient(270deg,rgba(255,255,255,0),rgba(214,234,255,.95) 55%,rgba(255,255,255,0));filter:blur(1.5px);opacity:0;animation:fxw 4.6s linear infinite}
+.t-seg.f .t-flr i{animation-direction:reverse}
+@keyframes fxw{0%{transform:translateX(212%);opacity:0}6%{opacity:.9}44%{opacity:.9}50%,100%{transform:translateX(0);opacity:0}}
+.t-fr.x{opacity:calc(var(--fo,0)*var(--far,0))}
+/* 作品ごとの光: 画面の色が、まわりの壁と床にうつる */
+.t-gl,.t-gf{position:absolute;pointer-events:none;opacity:var(--bo,0)}
+.t-gl.x,.t-gf.x{opacity:calc(var(--bo,0)*var(--far,0))}
+.t-gl{top:calc(var(--jy) - var(--u)*2.9);width:calc(var(--u)*(var(--fw) + var(--gx)));height:calc(var(--u)*2.9);margin-left:calc(var(--u)*(var(--fw) + var(--gx))/-2);transform:translateZ(1px);background:radial-gradient(ellipse 50% 50% at 50% calc(100% - var(--u)*(var(--fg) + var(--fh)/2)),rgba(var(--c),.44),rgba(var(--c),.16) 58%,rgba(var(--c),0) 100%)}
+.t-gf{top:var(--jy);width:calc(var(--u)*(var(--fw) + var(--gx)*.7));height:calc(var(--u)*1.9);margin-left:calc(var(--u)*(var(--fw) + var(--gx)*.7)/-2);transform-origin:50% 0;transform:translateY(-1px) rotateX(90deg);background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(var(--c2),.48),rgba(var(--c2),.15) 55%,rgba(var(--c2),0) 100%)}
+.t-fr{position:absolute;box-sizing:border-box;transform:translateZ(2px);opacity:var(--fo,0);top:calc(var(--jy) - var(--u)*(var(--fg) + var(--fh)));width:calc(var(--u)*var(--fw));height:calc(var(--u)*var(--fh));margin:0 0 0 calc(var(--u)*var(--fw)/-2);padding:calc(var(--u)*.032);border:0;border-radius:calc(var(--u)*.02);background:linear-gradient(145deg,#1c2026,#07090c 45%,#14181d);cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 calc(var(--u)*.2) calc(var(--u)*.45) rgba(0,0,0,.62),0 0 calc(var(--u)*.9) rgba(170,198,240,.14);-webkit-appearance:none;appearance:none}
+.t-fr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;background:#161a20;border-radius:1px;pointer-events:none;-webkit-user-drag:none}
+.t-fr:focus-visible{outline:2px solid #fff;outline-offset:5px}
+/* ③展望ホール: 床の光の線を、窓のほうへ光が流れる。上は白い天井なので、文字が読めるように少し暗くする */
+.t-hall::after{content:"";position:absolute;left:0;right:0;top:0;height:24%;background:linear-gradient(180deg,rgba(8,12,18,.5),rgba(8,12,18,0));pointer-events:none}
+.fx-hs{inset:0;width:100%;height:100%;overflow:visible}
+.fx-hs polyline{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 1.3;stroke-dashoffset:.1;opacity:0;filter:drop-shadow(0 0 4px rgba(150,205,255,.95));animation:fxh 5.6s cubic-bezier(.35,.1,.4,1) infinite}
+.fx-hs polyline:nth-child(n+3){animation-delay:-2.8s}
+@keyframes fxh{0%{stroke-dashoffset:.1;opacity:0}8%{opacity:.95}70%{opacity:.95}86%,100%{stroke-dashoffset:-1;opacity:0}}
+.t-p.t-ph{max-width:min(600px,calc(100% - 32px))}
+.t-p.t-ph .h.jp{font-size:clamp(22px,2.3vw,32px);line-height:1.45}
+.t-ph .nb{display:inline-block;white-space:nowrap}
+.t-ph .h.jp small{font-family:var(--sans);font-size:.42em;font-weight:500;letter-spacing:.12em;margin-left:.7em}
+.t-ph .b{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.t-ph .t-cb{padding:12px 22px 11px;font-size:13.5px}
+.tour.t-lite:not(.in-room) .ig-fix{background:linear-gradient(135deg,rgba(22,28,38,.66),rgba(22,28,38,.5) 46%,rgba(22,28,38,.62))}
+/* 文字の板（すりガラス）。1枚3行まで */
+.t-p{position:absolute;z-index:6;max-width:min(540px,calc(100% - 32px));padding:22px 28px 21px;border-radius:20px;background:rgba(15,19,26,.42);-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);border:1px solid rgba(255,255,255,.24);box-shadow:0 26px 60px -26px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.16);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .22s,transform .22s,visibility 0s .22s}
+.t-p.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--ease) .02s,transform .7s var(--ease) .02s,visibility 0s}
+.t-p>span{display:block}
+.t-p .k{font-family:var(--en);font-weight:500;font-size:11.5px;letter-spacing:.3em;color:rgba(214,230,250,.92);margin-bottom:6px}
+.t-p .h{font-family:var(--en);font-weight:300;font-size:clamp(42px,5.4vw,84px);line-height:1.1;letter-spacing:.09em}
+.t-p .h.jp{font-family:var(--min);font-weight:600;font-size:clamp(28px,3.1vw,42px);line-height:1.35;letter-spacing:.06em}
+.t-p .s{margin-top:8px;font-size:clamp(14px,1.2vw,16.5px);font-weight:500;letter-spacing:.08em;line-height:1.7}
+.t-p1{left:var(--pad);top:50%;margin-top:-86px;padding:0;max-width:none;white-space:nowrap;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.t-p1::before{content:"";position:absolute;z-index:-1;inset:-70px -150px -60px -120px;background:radial-gradient(closest-side,rgba(7,10,15,.6),rgba(7,10,15,.34) 55%,rgba(7,10,15,0));pointer-events:none}
+.t-p1 .in{transform:translate3d(calc(var(--mx,0)*6px),calc(var(--my,0)*3px),0)}
+.t-p1 .in>span{display:block}
+.t-p1 .in>.k{display:flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.34em;margin-bottom:12px;color:#fff;text-shadow:0 1px 12px rgba(6,10,16,.7)}
+.t-p1 .k::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+.t-p1 .h.jp,.t-p1 .rf{font-family:var(--min);font-weight:600;font-size:clamp(24px,2.7vw,40px);line-height:1.42;letter-spacing:.06em}
+.t-p1 .h.jp{background:linear-gradient(100deg,#fff 0%,#eef2f7 36%,#fff 46%,#cdd8e6 55%,#f1f4f8 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 16px rgba(6,10,16,.6));animation:fxt 9s ease-in-out infinite}
+@keyframes fxt{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.t-p1 .ln{height:1px;margin-top:3px;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(206,226,250,.55) 62%,rgba(255,255,255,0));box-shadow:0 0 12px rgba(190,220,255,.65)}
+.t-p1 .rf{height:.6em;overflow:hidden;color:#e4edf8;opacity:.2;filter:blur(.7px);-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0) 94%);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,0) 94%)}
+.t-p1 .rf b{display:block;font-weight:inherit;transform:scaleY(-1);margin-top:-.15em}
+.t-p1 .s{font-family:var(--sans);font-weight:500;font-size:clamp(13px,1.02vw,15px);letter-spacing:.12em;margin-top:10px;text-shadow:0 1px 14px rgba(6,10,16,.75)}
+.t-p1 .s br{display:none}
+.t-pc{left:var(--pad);bottom:19vh}
+.t-pc,.t-cap{background:rgba(13,17,23,.54)}
+.t-cap{max-width:470px;padding:16px 24px}
+.t-cap::before{content:"";position:absolute;left:-1px;top:20px;bottom:20px;width:2px;border-radius:2px;background:rgb(var(--c,200,215,235));box-shadow:0 0 14px 1px rgba(var(--c,200,215,235),.8)}
+.t-cap .h.jp{font-size:clamp(24px,2.3vw,32px);display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+.t-cap .h.jp small{font-family:var(--sans);font-weight:500;font-size:12.5px;line-height:1.5;letter-spacing:.14em;color:rgba(234,241,250,.94)}
+.t-cap.low{left:var(--pad);bottom:max(3.4vh,16px);max-width:calc(50% - 96px - var(--pad))}
+.t-cap .s{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
+.t-open{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 7px;border-radius:99px;cursor:pointer;font-family:var(--sans);font-size:12.5px;letter-spacing:.1em;color:#fff;border:1px solid rgba(255,255,255,.5);background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06) 45%,rgba(255,255,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+/* 現在地（画面の上）と、次への案内（画面の下） */
+.t-hud{position:absolute;z-index:7;top:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;font-family:var(--en);font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.55);white-space:nowrap;text-shadow:0 1px 8px rgba(8,12,18,.55);padding:2px 16px;border-radius:99px;background:rgba(12,16,22,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.t-hud button{position:relative;padding:9px 7px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-shadow:inherit;cursor:pointer;transition:color .5s,text-shadow .5s}
+.t-hud button:hover{color:#fff}
+.t-hud button b{font-weight:500;font-size:10px;margin-right:7px;letter-spacing:.1em}
+.t-hud button.on{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.6)}
+.t-hud button::after{content:"";position:absolute;left:7px;right:7px;bottom:3px;height:1px;background:#fff;box-shadow:0 0 10px 1px rgba(255,255,255,.9);transform:scaleX(0);transition:transform .6s var(--ease)}
+.t-hud button.on::after{transform:none}
+.t-hud>i{position:relative;width:22px;height:1px;background:currentColor;opacity:.75}
+.t-hud>i::after{content:"";position:absolute;right:0;top:-2.5px;width:5px;height:5px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.t-go{position:absolute;z-index:7;left:50%;bottom:max(3.4vh,16px);display:flex;align-items:center;gap:12px;padding:12px 20px 11px 24px;border-radius:99px;border:1px solid rgba(255,255,255,.55);background:rgba(15,19,26,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-family:var(--sans);font-size:13px;letter-spacing:.14em;cursor:pointer;white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.t-go.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .7s var(--ease) .25s,transform .8s var(--ease) .25s,visibility 0s}
+.t-go[disabled]{cursor:default;border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.72)}
+.t-go i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px;animation:fxg 1.8s ease-in-out infinite}
+.t-go[disabled] i{display:none}
+@keyframes fxg{0%,100%{translate:0 0}50%{translate:0 4px}}
+/* ロビーへ戻る（廊下・ギャラリーにいるとき）と、球体のほうを見る（球体が画面の外にあるスマホ） */
+.t-back,.t-peek{position:absolute;z-index:7;display:inline-flex;align-items:center;gap:9px;padding:10px 16px 9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(15,19,26,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-family:var(--sans);font-weight:500;font-size:12px;line-height:1;letter-spacing:.12em;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.t-back.on,.t-peek.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease) .2s,visibility 0s}
+.t-back{left:var(--pad);top:84px}
+.t-back i,.t-peek i{width:6px;height:6px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.t-peek{right:12px;margin-top:-17px;padding:10px 13px 9px 16px}
+.t-peek[data-d="r"] i{transform:rotate(-135deg);order:2}
+.t-peek[data-d="l"]{right:auto;left:12px;padding:10px 16px 9px 13px}.t-peek[data-d="l"] i{order:-1}
+.t-peek span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(210,230,255,.9);vertical-align:1px;animation:fxb 2.4s ease-in-out infinite}
+.t-peek[data-d="l"] span::before{display:none}
+@keyframes fxb{0%,100%{opacity:.35}50%{opacity:1}}
+/* 相談の窓（球体を押すと開く） */
+.t-ct{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,11,16,.36);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.t-ct.on{opacity:1;visibility:visible;transition:opacity .5s .24s,visibility 0s}
+.t-p.t-ctp{position:relative;opacity:1;visibility:inherit;width:min(450px,100%);max-width:none;padding:34px 34px 28px;text-align:center;transform:translateY(16px) scale(.97);transition:transform .8s var(--ease) .24s;-webkit-user-select:text;user-select:text}
+.t-ct.on .t-ctp{transform:none}
+.t-ctp .b{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.t-cb{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 20px 14px;border-radius:99px;font-size:14px;font-weight:500;letter-spacing:.1em;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.52);background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06) 45%,rgba(255,255,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 0 22px rgba(190,215,255,.14);transition:box-shadow .3s,transform .3s}
+.t-cb:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 30px rgba(200,225,255,.34)}
+.t-cb:focus-visible,.t-x:focus-visible,.t-back:focus-visible,.t-peek:focus-visible,.t-go:focus-visible,.t-hud button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.t-ctp .m{margin-top:13px;font-family:var(--en);font-size:12.5px;letter-spacing:.06em;color:rgba(255,255,255,.72)}
+.t-x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:none;cursor:pointer}
+.t-x::before,.t-x::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:#fff;transform:rotate(45deg)}.t-x::after{transform:rotate(-45deg)}
+/* 右下の「インスタで相談する」: この空間（銀・白・ガラス）に合わせて、すりガラスに銀色の光 */
+.tour:not(.in-room) .ig-fix{overflow:hidden;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 46%,rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px -14px rgba(0,0,0,.65),0 0 26px rgba(190,215,255,.22);text-shadow:0 1px 6px rgba(8,12,18,.45)}
+.tour:not(.in-room) .ig-fix::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 64%);transform:translateX(-120%);animation:igs 7s ease-in-out infinite;pointer-events:none}
+@keyframes igs{0%,64%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}
+/* 右上の切り替え「3D / 2D」: いまどちらかが、明るいほうで分かる */
+.next .view-btn{display:inline-flex;padding:2px;gap:0;border-color:currentColor}
+.next .view-btn[hidden]{display:none}
+.next .view-btn:hover{background:none;color:inherit;border-color:currentColor}
+.view-btn b{display:block;min-width:34px;padding:5px 9px 4px;border-radius:99px;font-family:var(--en);font-weight:500;font-size:11.5px;letter-spacing:.1em;opacity:.6;transition:opacity .3s}
+.view-btn b.on{background:currentColor;opacity:1}
+.view-btn b.on i{font-style:normal;filter:invert(1)}
+.view-btn b i{font-style:normal}
+.view-btn b.wait{animation:fxb 1.2s ease-in-out infinite}
+.t-sc:not(.on) *,.t.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.t *,.tour .ig-fix::after{animation:none!important}}
+@media(max-width:900px){.t-hud{top:60px}.t-back{top:104px}}
+/* スマホ・縦長の画面（js/tour.js の narrow と同じ条件） */
+@media (max-width:600px),(max-aspect-ratio:4/5){
+  .t-hud{top:58px;font-size:10px;gap:5px;letter-spacing:.12em;padding:1px 8px}.t-hud>i{width:12px}
+  .t-back{left:12px;top:93px;padding:8px 13px 7px 11px;font-size:11px;gap:7px}
+  .t-p{padding:16px 20px;border-radius:16px}
+  .t-p.t-p1{left:20px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 92px);margin:0;padding:0}
+  .t-p1::before{inset:-60px -60px -50px -60px}
+  .t-p1 .in>.k{font-size:11px;margin-bottom:11px}
+  .t-p1 .h.jp,.t-p1 .rf{font-size:clamp(20px,6.3vw,24.5px)}
+  .t-p1 .s{font-size:12.5px;margin-top:6px;line-height:1.75}.t-p1 .s br{display:inline}
+  .t-pc{left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px)}
+  .t-p.t-ph .h.jp{font-size:21px}.t-ph .b{margin-top:11px;gap:8px}.t-ph .t-cb{flex:1 1 100%;padding:12px 16px 11px}
+  .t-cap{left:16px;right:16px;max-width:none;padding:13px 18px}
+  .t-cap .k{font-size:10.5px;letter-spacing:.22em;margin-bottom:3px}.t-cap .h.jp{font-size:24px;gap:2px 14px}.t-cap .h.jp small{font-size:11.5px;letter-spacing:.1em}.t-cap .s{margin-top:5px;font-size:12px;gap:10px;justify-content:space-between}
+  .t-go{left:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateY(8px);padding:12px 16px 11px 18px;font-size:12.5px;letter-spacing:.1em}
+  .t-go.on{transform:none}
+  .t-p.t-ctp{padding:30px 22px 24px}
+  .t-orb span{font-size:11.5px;top:auto;bottom:calc(100% + 14px)}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand">YUKI WEB ／ 松本 悠生</div>
-  <h1>小さなお店や宿の<br>ホームページを、1ページで。</h1>
-  <p class="lead">メニュー・料金・営業日・場所・予約や電話の方法を、スマホでひと目で分かる1ページにまとめます。<br>やりとりはメールやインスタで、全国どこでも対応しています。</p>
-</header>
 
-<section>
-  <h2>料金</h2>
-  <div class="price">
-    <div class="box"><div class="big">2万円<small>税込・1回だけ</small></div><p>月額の費用はありません。完成して気に入っていただけたらお支払い、の形です。</p></div>
-    <div class="box"><div class="big">年2千円ほど<small>ドメイン代</small></div><p>ホームページの住所（〇〇.com など）の代金です。お店の名義で取るので、ずっとお店のものです。</p></div>
+<nav class="nav dark" id="nav">
+  <a class="logo" href="#top" aria-label="YUKI WEB トップへ">YUKI WEB</a>
+  <div class="nav-r">
+    <button class="view-btn" id="viewBtn" type="button" hidden></button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span id="menuLab">MENU</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
-  <p class="note">いまは実績を増やしている段階のため、この価格でお受けしています。大幅な仕様変更・追加機能は、別途お見積もりとなります。</p>
-</section>
-
-<section>
-  <h2>制作例</h2>
-  <div class="grid">
-    <a class="work" href="works/barber/"><img src="img/barber.jpg" alt="理容室のホームページ" loading="lazy"><div><em class="tag real">実際に担当</em><b>地元の理容室</b><span>実際に作ったホームページです。お店の名前・住所・電話番号は伏せています。</span></div></a>
-    <a class="work" href="works/migiwa/"><img src="img/migiwa.jpg" alt="海辺の宿のコンセプト作品" loading="lazy"><div><em class="tag concept">コンセプト作品</em><b>海辺の小さな宿</b><span>七部屋だけの宿という設定。写真を大きく見せる作り。</span></div></a>
-    <a class="work" href="works/itto/"><img src="img/itto.jpg" alt="鮨屋のコンセプト作品" loading="lazy"><div><em class="tag concept">コンセプト作品</em><b>カウンターの鮨屋</b><span>八席だけの鮨屋という設定。</span></div></a>
-    <a class="work" href="noire/"><img src="img/noire.jpg" alt="高級ネイルアトリエのコンセプト作品 NOIRÉ" loading="lazy"><div><em class="tag concept">コンセプト作品</em><b>高級ネイルアトリエ</b><span>開いた瞬間の動きと、爪のつやの光。動きのあるページの例。</span></div></a>
-    <a class="work" href="works/nail/"><img src="img/nail.jpg" alt="ネイルサロンのコンセプト作品" loading="lazy"><div><em class="tag concept">コンセプト作品</em><b>ネイルサロン</b><span>今月のデザイン・料金・予約までを1ページに。</span></div></a>
-    <a class="work" href="works/hair/"><img src="img/hair.jpg" alt="美容室のコンセプト作品" loading="lazy"><div><em class="tag concept">コンセプト作品</em><b>美容室</b><span>メニューと料金、はじめての日の流れ。</span></div></a>
-    <a class="work" href="works/esthe/"><img src="img/esthe.jpg" alt="エステサロンのコンセプト作品" loading="lazy"><div><em class="tag concept">コンセプト作品</em><b>エステサロン</b><span>ひとりで営むサロン。予約は LINE から。</span></div></a>
-  </div>
-  <p class="note">「コンセプト作品」は、架空のお店を想定して作ったものです。写真は素材サイトの写真を使っています。実際の制作では、お店の写真と言葉で作ります。</p>
-</section>
-
-<section>
-  <h2>流れ</h2>
+</nav>
+<div class="menu" id="menu" aria-hidden="true">
   <ol>
-    <li>メールかインスタで、ひとことご連絡ください。</li>
-    <li>お店のことを、文章で少しお聞きします（電話や対面は不要です）。</li>
-    <li>見本を作ってお見せします。ここまで費用はかかりません。</li>
-    <li>お店の写真・文章を入れて仕上げます。公開前の無料修正は2回まで。気に入っていただけたらお支払い。</li>
-    <li>公開。その後の小さな文字の直しはご相談ください。</li>
+    <li><a href="#top"><small>00</small>Entrance<em>入口に戻る</em></a></li>
+    <li><a href="#works"><small>01</small>Works<em>制作作品</em></a></li>
+    <li><a href="#about"><small>02</small>About<em>YUKI WEB について</em></a></li>
+    <li><a href="#service"><small>03</small>Service<em>作るものと料金</em></a></li>
+    <li><a href="#contact"><small>04</small>Contact<em>お問い合わせ</em></a></li>
   </ol>
-</section>
-
-<section class="contact">
-  <h2>ご連絡先</h2>
-  <p>yuki web　松本 悠生<br>
-  メール: <a href="mailto:yuuki.bsluv0315@gmail.com">yuuki.bsluv0315@gmail.com</a><br>
-  Instagram: <a href="https://www.instagram.com/yuk1_web/">@yuk1_web</a></p>
-  <p class="note">営業のご連絡を差し上げたお店へ: ご不要でしたら、そのまま破棄してください。こちらから再度ご連絡することはありません。</p>
-</section>
-
-<footer>© yuki web</footer>
+  <div class="menu-side">
+    <p>小さなお店・事業者のためのホームページ制作。<br>料金は「03 Service」でご案内しています。<br>ご相談は、インスタのDMかメールでどうぞ。</p>
+    <a class="btn btn-gold" href="https://ig.me/m/yukiweb.studio" target="_blank" rel="noopener">インスタで相談する<span class="ar">→</span></a>
+    <a class="mail" href="mailto:yuuki.bsluv0315@gmail.com">メール：yuuki.bsluv0315@gmail.com</a>
+  </div>
 </div>
+
+<!-- ============ 入口。言葉と作品の写真は最初から出る。3D の建物（js/world.js）は、あとから重なる ============ -->
+<main class="journey" id="top">
+  <div class="hero" id="stage">
+    <picture><source type="image/webp" media="(max-width:600px)" srcset="img/hero/lobby-ps.webp"><source type="image/webp" media="(min-resolution:1.5dppx)" srcset="img/hero/lobby-p2.webp"><source type="image/webp" srcset="img/hero/lobby-p.webp"><source media="(max-width:600px)" srcset="img/hero/hero-sp.jpg"><img class="poster" src="img/hero/hero-pc.jpg" alt="" width="1672" height="941" decoding="async" fetchpriority="high"></picture>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="vig" aria-hidden="true"></div>
+    <!-- 歩いて見る版（標準。?old で前の版）。部屋・光・作品の壁は js/tour.js が作る -->
+    <div class="t" id="tour"><div class="t-p t-p1 on" id="tpLobby"><span class="in"><span class="k">YUKI WEB</span><span class="h jp">Webの中に、<br>もうひとつの場所を。</span><span class="ln"></span><span class="rf" aria-hidden="true"><b>もうひとつの場所を。</b></span><span class="s">デザインと写真と動きで、<br>お店の個性をかたちに。</span></span></div></div>
+
+    <div class="hero-in" id="heroIn">
+      <h1 class="hero-ttl jp" id="heroTtl">Webの中に、<br>もうひとつの場所を。</h1>
+      <p class="hero-sub jp">デザインと写真と動きで、<wbr>お店の個性をかたちに。</p>
+      <p class="hero-note">小さなお店・事業者のためのホームページ制作<span class="pc"> ─ YUKI WEB</span></p>
+    </div>
+
+    <a class="scroll-c" href="#go" aria-label="下へ進む">SCROLL</a>
+    <div class="hint" id="hint" aria-hidden="true"><i></i><span class="t2">SCROLL</span><span class="t3">SCROLL<span class="pc"> — 下にスクロールで、奥へ進みます</span><span class="sp"> — 奥へ進む</span></span><span class="ld3">3D を準備中…</span></div>
+    <div class="enter" id="enter">
+      <button class="btn btn-hud" id="enterBtn" type="button"><span id="enterTx">作品を見る</span><span class="ar">→</span></button>
+    </div>
+    <div class="hero-foot"><b id="locNo">00 / 04</b><i></i><span id="locName">Entrance — 入口</span></div>
+  </div>
+</main>
+<div class="prog" id="prog" aria-hidden="true"><i></i></div>
+<a class="ig-fix" href="https://ig.me/m/yukiweb.studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor" stroke="none"/></svg>インスタで相談する</a>
+
+<!-- ============ 部屋の中身。シンプル版では上から順に並ぶ。3D 版では、タップで開く ============ -->
+<div class="room dark" id="room-works" aria-label="Works 制作作品">
+<section class="sec works" id="works">
+  <div class="wrap">
+    <div class="head"><span class="no">01</span><h2 class="rv">Selected <span class="it">Works</span></h2><span class="jp rv d1">制作作品</span></div>
+    <p class="intro rv">業種ごとに、写真の切り取り方・文字・色を変えています。<br>すべて、架空のお店を想定したコンセプト作品です。実在のお店の制作実績ではありません。</p>
+    <div id="worklist"></div>
+    <p class="more rv">実際の制作では、お店の写真と言葉で、お店ごとに作ります。</p>
+  </div>
+</section>
+<div class="room-end"><button class="rb-back" type="button" data-close><span class="ar">←</span>空間に戻る</button><a class="rb-next" href="#about"><small>NEXT ROOM 02</small>About<span class="ar">→</span></a></div>
+</div>
+<div class="room dark" id="room-about" aria-label="About YUKI WEB について">
+<section class="sec about grain" id="about">
+  <div class="wrap">
+    <div class="head"><span class="no">02</span><h2 class="rv">About</h2><span class="jp rv d1">YUKI WEB について</span></div>
+    <div class="ab">
+      <div class="big rv">Yuki<br><span class="it">Web.</span></div>
+      <div>
+        <div class="state rv">ひとりで営む、<br>小さなWebデザイン<br class="sp">スタジオです。</div>
+        <p class="intro rv d1" id="introTx"></p>
+        <p class="rv d1" style="margin-top:14px">お話をうかがう人と作る人が同じなので、伝えていただいたことが、そのまま形になります。専門用語は使わずにご説明します。</p>
+        <dl class="facts rv d1" id="facts"></dl>
+        <ul class="vals" id="vals"></ul>
+        <div class="who rv">YUKI WEB ／ 松本 悠生</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="room-end"><button class="rb-back" type="button" data-close><span class="ar">←</span>空間に戻る</button><a class="rb-next" href="#service"><small>NEXT ROOM 03</small>Service &amp; Price<span class="ar">→</span></a></div>
+</div>
+<div class="room light" id="room-service" aria-label="Service 作るものと料金">
+<section class="sec service grain" id="service">
+  <div class="wrap">
+    <div class="head"><span class="no">03</span><h2 class="rv">Service <span class="it">&amp;</span> Price</h2><span class="jp rv d1">作るものと料金</span></div>
+    <div class="svc">
+      <div>
+        <h3 class="rv">来る前に、<br>お店の空気が<br class="sp">伝わるように。</h3>
+        <p class="note rv d1">メニューや料金だけでなく、写真の色や言葉の選び方、ページの余白まで。お店の「らしさ」が伝わるページは、はじめての方の不安を、来る前にほどいてくれます。</p>
+        <ul class="inc rv d2" id="inc"></ul>
+      </div>
+      <div class="price rv d1">
+        <div class="lab">One-page website</div>
+        <div class="yen">20,000<small>円</small></div>
+        <div class="tax">1ページ制作・税込</div>
+        <p class="why" id="whyTx"></p>
+        <dl>
+          <div><dt>月額の制作費</dt><dd>なし</dd></div>
+          <div><dt>ドメイン費用</dt><dd>お店のご負担（実費）<small>年2,000円ほどが目安で、ドメインによって変わります。お店の名義で取得・管理するので、ずっとお店のものです。</small></dd></div>
+          <div><dt>無料修正</dt><dd>公開前に2回まで</dd></div>
+          <div><dt>お支払い</dt><dd>完成後<small>完成したサイトをご確認いただき、ご納得いただけた場合のみ。</small></dd></div>
+          <div><dt>制作期間</dt><dd>原則7〜14日<small>必要な情報・写真・素材がそろってから。</small></dd></div>
+        </dl>
+        <p class="fine">※大幅な仕様変更・追加機能は、別途お見積もりとなります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec flow" id="flow">
+  <div class="wrap">
+    <div class="head"><span class="no">03</span><h2 class="rv">Flow</h2><span class="jp rv d1">ご相談から公開まで、6つのステップ</span></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="after rv"><p>ご納得いただけなかった場合は、料金はかかりません。</p><a class="tlink" href="#faq">よくあるご質問<span class="ar">→</span></a></div>
+  </div>
+</section>
+<section class="sec faq grain" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="no">03</span><h2 class="rv">Q <span class="it">&amp;</span> A</h2><span class="jp rv d1">よくあるご質問</span></div>
+    <div class="qa rv" id="qa"></div>
+  </div>
+</section>
+<div class="room-end"><button class="rb-back" type="button" data-close><span class="ar">←</span>空間に戻る</button><a class="rb-next" href="#contact"><small>NEXT ROOM 04</small>Contact<span class="ar">→</span></a></div>
+</div>
+<div class="room dark" id="room-contact" aria-label="Contact お問い合わせ">
+<section class="contact" id="contact">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="lab rv">Contact — Free sample</div>
+    <h2 class="rv d1">まずは、<br class="sp">お店の名前で<br>見本を無料で。</h2>
+    <p class="rv d2">InstagramのDMに「見本」とひとこと送ってください。<br>全国どこからでも、ご相談いただけます。</p>
+    <div class="ctas rv d3">
+      <a class="btn btn-gold" href="https://ig.me/m/yukiweb.studio" target="_blank" rel="noopener">InstagramでDMする<span class="ar">→</span></a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/yukiweb.studio/" target="_blank" rel="noopener">@yukiweb.studio<span class="ar">↗</span></a>
+    </div>
+    <p class="mail rv">メールの方は <a href="mailto:yuuki.bsluv0315@gmail.com">yuuki.bsluv0315@gmail.com</a></p>
+  </div>
+  <div class="land" aria-hidden="true"></div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© YUKI WEB</span>
+    <span class="bye">営業のご連絡を差し上げたお店へ：ご不要でしたら、そのまま破棄してください。こちらから再度ご連絡することはありません。</span>
+  </div>
+</footer>
+<div class="room-end"><button class="rb-back" type="button" data-close><span class="ar">←</span>空間に戻る</button><a class="rb-next" href="#top"><small>ENTRANCE</small>入口に戻る<span class="ar">↑</span></a></div>
+</div>
+<button class="room-x" id="roomX" type="button" aria-label="部屋を出て空間に戻る"><i></i>CLOSE</button>
+
+
+<script>
+/* ===== 中身（ここを直せば、サイトに反映される） ===== */
+const WORKS = [
+  // id: 画像の名前（img/w/<id>-pc.jpg と -sp.jpg）, href: 作品ページ, tone: 作品ごとの舞台の色, mood: 世界観を表す言葉, glow: ギャラリーで壁にうつる光の色（glow2 = 床の色）
+  // 実際に担当したお店を載せるときは real:true を付ける（「実際に担当」と表示される）。付けないものは「架空のお店・コンセプト作品」と表示される
+  { id:'noire',  href:'noire/',        jp:'NOIRÉ', mood:'黒 ・ 深紅 ・ 高級感', glow:'182,28,46', en:'Nail atelier, Ginza', kind:'ネイルアトリエ', tone:'linear-gradient(150deg,#2B1416,#0C0909)', feature:true,
+    text:'スクロールに合わせて、光が爪の上を流れる。動きで見せる、高級店のページ。開いた瞬間から、お店の世界に入ってもらう作りです。' },
+  { id:'migiwa', href:'works/migiwa/', jp:'汀', mood:'海 ・ 夕暮れ ・ 静けさ', glow:'238,178,148', glow2:'96,132,172', en:'Seaside inn — TEI', kind:'海辺の宿', tone:'linear-gradient(160deg,#9FB1BE,#3F5361)',
+    text:'夕方の海と、大きな一文字。泊まる前に、宿の空気が伝わるように。七部屋だけの宿という設定です。' },
+  { id:'itto',   href:'works/itto/',   jp:'鮨 一灯', mood:'余白 ・ 灯り ・ 上質', glow:'224,162,94', en:'Sushi counter', kind:'鮨店', tone:'linear-gradient(160deg,#6A4A32,#21160F)',
+    text:'八席のカウンター。写真と短い言葉で、店の静けさを。予約の電話までを、迷わず一本道に。' },
+  { id:'nail',   href:'works/nail/',   jp:'宵紅', mood:'白 ・ 藍 ・ 上品', glow:'188,206,226', en:'Private nail salon', kind:'ネイルサロン', tone:'linear-gradient(160deg,#C9CED6,#6F7A89)',
+    text:'指先の写真を大きく。静かで上品な色だけで、まとめました。今月のデザインから予約までを1ページに。' },
+  { id:'hair',   href:'works/hair/',   jp:'糸遊', mood:'自然光 ・ 素材感 ・ 洗練', glow:'228,142,82', en:'Hair & colour atelier', kind:'美容室', tone:'linear-gradient(160deg,#C79A6B,#5E3E26)',
+    text:'料金は「〜」まで正直に。はじめての日の流れも、先に載せています。' },
+  { id:'esthe',  href:'works/esthe/',  jp:'水輪', mood:'水 ・ 石 ・ 静けさ', glow:'216,212,202', en:'Private skin atelier', kind:'エステサロン', tone:'linear-gradient(160deg,#D8D3CB,#8D867C)',
+    text:'施術の流れ・料金・キャンセルのこと。はじめての方が気になることを、先に全部。' },
+];
+const STEPS = [
+  ['Instagramからお問い合わせ','DMに「見本」とひとことでも大丈夫です。'],
+  ['メッセージでヒアリング','載せたい内容や、お店の雰囲気をうかがいます。'],
+  ['無料で見本を制作','お店の名前で、見本を作ります。'],
+  ['完成したサイトをご確認','公開前の無料修正は2回まで。一緒に仕上げます。'],
+  ['ご納得いただけたらお支払い','お支払いは、完成したサイトを見てから。'],
+  ['お支払いの確認後に公開','お店専用のアドレスで公開します。'],
+];
+const QA = [
+  ['本当に20,000円で制作できますか？','はい。制作費は20,000円（税込）です。このほか、ドメインの取得・更新費用（年2,000円ほどが目安）を、お店にご負担いただきます。','※大幅な仕様変更・追加機能は、別途お見積もりとなります。'],
+  ['月額費用はありますか？','月額の制作費はかかりません。ドメインの更新費用など、公開に必要な費用は、ご相談の際に先にご説明します。',''],
+  ['制作期間はどれくらいですか？','必要な情報・写真・素材がすべてそろってから、原則7〜14日です。ご確認や素材のご準備に時間がかかった場合は、その分延びます。',''],
+  ['修正はできますか？','公開前の無料修正は2回まで承ります。一緒に確認しながら仕上げます。','※大幅な仕様変更・追加機能は、別途お見積もりとなります。'],
+  ['スマートフォンに対応していますか？','はい。スマートフォンで見やすいことを一番に作っています。パソコンでもきれいに表示されます。',''],
+  ['ご納得いただけなかった場合は？','料金はかかりません。サイトは公開せず、納品もしません。ご納得いただけた場合のみ、お支払いを確認してから公開します。',''],
+  ['ドメイン費用はどうなりますか？','お店の名義で取得・管理し、取得・更新の費用はお店のご負担です（年2,000円ほどが目安。ドメインによって変わります）。取得や設定は、こちらでサポートします。',''],
+];
+/* 自己紹介（About）。※いまは仮の文章。年齢・出身は入れていない */
+const INTRO = 'YUKI WEB は、松本 悠生がひとりで作っています。小さなお店の魅力を、Webでちゃんと伝えたい。そう思って、ホームページを作っています。最初のご相談から公開まで、同じひとりが担当します。';
+const FACTS = [['制作','ひとりで、最初から最後まで'],['やりとり','インスタのDM・メール'],['対応','全国どこからでも']];
+const VALUES = [
+  ['料金を、先にはっきり。','追加でかかるものは、作りはじめる前にお伝えします。'],
+  ['お店の言葉と写真で。','業種や雰囲気に合わせて、お店ごとに作ります。'],
+  ['見てから、決めてもらう。','お支払いは、完成したサイトにご納得いただけてから。'],
+];
+/* 作るもの・料金（Service） */
+const INCL = [['スマホで見やすい1ページ','One page'],['メニュー・料金・アクセス・営業日','Contents'],['LINE・インスタ・電話への予約ボタン','Booking'],['お店専用アドレスの取得・設定サポート','Domain'],['広告の表示なし','No ads']];
+const TERMS = [['月額の制作費','なし'],['ドメイン費用','お店のご負担（実費）'],['無料修正','公開前に2回まで'],['お支払い','完成後・ご納得いただけてから'],['制作期間','原則7〜14日']];   // 3D の料金の板に出る。くわしい説明は下の HTML（.price）に
+const WHY = 'いまは実績を増やしている段階のため、この価格でお受けしています。';
+
+/* ===== 組み立て ===== */
+document.getElementById('worklist').innerHTML = WORKS.map((w,i)=>`
+  <article id="work-${w.id}" class="work${w.feature?' feature':''}${!w.feature && i%2===0?' flip':''}">
+    <a class="stage mask" href="${w.href}" style="--tone:${w.tone}" aria-label="${w.jp} のサイトを見る">
+      <div class="browser" data-speed="-0.02"><div class="bar"><i></i><i></i><i></i></div><img src="img/w/${w.id}-pc.jpg" alt="${w.jp}（${w.kind}）のパソコン表示" loading="lazy" width="1600" height="1000"></div>
+      <div class="phone" data-speed="0.05"><img src="img/w/${w.id}-sp.jpg" alt="${w.jp}（${w.kind}）のスマホ表示" loading="lazy" width="640" height="1385"></div>
+    </a>
+    <div class="txt">
+      <div class="fig rv">Fig. ${String(i+1).padStart(2,'0')} — ${w.en}</div>
+      <h3 class="rv d1">${w.jp}</h3>
+      <div class="kind rv d1"><span>${w.kind}</span>${w.real ? '<span class="real">実際に担当</span>' : '<span>架空のお店・コンセプト作品</span>'}</div>
+      <p class="rv d2">${w.text}</p>
+      <a class="tlink rv d2" href="${w.href}">サイトを見る<span class="ar">→</span></a>
+    </div>
+  </article>`).join('');
+document.getElementById('steps').innerHTML = STEPS.map(([t,d],i)=>`<li class="rv d${i%3}"><span class="n">${i+1}</span><b>${t}</b><p>${d}</p></li>`).join('');
+document.getElementById('introTx').textContent = INTRO;
+document.getElementById('whyTx').textContent = WHY;
+document.getElementById('facts').innerHTML = FACTS.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+document.getElementById('vals').innerHTML = VALUES.map(([t,d],i)=>`<li class="rv d${i}"><span class="ser">0${i+1}</span><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+document.getElementById('inc').innerHTML = INCL.map(([k,v])=>`<li>${k}<span class="ser">${v}</span></li>`).join('');
+document.getElementById('qa').innerHTML = QA.map(([q,a,n],i)=>`<details${i===0?' open':''}><summary><span class="ser">Q${i+1}</span>${q}<i></i></summary><div class="ans">${a}${n?`<small>${n}</small>`:''}</div></details>`).join('');
+
+/* ===== 動き ===== */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // 「戻る」で、建物の中の位置がずれないように
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -8% 0px'});
+const RV = '.rv,.mask,.split';
+document.querySelectorAll(RV).forEach(el=>io.observe(el));
+// 作品の写真は、画面に近づいたら先に読み込む（枠が開く前は「見えていない」扱いになり、ブラウザ任せだと読み込みが遅れるため）
+const eager = w => w.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+const near = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ eager(e.target); near.unobserve(e.target);} }),{rootMargin:'700px 0px',scrollMargin:'700px 0px'});
+// 順番は「最初の画面 → 3D → 作品の写真」。3D の読み込みが終わるか、下へ読み進めたら、写真の先読みを始める
+let nearOn = false; const startNear = () => { if (nearOn) return; nearOn = true; document.querySelectorAll('.work').forEach(w=>near.observe(w)); };
+addEventListener('scroll', function f(){ if (scrollY > innerHeight * .3) { startNear(); removeEventListener('scroll', f); } }, { passive: true });
+
+const $ = id => document.getElementById(id), root = document.documentElement;
+const nav = $('nav'), stage = $('stage'), journey = $('top'), heroIn = $('heroIn'), scrollC = document.querySelector('.scroll-c'), hint = $('hint'), enter = $('enter'), prog = $('prog'), viewBtn = $('viewBtn');
+const cover = [heroIn, scrollC];
+const par = [...document.querySelectorAll('[data-speed]')];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const G = () => root.classList.contains('gl');   // いま 3D 版か
+
+/* 建物の中の道（3D 版）。カメラは奥（z がマイナスの方向）へ進む。入口のホール → 通路A（Works） → 通路B（About） → 丸いホール（Service / Contact）。
+   SEG = [z どこから, z どこまで, 画面いくつ分のスクロールで進むか]。数字を大きくすると、その区間がゆっくりになる。
+   場所の位置（z）は js/world.js の建物と合わせてある（world.js の Z1 = -92.9 / Z2 = -134.8 / Z3 = -176.6 / ZEND = -210.6） */
+const SEG = [[-23.5,-107.4,3.2],[-107.4,-113,.6],[-113,-138,3.1],[-138,-149.3,.8],[-149.3,-154,.5],[-154,-171,1.9],[-171,-177,.6],[-177,-196,1.9],[-196,-209.3,.9]];
+const SCREENS = SEG.reduce((a, s) => a + s[2], 0);
+const PATH = [[0, SEG[0][0]]]; { let acc = 0; for (const s of SEG) { acc += s[2]; PATH.push([acc / SCREENS, s[1]]); } }
+const pOf = z => { for (let i = 0; i < PATH.length - 1; i++) { const [p0, z0] = PATH[i], [p1, z1] = PATH[i + 1]; if (z <= z0 && z >= z1) return p0 + (p1 - p0) * (z0 - z) / (z0 - z1); } return z > PATH[0][1] ? 0 : 1; };
+root.style.setProperty('--screens', SCREENS.toFixed(2));
+/* from = その部屋が始まる z / hold = メニューなどから飛ぶときに立つ z / cta = 下に出るボタンの文字 */
+const ZONES = [
+  { id:'atrium',  from:99,     hold:-23.5,  no:'00', en:'Entrance', jp:'入口' },
+  { id:'works',   from:-107.8, hold:-119,    no:'01', en:'Works',    jp:'制作作品',          cta:'作品を見る' },
+  { id:'about',   from:-149.6, hold:-153.4,  no:'02', en:'About',    jp:'YUKI WEB について', cta:'YUKI WEB について' },
+  { id:'service', from:-173.5, hold:-176.7,  no:'03', en:'Service',  jp:'作るものと料金',    cta:'料金と流れを見る' },
+  { id:'contact', from:-200,   hold:-209.3,  no:'04', en:'Contact',  jp:'お問い合わせ',      cta:'お問い合わせを見る' },
+];
+ZONES.forEach((z, i) => { z.to = i < ZONES.length - 1 ? pOf(ZONES[i + 1].from) : 1.01; z.holdP = pOf(z.hold); });
+
+const scrollMax = () => Math.max(0, journey.offsetHeight - stage.offsetHeight);
+let world = null, P = 0, zone = null;
+function parallax(r){ if (reduce) return; const vh = innerHeight;
+  par.forEach(el=>{ if (r && !r.contains(el)) return; const b = el.parentElement.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return; const d = (b.top + b.height/2 - vh/2); el.style.setProperty(el.classList.contains('phone')?'--pp':'--py', (d*parseFloat(el.dataset.speed)).toFixed(1)+'px'); });
+}
+function frame(){
+  if (!G()) { nav.classList.toggle('solid', scrollY > innerHeight * .72); parallax(); return; }   // シンプル版
+  const p = P = scrollMax() ? clamp(scrollY / scrollMax()) : 0;
+  if (world) world.setP(p);
+  const to = clamp(1 - p / .03);                       // 言葉と作品の写真は、進みはじめたら消える
+  for (const el of cover) { el.style.setProperty('--ho', to.toFixed(3)); el.style.setProperty('--ty', (-(1 - to) * 60).toFixed(1) + 'px'); el.style.pointerEvents = to > .5 ? '' : 'none'; }
+  heroIn.style.pointerEvents = 'none';
+  stage.style.setProperty('--ov', (.2 + .8 * to).toFixed(3));
+  const z = ZONES.find(z => p < z.to) || ZONES[ZONES.length - 1];
+  if (z !== zone) { zone = z; $('locNo').textContent = z.no + ' / 04'; $('locName').textContent = `${z.en} — ${z.jp}`; if (z.cta) $('enterTx').textContent = z.cta; }
+  enter.classList.toggle('on', !!z.cta);
+  hint.style.setProperty('--hi', z.id === 'atrium' && p < .05 ? 1 : 0);
+  prog.style.setProperty('--pg', p.toFixed(3));
+}
+let ticking = false;
+const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; if (!root.classList.contains('in-room')) frame(); }); } };
+addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+const jumpTo = y => { root.style.scrollBehavior = 'auto'; scrollTo(0, y); frame(); requestAnimationFrame(() => { root.style.scrollBehavior = ''; }); };
+
+/* 部屋の中のスクロール（作品の奥行き・ナビの色） */
+document.querySelectorAll('.room').forEach(r => r.addEventListener('scroll', () => requestAnimationFrame(() => { if (!G()) return; nav.classList.toggle('solid', r.scrollTop > 40); parallax(r); }), { passive: true }));
+
+/* 3D 版: 部屋の中身を開く・閉じる（タップした場所から丸く広がる） */
+const ROOM_OF = { works:'works', about:'about', service:'service', flow:'service', faq:'service', contact:'contact' };
+let cur = null, lastFocus = null, pauseT = 0;
+function openRoom(id, sub, push = true, pt){
+  const r = $('room-' + id); if (!r || !G()) return;
+  if (cur && cur !== r) { cur.style.transition = 'none'; cur.classList.remove('open'); void cur.offsetWidth; cur.style.transition = ''; }
+  if (!cur) lastFocus = document.activeElement;
+  const z = ZONES.find(z => z.id === id);                // 建物の中でも、その部屋まで進んでおく
+  if (zone !== z) { jumpTo(z.holdP * scrollMax()); if (world) world.warp(z.holdP); }
+  [...r.querySelectorAll('.work')].slice(0, 2).forEach(eager);   // 開いた部屋の、最初の作品の写真をすぐ読み込む
+  const o = pt || { x: innerWidth / 2, y: innerHeight * .88 };
+  r.style.setProperty('--cx', o.x + 'px'); r.style.setProperty('--cy', o.y + 'px'); void r.offsetWidth;
+  r.querySelectorAll(RV).forEach(el => { el.classList.remove('on'); io.observe(el); });
+  r.scrollTop = 0; r.classList.add('open'); r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); cur = r; root.classList.add('in-room');
+  nav.classList.toggle('dark', r.classList.contains('dark')); nav.classList.remove('solid');
+  const t = sub && sub !== id && $(sub);
+  if (t) setTimeout(() => r.scrollTo({ top: t.getBoundingClientRect().top - r.getBoundingClientRect().top + r.scrollTop - 90, behavior: 'smooth' }), 650);
+  const url = '#' + (sub && ROOM_OF[sub] ? sub : id);
+  if (push) history.pushState({ room: id }, '', url); else history.replaceState({ room: id }, '', url);
+  clearTimeout(pauseT); pauseT = setTimeout(() => world && cur && world.pause(true), 1300);
+  setTimeout(() => $('roomX').focus({ preventScroll: true }), 400);
+}
+function closeRoom(push = true){
+  if (!cur) return; const r = cur; cur = null;
+  clearTimeout(pauseT); if (world && G()) world.pause(false);
+  r.classList.remove('open'); r.removeAttribute('role'); r.removeAttribute('aria-modal'); root.classList.remove('in-room'); frame();
+  nav.classList.add('dark'); nav.classList.remove('solid');
+  if (push) history.pushState({}, '', location.pathname + location.search);
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+/* 3D 版: その部屋まで移動する（メニューなどから）。遠いときは、いったん暗くして切り替わる */
+function goRoom(id){ const z = ZONES.find(z => z.id === id); if (!z) return; closeRoom();
+  if (T()) { if (id === 'works') { if (world) world.go('cor'); } else openRoom(id); return; }   // 歩いて見る版: 作品は廊下へ。ほかの部屋は、まだ中身を開くだけ（段階2で部屋を作る）
+  jumpTo(z.holdP * scrollMax()); if (world) world.warp(z.holdP); }
+$('enterBtn').addEventListener('click', e => { const b = e.currentTarget.getBoundingClientRect(); if (zone && zone.cta) openRoom(zone.id, null, true, { x: b.left + b.width / 2, y: b.top + b.height / 2 }); });
+$('roomX').addEventListener('click', () => closeRoom());
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeRoom()));
+addEventListener('popstate', e => { if (!G()) return; const id = e.state && e.state.room; if (id) openRoom(id, null, false); else closeRoom(false); });
+// ページ内のリンク（#works など）
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1), top = id === 'top' || id === '';
+  if (!G()) {   // シンプル版: その場所までスクロールするだけ
+    if (top) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (id === 'go') { e.preventDefault(); $('works').scrollIntoView({ behavior: 'smooth' }); }
+    return;
+  }
+  if (top) { e.preventDefault(); closeRoom(); if (T()) { if (world) world.go('lobby'); return; } jumpTo(0); if (world) world.warp(0); return; }
+  if (id === 'go') { e.preventDefault(); scrollTo({ top: pOf(-4) * scrollMax(), behavior: 'smooth' }); return; }
+  const rid = ROOM_OF[id]; if (!rid) return; e.preventDefault();
+  if (a.closest('.menu') || a.closest('.hero')) goRoom(rid);   // メニュー・入口のカード → その部屋へ移動
+  else openRoom(rid, id, true, { x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2 });   // 部屋の中のリンク → 次の部屋の中身を開く
+});
+
+/* メニュー */
+(function(){ const b = $('menuBtn'), m = $('menu'), lab = $('menuLab');
+  const set = o => { m.classList.toggle('open', o); nav.classList.toggle('open', o); root.classList.toggle('menu-on', o); b.setAttribute('aria-expanded', o); m.setAttribute('aria-hidden', !o); lab.textContent = o ? 'CLOSE' : 'MENU'; if (!cur) document.body.style.overflow = o ? 'hidden' : ''; };
+  b.addEventListener('click', () => set(!m.classList.contains('open')));
+  m.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (m.classList.contains('open')) set(false); else closeRoom(); });
+})();
+
+/* ===== 3D 版とシンプル版の切り替え =====
+   ・最初はシンプル版（ふつうのページ）で表示して、言葉と作品をすぐ見せる
+   ・3D は最初の画面が出たあとに読み込み、準備ができたら入口の画面に重ねる（もう下まで読み進めていたら、切り替えない）
+   ・3D が動かない端末、「動きを減らす」設定・通信量の節約設定の端末は、シンプル版のまま。右上のボタンでいつでも切り替えられる */
+const NEXT = root.classList.contains('next'), T = () => root.classList.contains('tour');   // 「歩いて見る版」（js/tour.js）。標準。?old のときだけ前の版
+let can3d = NEXT || (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
+const store = { get: () => { try { return sessionStorage.getItem('yw-view'); } catch (e) { return null; } }, set: v => { try { sessionStorage.setItem('yw-view', v); } catch (e) {} } };
+const lite = reduce || !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+let loading = null;
+const btnText = () => { viewBtn.hidden = !can3d;
+  if (NEXT) { const on = G(), wait = !on && loading && !world;   // 歩いて見る版: 「3D / 2D」の切り替え。いまどちらかを、明るいほうで示す
+    viewBtn.innerHTML = `<b class="${on ? 'on' : ''}${wait ? ' wait' : ''}"><i>3D</i></b><b class="${on ? '' : 'on'}"><i>2D</i></b>`; viewBtn.setAttribute('aria-label', on ? '表示の切り替え（いまは 3D。押すと 2D のふつうのページにします）' : '表示の切り替え（いまは 2D。押すと 3D の空間にします）'); return; }
+  viewBtn.innerHTML = G() ? 'シンプル版<span class="pc">で見る</span>' : loading && !world ? '3D 準備中…' : '3D版<span class="pc">で見る</span>'; };
+function enter3d(){
+  if (!world || (G() && !NEXT)) return;
+  root.classList.add('gl'); if (NEXT) root.classList.add('tour'); nav.classList.remove('solid'); zone = null; jumpTo(0); world.pause(false); world.jump(0); frame(); btnText();
+}
+function leave3d(){
+  closeRoom(false); root.classList.remove('gl', 'tour'); if (world) world.pause(true);
+  for (const el of cover) { el.style.removeProperty('--ho'); el.style.removeProperty('--ty'); el.style.pointerEvents = ''; }
+  stage.style.removeProperty('--ov'); hint.style.removeProperty('--hi'); nav.classList.add('dark'); jumpTo(0); btnText();
+}
+function load3d(asked){
+  if (!can3d) return;
+  if (!loading) { root.classList.add('ld'); if (!NEXT) import('three').catch(() => {});   // 3D の部品を、world.js と同時に取りに行く（順番待ちをなくす）
+    loading = (NEXT ? import('./js/tour.js').then(m => m.initTour({ el: $('tour'), works: WORKS, reduce, contact: { ig: (document.querySelector('.ig-fix') || {}).href, mail: (document.querySelector('a[href^="mailto:"]') || { getAttribute() {} }).getAttribute('href') }, onOpen: (id, x, y) => openRoom('works', 'work-' + id, true, { x, y }), onRoom: id => openRoom(id) }))
+      : import('./js/world.js').then(m => m.initWorld({ canvas: $('gl'), data: window.YW.data, path: PATH, onPick: (room, sub, x, y) => openRoom(room, sub, true, { x, y }), fontCss: window.YWF })))
+      .then(w => { world = w; w.pause(!(NEXT && G())); return true; }, e => { console.warn('3D unavailable:', e); can3d = false; root.classList.remove('tour', 'gl'); root.classList.add('no3d'); return false; })
+      .finally(() => { root.classList.remove('ld'); btnText(); startNear(); });
+  }
+  btnText();
+  loading.then(ok => { if (ok && (asked || (scrollY < innerHeight * .3 && !$('menu').classList.contains('open')))) enter3d(); });
+}
+viewBtn.addEventListener('click', () => { if (G()) { store.set('simple'); leave3d(); } else { store.set('3d'); load3d(true); } });
+window.YW = { data: { works: WORKS, steps: STEPS, intro: INTRO, facts: FACTS, values: VALUES, incl: INCL, terms: TERMS, why: WHY }, pOf, mode: () => G() ? '3d' : 'simple' };
+if (!can3d) root.classList.add('no3d');
+else if (T()) { let on = false; const go = () => { if (!on) { on = true; load3d(false); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 500); }   // 歩いて見る版: 最初の画面（写真と言葉）を先に出してから、動きを始める
+else if (store.get() === 'simple' || (lite && store.get() !== '3d')) root.classList.add('lite');
+else { // 最初の画面（言葉と写真）が出てから、3D を読み込む
+  let started = false; const go = () => { if (started) return; started = true; setTimeout(() => load3d(false), 60); };
+  const img = stage.querySelector('.poster'); if (img.complete) go(); else { img.addEventListener('load', go); img.addEventListener('error', go); }
+  setTimeout(go, 1800);
+}
+if (!can3d || root.classList.contains('lite')) startNear();
+btnText(); frame();
+
+/* 問い合わせの星 */
+(function(){ const c = document.getElementById('stars'), x = c.getContext('2d'); const draw = ()=>{ const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio); c.width = w*d; c.height = h*d; x.scale(d,d); let s = 7; const r = ()=> (s = (s*9301+49297)%233280)/233280; for(let i=0;i<Math.round(w*h/9000);i++){ const m=r(); x.fillStyle=`rgba(246,233,210,${.12+m*.4})`; x.beginPath(); x.arc(r()*w, r()*h*.75, .5+m*1.1, 0, 7); x.fill(); } }; draw(); addEventListener('resize', ()=>{ x.setTransform(1,0,0,1,0,0); draw(); }); })();
+</script>
 </body>
 </html>
