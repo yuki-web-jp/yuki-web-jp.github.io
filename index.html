@@ -14,7 +14,7 @@
 <!-- 書体は、画面を出すのを待たせないように後から読み込む（届くまでは端末の書体で表示） -->
 <script>window.YWF = new Promise(function (r) { window.__fc = r; setTimeout(r, 5000); });</script>
 <script>/* 作り直し中の「歩いて見る版」: 2026-12-14 から標準。前の版は出さない（オーナー 12/14「消して新しいのに」） */
-(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem('yw-view')}catch(e){}d.classList.add('next');
+(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem('yw-view');if(sessionStorage.getItem('yw-gal')){sessionStorage.removeItem('yw-gal');sessionStorage.setItem('yw-view','simple');s='simple'}}catch(e){}d.classList.add('next');addEventListener('pagehide',function(){try{sessionStorage.removeItem('yw-gal')}catch(e){}});
 var lite=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
 if(s!=='simple'&&!(lite&&s!=='3d'))d.classList.add('tour','gl')})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400;500;600&family=Shippori+Mincho+B1:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all';__fc()">
@@ -790,6 +790,7 @@ html.tour{overscroll-behavior:none}
   *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .t-flr i,.fx-hs polyline,.fx-ln,.t-p1 .h.jp,.t-v .h.en,.t-p1 .rf,.vw li::before,.t-v1::after,.t-v2::after,.t-v3::after,.t-v4::after{filter:none!important}
   .t-flr i,.fx-hs polyline{animation:none!important;opacity:0!important}
+  .t-cl,.t-flr,.t-bay i{display:none}   /* 天井・床の板と壁の小さな光は、スマホでは出さない（下は説明の板に隠れてほとんど見えず、メモリを大きく使う） */
   .t-p:not(.t-p1){background:rgba(15,19,26,.74)}
   html .t-ctp,html .t-v1,html .t-v2,html .t-v3,html .t-v4{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(112deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 26%),linear-gradient(165deg,rgba(255,255,255,.96),rgba(242,246,251,.93) 44%,rgba(229,236,245,.95))!important}
   .t-name,.t-go,.t-back,.t-peek,.btn-hud,.room-x{background-color:rgba(15,19,26,.72)}

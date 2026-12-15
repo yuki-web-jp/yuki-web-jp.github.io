@@ -151,7 +151,7 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
   const V = { ho: 0, hz: 1, hb: 0, hx: 0, hy: 0, lo: 0, lz: 1, lb: 0, lx: 0, co: 0, cz: ZC, cb: 0, cx: 0, wo: 0, gr: 0, gp: 0, gz: 0, sr: -T0, bo: 0, fo: 0, far: 0, bg: 0, fi: 0, fs: .1, fb: 0, dk: 0 };
   let s = 0, sT = 0, sv = 0, mx = 0, my = 0, mxT = 0, myT = 0, raf = 0, last = 0, paused = false, turned = false;
   const tws = [], waiters = [];
-  const show = (sc, o) => { sc.style.opacity = o; const v = o > .001; if (v !== sc._on) { sc._on = v; sc.classList.toggle('on', v); } };
+  const show = (sc, o) => { sc.style.opacity = o; const v = o > .001; if (v !== sc._on) { sc._on = v; sc.classList.toggle('on', v); } sc.style.visibility = narrow && !v ? 'hidden' : ''; };
   const blur = (sc, o, a) => { if (a > .5 && o < .012) o = .012; sc._bl.style.opacity = o;   // その部屋にいるあいだは、目に見えない濃さで先に描いておく（動きだした瞬間に、絵の用意で引っかからないように）
     sc._bl.style.visibility = o > .001 ? 'visible' : 'hidden'; };   // ぼかしの絵は、移動中だけ出す
   function draw() {
@@ -170,7 +170,7 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
       const x0 = (TOT - V.sr) * U, z0 = RW * U, x = x0 + ((TOT - s) * U + P1 * Math.sin(psi) - x0) * V.gp, z = z0 + (P1 * Math.cos(psi) - z0) * V.gp;
       wall.style.perspective = P + 'px'; wall.style.perspectiveOrigin = `${ox}px ${oy}px`;
       rm.style.transform = `translate3d(${ox}px,${oy}px,${P}px) rotateY(${-ph}rad) translate3d(${-x}px,${U - JY}px,${-z}px)`;
-      const sc = TOT - x / U, lo = sc - M * 1.9, hi = sc + DEND + M * 2 + (M * 2.5 - DEND - M * 2) * V.gp;   // カメラから見える範囲の区切りだけを出す（見えない所の絵を、持たないように）
+      const sc = TOT - x / U, lo = sc - M * (narrow ? 1.4 : 1.9), hi = narrow ? sc + M * 2.2 + M * 1.6 * (1 - V.gp) : sc + DEND + M * 2 + (M * 2.5 - DEND - M * 2) * V.gp;   // スマホは、見える所のすぐまわりだけ   // カメラから見える範囲の区切りだけを出す（見えない所の絵を、持たないように）
       for (const e of segs) { const on = e._s0 + M > lo && e._s0 < hi; if (on !== e._on) { e._on = on; e.style.display = on ? '' : 'none'; } }
       wall.style.setProperty('--bo', V.bo); wall.style.setProperty('--fo', V.fo); wall.style.setProperty('--far', V.far); }
     show(hall, V.ho); blur(hall, V.hb, V.ho); if (V.ho > .001) hall._b.style.transform = `translate3d(${V.hx * hall._W - mx * 7}px,${V.hy * hall._H - my * 4}px,0) scale(${V.hz})`;
@@ -277,7 +277,9 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
     pLobby.classList.toggle('on', on && k === 'lobby'); pCor.classList.toggle('on', on && k === 'cor'); pExit.classList.toggle('on', on && k === 'exit'); pHall.forEach((p, j) => p.classList.toggle('on', on && k === 'hall' && st.j === j));
     if (nameBtn) nameBtn.tabIndex = on && k === 'lobby' ? 0 : -1;
     vnav.classList.toggle('on', k === 'hall' && on); vnav.querySelectorAll('button').forEach((b, j) => { const c = k === 'hall' && st.j === j; b.classList.toggle('on', c); if (c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); b.tabIndex = on && k === 'hall' ? 0 : -1; });
-    if (on && (k === 'cor' || k === 'work')) wall.classList.add('warm');   // 廊下に着いて止まってから、壁・床・天井の絵を、目に見えない濃さで先に描いておく（壁のほうへ向きはじめた瞬間に引っかからないように）
+    if (on && (k === 'cor' || k === 'work') && !narrow) wall.classList.add('warm');   // スマホではしない（全部の壁を先に描くと、メモリが足りなくなってページが読み直される）
+      // 廊下に着いて止まってから、壁・床・天井の絵を、目に見えない濃さで先に描いておく（壁のほうへ向きはじめた瞬間に引っかからないように）
+    if (narrow) { try { if (k === 'cor' || k === 'work') sessionStorage.setItem('yw-gal', '1'); else sessionStorage.removeItem('yw-gal'); } catch (e) {} }   // スマホがギャラリーで落ちて読み直したら、次は 2D で開く（index.html の最初の script）
     root.classList.toggle('t-lite', k === 'hall'); if (k === 'exit' || (k === 'work' && st.i >= n - 2)) needHall();   // ホールは床が白いので、右下のボタンを濃くする
     if (on && k === 'work') { const w = works[st.i], c = pCap.children; c[0].textContent = `${String(st.i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} — ${w.kind}`; c[1].firstElementChild.textContent = w.jp; c[1].lastElementChild.textContent = w.mood || ''; pCap.style.setProperty('--c', w.glow || '200,215,235'); c[2].firstElementChild.textContent = w.real ? '実際に担当' : '架空のお店・コンセプト作品'; }
     pCap.classList.toggle('on', on && k === 'work');
