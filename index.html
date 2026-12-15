@@ -14,7 +14,9 @@
 <!-- 書体は、画面を出すのを待たせないように後から読み込む（届くまでは端末の書体で表示） -->
 <script>window.YWF = new Promise(function (r) { window.__fc = r; setTimeout(r, 5000); });</script>
 <script>/* 作り直し中の「歩いて見る版」: 2026-12-14 から標準。前の版は出さない（オーナー 12/14「消して新しいのに」） */
-(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem('yw-view');if(sessionStorage.getItem('yw-gal')){sessionStorage.removeItem('yw-gal');sessionStorage.setItem('yw-view','simple');s='simple'}}catch(e){}d.classList.add('next');addEventListener('pagehide',function(){try{sessionStorage.removeItem('yw-gal')}catch(e){}});
+(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem('yw-view');if(sessionStorage.getItem('yw-gal')){sessionStorage.removeItem('yw-gal');sessionStorage.setItem('yw-view','simple');s='simple'}
+/* インスタ・LINE・TikTok などアプリの中のブラウザは、使えるメモリが少なく 3D で落ちる（オーナー 12/16）。最初は 2D で開く。右上のボタンで 3D にもできる */
+if(!s&&/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|musical_ly|TikTok|Bytedance|Twitter|XWEB|MicroMessenger/i.test(navigator.userAgent)){sessionStorage.setItem('yw-view','simple');s='simple'}}catch(e){}d.classList.add('next');addEventListener('pagehide',function(){try{sessionStorage.removeItem('yw-gal')}catch(e){}});
 var lite=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
 if(s!=='simple'&&!(lite&&s!=='3d'))d.classList.add('tour','gl')})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400;500;600&family=Shippori+Mincho+B1:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all';__fc()">
