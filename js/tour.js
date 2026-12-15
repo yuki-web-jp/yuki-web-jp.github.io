@@ -32,8 +32,8 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
 
   /* ---------- 画面の部品 ---------- */
   const scene = (cls, fx) => { const s = mk(`<div class="t-sc ${cls}"><div class="t-tn"><div class="t-box"><img class="t-ph" alt="" decoding="async"><img class="t-bl" alt="" decoding="async"><div class="t-fx">${fx}</div></div></div></div>`); s._tn = s.firstElementChild; s._b = s._tn.firstElementChild; [s._ph, s._bl, s._fx] = s._b.children; return s; };
-  // ①ロビー: 床の光のライン（入口へ流れる。ひかえめに）、球体（押すと相談の窓が開く）
-  const lobby = scene('t-lobby', `<svg class="fx-ln" viewBox="0 0 110 340" preserveAspectRatio="none" aria-hidden="true"><polygon points="12.5,340 17.5,340 102.4,8 101.6,8"/></svg><div class="fx-run l"><i></i></div><div class="fx-sph"><i></i></div><button class="t-orb" type="button" aria-label="球体にふれて、相談の窓を開く"><i></i><b></b><span>相談する</span></button>`);
+  // ①ロビー: 床の光のライン（入口へ流れる。ひかえめに）、球体（押すと「ABOUT YUKI WEB」の窓が開く）
+  const lobby = scene('t-lobby', `<svg class="fx-ln" viewBox="0 0 110 340" preserveAspectRatio="none" aria-hidden="true"><polygon points="12.5,340 17.5,340 102.4,8 101.6,8"/></svg><div class="fx-run l"><i></i></div><div class="fx-sph"><i></i></div><button class="t-orb" type="button" aria-label="球体にふれて、YUKI WEB についての窓を開く"><i></i><b></b><span>ABOUT</span></button>`);
   const orb = lobby._fx.querySelector('.t-orb');
   // ②廊下: 床のライン（写真にもともとある線）を光が流れる、窓の外のネオン、窓を伝う雨
   const cor = scene('t-cor', `<div class="fx-rain"><i></i></div>${NEON.map(([x, y, c, d], i) => `<b class="fx-n" style="left:${x}%;top:${y}%;--c:${c};--d:${d}s;--dl:${(-i * .83).toFixed(2)}s"></b>`).join('')}<div class="fx-run c"><i></i></div>`);
@@ -47,21 +47,44 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
   const pLobby = el.querySelector('#tpLobby');
   const pCor = mk(`<div class="t-p t-pc"><span class="k">02 GALLERY</span><span class="h jp">制作作品</span><span class="s">右の壁に、${n}つの作品が並んでいます。</span></div>`);
   const pExit = mk(`<div class="t-p t-pc"><span class="k">NEXT — 03 VIEW</span><span class="h jp">展望ホール</span><span class="s">この先に、料金とご相談の窓口があります。</span></div>`);
-  // ③展望ホールの中で止まる3か所の言葉（どれも、いまのページにある言葉と数字）
+  // ③展望ホールの中で止まる6か所（ご相談・ご依頼のための場所）。板の形と大きさは、場所ごとに変える（同じ形の板を並べない）
+  const mail = (contact.mail || '').replace(/^mailto:/, '');
+  const IGI = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor" stroke="none"/></svg>`;
+  const VS = [['intro', 'INTRO', 'はじめに'], ['service', 'SERVICE', 'できること'], ['price', 'PRICE', '料金'], ['process', 'PROCESS', '制作の流れ'], ['why', 'WHY', '一人で担当'], ['contact', 'CONTACT', 'ご相談']];
   const pHall = [
-    mk(`<div class="t-p t-pc t-ph"><span class="k">03 VIEW — SERVICE &amp; PRICE</span><span class="h jp">ホームページ 1ページ <span class="nb">20,000円<small>税込</small></span></span><span class="s">完成したサイトを見て、ご納得いただけた場合のみお支払い。</span><span class="b"><button type="button" class="t-open" data-room="service">料金と流れを見る<span class="ar">→</span></button></span></div>`),
-    mk(`<div class="t-p t-pc t-ph"><span class="k">03 VIEW — ABOUT</span><span class="h jp">ひとりで営む、小さな<br>Webデザインスタジオです。</span><span class="s">お話をうかがう人と、作る人が同じです。</span><span class="b"><button type="button" class="t-open" data-room="about">YUKI WEB について<span class="ar">→</span></button></span></div>`),
-    mk(`<div class="t-p t-pc t-ph"><span class="k">03 VIEW — CONTACT</span><span class="h jp">まずは、お店の名前で<br>見本を無料で。</span><span class="s">InstagramのDMに「見本」とひとこと送ってください。</span><span class="b">${contact.ig ? `<a class="t-cb" href="${contact.ig}" target="_blank" rel="noopener">Instagram で相談する<span class="ar">↗</span></a>` : ''}${(contact.mail || '') ? `<a class="t-cb" href="${contact.mail}">メールで相談する</a>` : ''}</span></div>`),
+    // 1. INTRODUCTION: 板を置かず、夜景の上に大きな文字だけ
+    mk(`<div class="t-p t-v t-v0"><span class="k">03 VIEW — INTRODUCTION</span><span class="h en">A NEW PERSPECTIVE<br>FOR YOUR BUSINESS</span><span class="ln"></span><span class="s jp">お店やブランドの魅力を、<br class="nw">Webサイトという形に。</span><span class="s2">デザインから制作、公開まで。<br>一つひとつの個性に向き合い、<br class="nw">オリジナルのWebサイトを制作します。</span></div>`),
+    // 2. SERVICE: 横に長いガラスの帯。4つを細い線で区切る（カードにしない）
+    mk(`<div class="t-p t-v t-v1"><span class="k">SERVICE</span><span class="h en">WHAT WE DO</span><ol class="vs">
+      <li><b>01</b><strong>Webサイトのデザイン</strong><span>お店の雰囲気に合わせて、色・写真・文字の見せ方を考えます。</span></li>
+      <li><b>02</b><strong>Webサイトの制作</strong><span>考えたデザインを、コードで一つひとつ形にします。</span></li>
+      <li><b>03</b><strong>スマートフォン対応</strong><span>スマホでも読みやすく、操作しやすいページにします。</span></li>
+      <li><b>04</b><strong>公開サポート</strong><span>ドメインの取得や、公開の設定をお手伝いします。</span></li></ol></div>`),
+    // 3. PRICE: いちばん目立つ板。料金と「ご納得いただけた場合にお支払い」をはっきり
+    mk(`<div class="t-p t-v t-v2"><span class="k">PRICE</span><span class="h en">SIMPLE &amp; TRANSPARENT</span><span class="pl">ONE-PAGE WEBSITE</span><span class="yen"><i>¥</i>20,000<small>（税込）</small></span><span class="pn">1ページのWebサイト制作</span><span class="pay"><em>PAYMENT</em>完成したサイトをご確認いただいた後、<br>ご納得いただけた場合にお支払い</span><ul class="pi"><li>月額管理費なし</li><li>ドメイン取得・更新費用は別途</li></ul><button type="button" class="t-tx" data-room="service">くわしい条件・よくあるご質問<span class="ar">→</span></button></div>`),
+    // 4. PROCESS: 光の線の上に、6つの点（スマホでは縦に並ぶ）
+    mk(`<div class="t-p t-v t-v3"><span class="k">PROCESS</span><span class="h en">FROM IDEA TO WEBSITE</span><ol class="vp">${[['CONTACT', 'Instagram DMなどからご相談'], ['HEARING', 'お店やご希望についてヒアリング'], ['DESIGN &amp; BUILD', 'デザイン・制作'], ['REVIEW', '完成したサイトをご確認'], ['PAYMENT', 'ご納得いただけた場合にお支払い'], ['DELIVERY', '公開・納品']].map(([e, j], i) => `<li${i === 4 ? ' class="em"' : ''}><i></i><b>${String(i + 1).padStart(2, '0')}</b><strong>${e}</strong><span>${j}</span></li>`).join('')}</ol></div>`),
+    // 5. WHY YUKI WEB: 左に言葉、右に4つの特徴（細い線で区切る）
+    mk(`<div class="t-p t-v t-v4"><div class="l"><span class="k">WHY YUKI WEB</span><span class="h en">ONE PERSON,<br>ONE CONSISTENT VISION</span><span class="s">ご相談を伺う人と、実際にサイトを制作する人は同じです。最初のお話から完成まで、一人の制作者が一貫して担当します。</span></div><ul class="vw"><li>相談から制作まで、同じ人が担当</li><li>お店ごとに、デザインを考える</li><li>テンプレートをそのまま使い回さない</li><li>完成したサイトを確認してから、お支払い</li></ul></div>`),
+    // 6. CONTACT: 板を置かず、大きな言葉と、Instagram の相談ボタン（いまの Instagram のリンクをそのまま使う）
+    mk(`<div class="t-p t-v t-v5"><span class="k">CONTACT</span><span class="h en">LET’S TALK ABOUT<br>YOUR BUSINESS.</span><span class="s">まずは、お店やブランドについて<br class="nw">聞かせてください。<br>まだ具体的に決まっていなくても大丈夫です。<br class="nw">お気軽にご相談ください。</span><span class="b">${contact.ig ? `<a class="t-cb t-ig" href="${contact.ig}" target="_blank" rel="noopener">${IGI}Instagram で相談する<span class="ar">↗</span></a>` : ''}</span>${mail ? `<a class="t-ml" href="mailto:${mail}"><span>メールでのご相談</span>${mail}</a>` : ''}</div>`),
   ];
+  const NH = pHall.length;
+  // ホールの中の案内（いまどこか・押すとそこへ）。PC は文字、スマホは点
+  const vnav = mk(`<nav class="t-vn" aria-label="展望ホールの中の案内">${VS.map(([, e, j], i) => `<button type="button" data-j="${i}" aria-label="${e}（${j}）"><i></i><span>${e}</span></button>`).join('')}</nav>`);
   const pCap = mk(`<div class="t-p t-cap"><span class="k"></span><span class="h jp"><span></span><small></small></span><span class="s"><span class="tag"></span><button type="button" class="t-open">作品を開く<span class="ar">→</span></button></span></div>`);
   const hud = mk(`<div class="t-hud" role="navigation" aria-label="いまいる場所（押すと、その部屋へ移動します）"><button type="button" data-go="0"><b>01</b>Lobby</button><i></i><button type="button" data-go="1"><b>02</b>Gallery</button><i></i><button type="button" data-go="2"><b>03</b>View</button></div>`);
   const go = mk(`<button class="t-go" type="button"><span></span><i></i></button>`), goTx = go.firstElementChild;
-  const back = mk(`<button class="t-back" type="button"><i></i>ロビーへ戻る</button>`);
+  const back = mk(`<button class="t-back" type="button" aria-label="ロビーへ戻る"><i></i><span>ロビー<span class="t-bk2">へ戻る</span></span></button>`);   // スマホでは「‹ ロビー」と短く（ホールの案内に場所をゆずる）
   const peek = mk(`<button class="t-peek" type="button"><span></span><i></i></button>`), peekTx = peek.firstElementChild;
-  const mail = (contact.mail || '').replace(/^mailto:/, '');
-  const ct = mk(`<div class="t-ct" role="dialog" aria-modal="true" aria-label="相談する"><div class="t-p t-ctp"><button class="t-x" type="button" aria-label="閉じる"></button><span class="k">CONTACT</span><span class="h jp">ご相談はこちら</span><span class="s">ホームページのこと、お気軽にどうぞ。</span><span class="b">${contact.ig ? `<a class="t-cb" href="${contact.ig}" target="_blank" rel="noopener">Instagram で相談する<span class="ar">↗</span></a>` : ''}${mail ? `<a class="t-cb" href="mailto:${mail}">メールで相談する</a>` : ''}</span>${mail ? `<span class="m">${mail}</span>` : ''}</div></div>`);
+  // ロビーの窓（2つ）: 球体 → ABOUT YUKI WEB ／ 名前（YUKI WEB の四角い印） → 松本 悠生のこと。どちらも、閉じるとロビーに戻る
+  const dlg = {
+    about: mk(`<div class="t-ct" role="dialog" aria-modal="true" aria-labelledby="tdAb"><div class="t-p t-ctp t-ab"><button class="t-x" type="button" aria-label="閉じて、ロビーに戻る"></button><span class="k">ABOUT YUKI WEB</span><span class="h jp" id="tdAb">小さなWebデザインスタジオ。</span><span class="ln"></span><span class="s">ご相談からデザイン、制作まで、<br>ゆうきが真心込めて担当させていただきます。</span><span class="s">お店やブランドが持つ個性を、<br>それぞれのお店に合ったデザインで表現します。</span><span class="b"><button type="button" class="t-cb" data-v="intro">サービスと料金を見る<span class="ar">→</span></button><button type="button" class="t-tx" data-x>ロビーに戻る</button></span></div></div>`),
+    owner: mk(`<div class="t-ct" role="dialog" aria-modal="true" aria-labelledby="tdOw"><div class="t-p t-ctp t-ow"><button class="t-x" type="button" aria-label="閉じて、ロビーに戻る"></button><span class="k">YUKI WEB — OWNER</span><span class="h jp" id="tdOw">松本 悠生</span><span class="q"><span>お店に来る前から<br class="nw">お店の良さをお客様へ。</span><span>コードで一つ一つ丁寧に作ることで<br>唯一無二のサイトへ。</span></span><span class="b"><button type="button" class="t-cb" data-d="about">ABOUT YUKI WEB<span class="ar">→</span></button><button type="button" class="t-tx" data-x>ロビーに戻る</button></span></div></div>`),
+  };
   el.prepend(lobby, bk, cor, wall, hall, vg, flash, dk);   // bk = 廊下・壁の後ろに敷く暗い面（体の向きを変えるあいだ、ロビーの写真が透けて見えないように）
-  el.append(pCor, pExit, pCap, ...pHall, hud, back, peek, go, ct);
+  el.append(pCor, pExit, pCap, ...pHall, vnav, hud, back, peek, go, dlg.about, dlg.owner);
+  const nameBtn = pLobby && pLobby.querySelector('.t-name');
   cor._fx.firstElementChild.style.setProperty('--rain', (() => {   // 雨のしずく（小さな模様を1枚作って、くり返し流す）
     const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d'); let r = 11; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
     x.strokeStyle = '#d7e8ff'; x.lineCap = 'round';
@@ -107,7 +130,8 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
     // 作品は大きく見せる: PC は画面の幅の6割ほど、スマホは幅の7割ほど（上は現在地の表示、下は説明の板に重ならない大きさ）
     [FW, FH, FG, PSI] = narrow ? [.975, 1.74, .3, .35] : [2.36, 1.475, .33, .3];
     JY = Math.round(vh * (narrow ? .84 : .88)); U = narrow ? Math.min(vh * .84 / 2.52, (JY - 128) / (FG + FH)) : Math.min(vw / 3.8, vh * .425);
-    HP = narrow ? [[1.04, 0, 0], [1.08, -.05, 0], [1.16, 0, -.006]] : [[1.04, 0, 0], [1.085, -.022, .004], [1.17, 0, -.01]];
+    // 6か所: 少しずつ窓へ寄り、左右へ小さく揺れる（ホールの広さを感じるように。大きくは動かさない）
+    HP = narrow ? [[1.04, 0, 0], [1.065, .03, 0], [1.09, 0, -.004], [1.115, -.03, 0], [1.14, .02, -.006], [1.17, 0, -.008]] : [[1.04, 0, 0], [1.065, .014, .002], [1.09, 0, -.002], [1.115, -.016, .002], [1.14, .012, -.004], [1.17, 0, -.01]];
     for (const [k, v] of [['--u', U + 'px'], ['--jy', JY + 'px'], ['--fw', FW], ['--fh', FH], ['--fg', FG], ['--gx', narrow ? .9 : 1.7]]) wall.style.setProperty(k, v);
     if (ch) { build(); rdy.lobby = setSrc(lobby, 'lobby'); rdy.cor = rdy.lobby.then(() => { lobby._bl.src = H + PH.lobby.blur; cor._bl.src = H + PH.cor.blur; return setSrc(cor, 'cor'); });
       rdy.wall = rdy.cor.then(() => { loadNear(-T0 + 9); return Promise.all(['wall-bay.webp', 'wall-floor.webp', 'wall-ceil.webp'].map(f => { const im = new Image(); im.src = H + f; return loaded(im); }).concat(loaded(frames[0].firstElementChild))); });
@@ -165,8 +189,8 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
   const tw = (dur, fn) => new Promise(res => { tws.push({ t0: now(), dur: Math.max(1, dur), fn, res }); kick(); });
 
   /* ---------- 止まる場所と、移動 ---------- */
-  const ST = [{ k: 'lobby' }, { k: 'cor' }, ...works.map((w, i) => ({ k: 'work', i })), { k: 'exit' }, { k: 'hall', j: 0 }, { k: 'hall', j: 1 }, { k: 'hall', j: 2 }], EX = 2 + n;   // EX = 奥の扉の前
-  let cur = 0, busy = false, drag = false, ctOn = false;
+  const ST = [{ k: 'lobby' }, { k: 'cor' }, ...works.map((w, i) => ({ k: 'work', i })), { k: 'exit' }, ...pHall.map((p, j) => ({ k: 'hall', j }))], EX = 2 + n;   // EX = 奥の扉の前
+  let cur = 0, busy = false, drag = false, dOn = null;   // dOn = ロビーで開いている窓（'about' / 'owner'）
   const glow = () => { flash.style.setProperty('--fx', cor._door[0] + 'px'); flash.style.setProperty('--fy', cor._door[1] + 'px'); };
   function place(st) {   // その場所に「着いた状態」にする
     V.lo = V.co = V.wo = V.ho = V.hb = V.lb = V.cb = V.cx = V.lx = V.fi = V.fb = V.gr = V.gp = V.gz = V.bo = V.fo = V.far = V.bg = 0;
@@ -241,7 +265,7 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
   const move = (a, b) => a.k === 'lobby' ? door(1) : b.k === 'lobby' ? door(-1) : a.k === 'hall' && b.k === 'hall' ? hallTo(b.j) : b.k === 'hall' ? gate(1) : a.k === 'hall' ? gate(-1) : a.k === 'cor' ? face(b.i, 1) : b.k === 'cor' ? face(a.i, -1) : b.k === 'exit' ? leave(1) : a.k === 'exit' ? leave(-1, b.i) : walk(b.i);
   async function goTo(i, force) {
     if (busy || i === cur || i < 0 || i >= ST.length) return; const a = ST[cur], b = ST[i]; busy = true; ui(false);
-    const near = Math.abs(i - cur) === 1 || (a.k === 'work' && b.k === 'work') || (a.k === 'cor' && b.k === 'work') || (a.k === 'work' && b.k === 'cor' && a.i < 2);
+    const near = Math.abs(i - cur) === 1 || (a.k === 'work' && b.k === 'work') || (a.k === 'cor' && b.k === 'work') || (a.k === 'work' && b.k === 'cor' && a.i < 2) || (a.k === 'hall' && b.k === 'hall');   // ホールの中は、離れた場所へも歩いて行く
     try { if (reduce || force || !near) await cut(b); else await move(a, b); }
     finally { cur = i; busy = false; quiet = now() - lastW < 160; draw(); ui(true); }
   }
@@ -251,26 +275,40 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
   const hudSet = j => hud.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === j); if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   function ui(on) { const st = ST[cur], k = st.k;
     pLobby.classList.toggle('on', on && k === 'lobby'); pCor.classList.toggle('on', on && k === 'cor'); pExit.classList.toggle('on', on && k === 'exit'); pHall.forEach((p, j) => p.classList.toggle('on', on && k === 'hall' && st.j === j));
+    if (nameBtn) nameBtn.tabIndex = on && k === 'lobby' ? 0 : -1;
+    vnav.classList.toggle('on', k === 'hall' && on); vnav.querySelectorAll('button').forEach((b, j) => { const c = k === 'hall' && st.j === j; b.classList.toggle('on', c); if (c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); b.tabIndex = on && k === 'hall' ? 0 : -1; });
     if (on && (k === 'cor' || k === 'work')) wall.classList.add('warm');   // 廊下に着いて止まってから、壁・床・天井の絵を、目に見えない濃さで先に描いておく（壁のほうへ向きはじめた瞬間に引っかからないように）
     root.classList.toggle('t-lite', k === 'hall'); if (k === 'exit' || (k === 'work' && st.i >= n - 2)) needHall();   // ホールは床が白いので、右下のボタンを濃くする
     if (on && k === 'work') { const w = works[st.i], c = pCap.children; c[0].textContent = `${String(st.i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} — ${w.kind}`; c[1].firstElementChild.textContent = w.jp; c[1].lastElementChild.textContent = w.mood || ''; pCap.style.setProperty('--c', w.glow || '200,215,235'); c[2].firstElementChild.textContent = w.real ? '実際に担当' : '架空のお店・コンセプト作品'; }
     pCap.classList.toggle('on', on && k === 'work');
     go.classList.toggle('on', on); back.classList.toggle('on', on && k !== 'lobby');
     const pk = on && k === 'lobby' && panMax > 0; peek.classList.toggle('on', pk); peek.dataset.d = V.lx ? 'l' : 'r'; peekTx.textContent = V.lx ? '戻る' : '球体を見る';
-    orb.tabIndex = on && k === 'lobby' && (!panMax || V.lx) ? 0 : -1; orb.classList.toggle('show', !fine && on && k === 'lobby' && (!panMax || !!V.lx));   // 指で使う画面では、球体が見えているあいだ「相談する」を出しておく
-    if (on) { const lastW_ = k === 'work' && st.i === n - 1; goTx.textContent = k === 'lobby' || k === 'exit' ? '次の部屋へ' : k === 'cor' ? '作品を見る' : k === 'hall' ? (st.j < 2 ? '次へ' : '最初のロビーへ') : lastW_ ? '奥の扉へ' : '次の作品へ'; hudSet(hudOf(st)); }
+    orb.tabIndex = on && k === 'lobby' && (!panMax || V.lx) ? 0 : -1; orb.classList.toggle('show', !fine && on && k === 'lobby' && (!panMax || !!V.lx));   // 指で使う画面では、球体が見えているあいだ「ABOUT」を出しておく
+    if (on) { const lastW_ = k === 'work' && st.i === n - 1; goTx.textContent = k === 'lobby' || k === 'exit' ? '次の部屋へ' : k === 'cor' ? '作品を見る' : k === 'hall' ? (st.j < NH - 1 ? `次へ — ${VS[st.j + 1][2]}` : '最初のロビーへ') : lastW_ ? '奥の扉へ' : '次の作品へ'; hudSet(hudOf(st)); }
   }
 
-  /* ---------- ロビーの球体: 近づくと光り、押すと相談の窓が開く ---------- */
-  function contactOpen(on) { if (on === ctOn) return; ctOn = on; ct.classList.toggle('on', on);
-    if (on) { orb.classList.remove('lit'); void orb.offsetWidth; orb.classList.add('lit'); setTimeout(() => { const a = ct.querySelector('a,button'); if (ctOn && a) a.focus({ preventScroll: true }); }, 420); }
-    else if (document.activeElement && ct.contains(document.activeElement)) orb.focus({ preventScroll: true }); }
-  orb.addEventListener('click', () => { if (idle() && ST[cur].k === 'lobby') contactOpen(true); });
-  ct.addEventListener('click', e => { if (e.target === ct || e.target.closest('.t-x')) contactOpen(false); });
+  /* ---------- ロビーの窓: 球体（近づくと光り、押すと ABOUT）と、名前（押すと 松本 悠生のこと） ---------- */
+  function panel(name) { name = name || null; if (name === dOn) return; const was = dOn; dOn = name;
+    for (const [k, d] of Object.entries(dlg)) d.classList.toggle('on', k === name);
+    if (name === 'about' && was !== 'owner') { orb.classList.remove('lit'); void orb.offsetWidth; orb.classList.add('lit'); }
+    if (name) setTimeout(() => { const d = dlg[dOn], a = d && d.querySelector('.b .t-cb'); if (a) a.focus({ preventScroll: true }); }, 420);
+    else if (document.activeElement && Object.values(dlg).some(d => d.contains(document.activeElement))) (was === 'owner' && nameBtn ? nameBtn : orb).focus({ preventScroll: true }); }
+  const contactOpen = on => panel(on ? 'about' : null);   // 前の名前（ほかから呼ばれても動くように残す）
+  orb.addEventListener('click', () => { if (idle() && ST[cur].k === 'lobby') panel('about'); });
+  if (nameBtn) nameBtn.addEventListener('click', () => { if (idle() && ST[cur].k === 'lobby') panel('owner'); });
+  for (const d of Object.values(dlg)) d.addEventListener('click', e => {
+    if (e.target === d || e.target.closest('.t-x,[data-x]')) return panel(null);
+    const b = e.target.closest('[data-d],[data-v]'); if (!b) return;
+    if (b.dataset.d) return panel(b.dataset.d);
+    panel(null); view(b.dataset.v); });
+  // 展望ホールの中の場所へ（メニューや ABOUT の窓からも使う）
+  const VJ = Object.fromEntries(VS.map(([id], j) => [id, j]));
+  function view(id) { const j = VJ[id] !== undefined ? VJ[id] : 0; return goTo(EX + 1 + j); }
+  vnav.addEventListener('click', e => { const b = e.target.closest('button[data-j]'); if (b && idle()) view(VS[+b.dataset.j][0]); });
   peek.addEventListener('click', async () => { if (!idle() || ST[cur].k !== 'lobby' || !panMax) return; busy = true; ui(false); await pan(!V.lx); busy = false; ui(true); });
 
   /* ---------- 操作: スクロール・スワイプ・キー・ボタン ---------- */
-  const idle = () => !busy && !paused && !ctOn && root.classList.contains('tour') && !root.classList.contains('in-room') && !root.classList.contains('menu-on');
+  const idle = () => !busy && !paused && !dOn && root.classList.contains('tour') && !root.classList.contains('in-room') && !root.classList.contains('menu-on');
   let lastW = -1e9, quiet = false, wAcc = 0, wT = 0, gAcc = 0, gB = 0, gOn = false, gBase = 0, gT = 0;
   function snap() {   // ギャラリー: 手を止めたら、いちばん近い作品の前で止まる。少しでも動かしていたら、その方向の次の作品へ
     gOn = false; if (busy || ST[cur].k !== 'work') { gAcc = 0; return; }
@@ -304,14 +342,14 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
     if (!p.m && p.ax === 2 && Math.abs(dy) > 44) goTo(cur + (dy < 0 ? 1 : -1)); };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   el.addEventListener('click', e => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
-  addEventListener('keydown', e => { if (ctOn && e.key === 'Escape') { e.preventDefault(); return contactOpen(false); }
+  addEventListener('keydown', e => { if (dOn && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); return panel(null); }
     if (!idle() || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key, g = ST[cur].k === 'work';
     if ((k === ' ' || k === 'Enter') && e.target.closest && e.target.closest('button,a')) return;
     if (k === 'Home') { e.preventDefault(); return goTo(0); }
     const d = k === 'ArrowDown' || k === 'PageDown' || k === ' ' ? 1 : k === 'ArrowUp' || k === 'PageUp' ? -1 : k === 'ArrowLeft' ? (g ? 1 : -1) : k === 'ArrowRight' ? (g ? -1 : 1) : 0;
     if (d) { e.preventDefault(); goTo(cur + d); } });
   go.addEventListener('click', () => { if (idle()) goTo(cur + 1 < ST.length ? cur + 1 : 0); });
-  pHall.forEach(p => p.addEventListener('click', e => { const b = e.target.closest('[data-room]'); if (b && idle() && onRoom) onRoom(b.dataset.room); }));
+  pHall.forEach(p => p.addEventListener('click', e => { const b = e.target.closest('[data-room]'); if (b && idle() && onRoom) onRoom(b.dataset.room); }));   // 料金の板の「くわしい条件・よくあるご質問」→ いまの料金と流れのページを開く
   back.addEventListener('click', () => { if (idle()) goTo(0); });
   hud.addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if (!b || !idle()) return; const j = +b.dataset.go; goTo(j === 0 ? 0 : j === 2 ? EX + 1 : 1, j === 1 && cur > 2); });
   const open = i => { const r = frames[i].getBoundingClientRect(); onOpen(works[i].id, r.left + r.width / 2, r.top + r.height / 2); };
@@ -323,11 +361,14 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
   rdy.lobby.then(() => { if (cur === 0 && !busy) { V.lo = 1; draw(); if (!reduce) tw(2600, k => { if (cur === 0 && !busy) V.lz = 1 + .015 * eOut(k); }); else V.lz = 1.015; } });
   let rT = 0; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { layout(); if (!busy) { place(ST[cur]); ui(true); } draw(); }, 120); });
   const api = {
-    pause(b) { paused = !!b; el.classList.toggle('paused', paused); if (paused) return contactOpen(false); if (el.clientWidth && (el.clientWidth !== vw || el.clientHeight !== vh)) { layout(); if (!busy) place(ST[cur]); } draw(); kick(); },
-    go(name) { contactOpen(false); goTo(name === 'lobby' ? 0 : 1, cur > 2); }, next: () => goTo(cur + 1), prev: () => goTo(cur - 1),
-    contact: () => contactOpen(true), look: () => peek.click(),
+    pause(b) { paused = !!b; el.classList.toggle('paused', paused); if (paused) return panel(null); if (el.clientWidth && (el.clientWidth !== vw || el.clientHeight !== vh)) { layout(); if (!busy) place(ST[cur]); } draw(); kick(); },
+    go(name) { panel(null); goTo(name === 'lobby' ? 0 : 1, cur > 2); }, next: () => goTo(cur + 1), prev: () => goTo(cur - 1),
+    // ABOUT の窓（メニューからも開ける。ロビー以外にいるときは、ロビーへ戻ってから開く）
+    async about(which = 'about') { if (busy) return; panel(null); if (cur !== 0) await goTo(0, cur > 1); if (cur === 0 && !paused) panel(which); },
+    view: id => { panel(null); return view(id); },
+    contact: () => { panel(null); return view('contact'); }, look: () => peek.click(),
     jump() {}, warp() {}, setP() {},
-    state: () => ({ cur, k: ST[cur].k, i: ST[cur].i, j: ST[cur].j, busy, s: +s.toFixed(3), stops: ST.length, pan: Math.round(V.lx), panMax: Math.round(panMax), contact: ctOn }),
+    state: () => ({ cur, k: ST[cur].k, i: ST[cur].i, j: ST[cur].j, busy, s: +s.toFixed(3), stops: ST.length, pan: Math.round(V.lx), panMax: Math.round(panMax), panel: dOn }),
   };
   window.__tour = api;
   return api;

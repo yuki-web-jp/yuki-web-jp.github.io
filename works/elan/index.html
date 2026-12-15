@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ÉLAN BEAUTY — 肌と髪を整える、静かなビューティーサロン（コンセプト作品）</title>
+<meta name="description" content="ÉLAN BEAUTY（エラン ビューティー）— 一人ひとりの肌と悩みに寄り添う、静かなビューティーサロン。架空のお店のコンセプト作品です。Concept work by YUKI WEB.">
+<meta name="theme-color" content="#F3EEE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Serif+JP:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+<style>
+:root{
+  --ivory:#F3EEE6; --paper:#EAE3D8; --sand:#DCD0C0; --taupe:#A8988A; --taupe2:#7C6E62;
+  --esp:#2A211B; --esp2:#3A2F27; --ink:#1F1915; --ink2:#4A4039; --mute:rgba(31,25,21,.56); --line:rgba(31,25,21,.14);
+  --serif:"Instrument Serif","Didot",serif; --label:"Instrument Sans","Helvetica Neue",sans-serif;
+  --min:"Noto Serif JP","Hiragino Mincho ProN",serif; --sans:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+  --pad:clamp(22px,4.4vw,72px); --ease:cubic-bezier(.22,.7,.12,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:2;letter-spacing:.04em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--sand)}
+.jp{word-break:auto-phrase;line-break:strict}
+.sp{display:none}
+.lab{font-family:var(--label);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase}
+.num{font-family:var(--serif);font-style:italic;letter-spacing:0}
+.fig{position:relative;overflow:hidden;background:var(--paper)}
+.fig img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- motion ---------- */
+.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+.reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease)}
+.reveal img{transform:scale(1.12);transition:transform 2.4s var(--ease)}
+.reveal.in{clip-path:inset(0 0 0 0)}
+.reveal.in img{transform:scale(1)}
+.par img{will-change:translate;position:relative;height:130%!important;top:-15%}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);color:#F6F1EA;transition:color .6s var(--ease),background .6s var(--ease),padding .6s var(--ease)}
+.hd::before{content:"";position:absolute;inset:0;background:rgba(243,238,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .6s var(--ease);z-index:-1;border-bottom:1px solid var(--line)}
+.hd.solid{color:var(--ink);padding-top:14px;padding-bottom:14px}
+.hd.solid::before{opacity:1}
+.hd.dark{color:var(--ivory)}
+.hd.dark::before{background:rgba(42,33,27,.86);border-color:rgba(243,238,230,.12)}
+.hd.dark .btn:hover span{color:var(--esp)}
+.wm{font-family:var(--serif);font-size:23px;letter-spacing:.2em;line-height:1;white-space:nowrap}
+.wm small{font-family:var(--label);font-size:9.5px;letter-spacing:.42em;margin-left:.9em;vertical-align:3px;opacity:.8}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a.l{position:relative;font-family:var(--label);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;padding:8px 0}
+.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}
+.nav a.l:hover::after,.nav a.l:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;font-family:var(--label);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;padding:13px 24px;border:1px solid currentColor;overflow:hidden;isolation:isolate;transition:color .6s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:currentColor;transform:translateY(101%);transition:transform .7s var(--ease);z-index:-1}
+.btn span{transition:color .6s var(--ease)}
+.btn .ar{display:inline-block;transition:transform .7s var(--ease)}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn:hover span,.btn:focus-visible span{color:var(--ivory)}
+.hd:not(.solid) .btn:hover span,.hd:not(.solid) .btn:focus-visible span{color:var(--esp)}
+.btn:hover .ar{transform:translateX(4px)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:1px;background:currentColor;transition:transform .6s var(--ease),top .6s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:25px}
+.menu-open .burger i:first-child{top:22px;transform:rotate(20deg)}
+.menu-open .burger i:last-child{top:22px;transform:rotate(-20deg)}
+.ov{position:fixed;inset:0;z-index:40;background:var(--esp);color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) calc(44px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.menu-open .ov{opacity:1;visibility:visible}
+.ov a{display:flex;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid rgba(243,238,230,.14);font-family:var(--serif);font-size:38px;line-height:1.2}
+.ov a small{font-family:var(--sans);font-size:12px;letter-spacing:.14em;opacity:.6;margin-left:auto}
+.ov p{margin-top:30px;font-size:11.5px;opacity:.55;letter-spacing:.1em}
+.menu-open .hd{color:var(--ivory)}
+.menu-open .hd::before{opacity:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;color:#F6F1EA;overflow:hidden;background:#1d1611}
+.hero .fig{position:absolute;inset:0;background:#1d1611}
+.hero .fig img{object-position:50% 38%;transform:scale(1.08);transition:transform 3.6s var(--ease),opacity 1.6s ease;opacity:0}
+.loaded .hero .fig img{transform:scale(1);opacity:1}
+.hero .fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,18,14,.42) 0%,rgba(24,18,14,0) 18%),linear-gradient(90deg,rgba(24,18,14,.62) 0%,rgba(24,18,14,.18) 46%,rgba(24,18,14,0) 70%),linear-gradient(0deg,rgba(24,18,14,.55) 0%,rgba(24,18,14,0) 42%)}
+.hero .in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero .lab{opacity:.8;margin-bottom:26px}
+.hero h1{font-family:var(--min);font-weight:300;font-size:clamp(30px,3.3vw,50px);line-height:1.62;letter-spacing:.12em}
+.hero .sub{margin-top:22px;font-size:14px;line-height:2.1;max-width:30em;color:rgba(246,241,234,.82)}
+.hero .big{font-family:var(--serif);font-size:clamp(64px,10.4vw,168px);line-height:.84;letter-spacing:.04em;text-align:right;white-space:nowrap}
+.hero .big em{display:block;font-size:.3em;letter-spacing:.62em;font-style:normal;font-family:var(--label);font-weight:400;margin:18px -.62em 0 0}
+.hero .tag{position:absolute;top:50%;right:var(--pad);transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--label);font-size:10.5px;letter-spacing:.3em;opacity:.7}
+.cue{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px;font-family:var(--label);font-size:10px;letter-spacing:.34em;color:rgba(246,241,234,.78)}
+.cue i{position:relative;width:1px;height:62px;background:rgba(246,241,234,.22);overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#F6F1EA;animation:cue 2.6s var(--ease) infinite}
+@keyframes cue{0%{top:-40%}70%,100%{top:100%}}
+.hero .ld{opacity:0;transform:translateY(18px);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}
+.loaded .hero .ld{opacity:1;transform:none}
+.loaded .hero .l2{transition-delay:.25s}.loaded .hero .l3{transition-delay:.45s}.loaded .hero .l4{transition-delay:.7s}
+
+/* ---------- section heads ---------- */
+.sec{position:relative;padding:clamp(110px,15vw,210px) var(--pad)}
+.sh{display:flex;align-items:baseline;gap:22px;margin-bottom:clamp(50px,6vw,90px)}
+.sh .num{font-size:20px;color:var(--taupe2)}
+.sh .rule{flex:0 0 64px;height:1px;background:var(--line);transform:translateY(-4px)}
+.sh .lab{color:var(--taupe2)}
+
+/* ---------- concept ---------- */
+.concept{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+.concept .sh{grid-column:1/-1}
+.concept .vt{grid-column:2/5;grid-row:2/4;writing-mode:vertical-rl;font-family:var(--min);font-weight:300;font-size:clamp(26px,2.5vw,38px);line-height:2.05;letter-spacing:.2em;height:min(30em,640px);justify-self:end;margin-right:clamp(0px,2vw,30px)}
+.concept .main{grid-column:6/13;grid-row:2}
+.concept .main .fig{aspect-ratio:16/10}
+.concept .main .fig img{object-position:60% 40%}
+.concept .txt{grid-column:6/10;grid-row:3;margin-top:clamp(40px,5vw,72px)}
+.concept .txt p{font-family:var(--min);font-size:16px;line-height:2.25;letter-spacing:.1em;color:var(--ink2)}
+.concept .txt p+p{margin-top:1.4em}
+.concept .side{grid-column:10/13;grid-row:3;margin-top:clamp(-120px,-8vw,-60px)}
+.concept .side .fig{aspect-ratio:4/5}
+.concept .side figcaption{margin-top:12px;font-size:11.5px;color:var(--mute);letter-spacing:.1em}
+.words{grid-column:2/12;grid-row:4;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(90px,10vw,150px);border-top:1px solid var(--line)}
+.words div{padding:28px 28px 0 0}
+.words b{display:block;font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;letter-spacing:.02em}
+.words span{display:block;margin-top:10px;font-size:13px;color:var(--ink2);line-height:1.9}
+
+/* ---------- menu ---------- */
+.menu{background:var(--paper)}
+.mgrid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:start}
+.mstage{position:sticky;top:110px;aspect-ratio:4/5;max-height:calc(100vh - 150px);width:100%}
+.mstage .fig{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease)}
+.mstage .fig img{transform:scale(1.06);transition:transform 2.6s var(--ease)}
+.mstage .fig.on{opacity:1}
+.mstage .fig.on img{transform:scale(1)}
+.mstage .cap{position:absolute;left:18px;bottom:16px;z-index:2;color:#F6F1EA;font-family:var(--label);font-size:10.5px;letter-spacing:.26em}
+.mhead h2{font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
+.mhead p{margin-top:20px;color:var(--ink2);max-width:30em}
+.mlist{list-style:none;margin-top:clamp(50px,5vw,80px);border-top:1px solid var(--line)}
+.mi{position:relative;display:grid;grid-template-columns:56px 1fr auto;column-gap:20px;padding:34px 0 32px;border-bottom:1px solid var(--line);cursor:default;transition:padding .7s var(--ease)}
+.mi::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.mi.on::before{transform:scaleX(1)}
+.mi .num{font-size:20px;color:var(--taupe2);padding-top:6px}
+.mi .en{font-family:var(--serif);font-size:clamp(30px,2.7vw,42px);line-height:1.1;letter-spacing:.01em;transition:transform .8s var(--ease)}
+.mi.on .en{transform:translateX(6px)}
+.mi h3{font-family:var(--min);font-weight:400;font-size:15px;letter-spacing:.14em;margin-top:8px}
+.mi p{grid-column:2/3;margin-top:12px;font-size:13.5px;color:var(--ink2);line-height:1.95;max-width:27em}
+.mi .meta{grid-column:3;grid-row:1/3;text-align:right;align-self:start;padding-top:6px}
+.mi .meta span{display:block;font-family:var(--label);font-size:11px;letter-spacing:.2em;color:var(--taupe2)}
+.mi .meta b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:.02em;margin-top:6px;white-space:nowrap}
+.mi .meta b small{font-family:var(--sans);font-size:11px;letter-spacing:.08em;margin-left:4px;color:var(--mute)}
+.mi .mfig{display:none}
+.mnote{margin-top:28px;display:flex;gap:14px;align-items:flex-start;font-size:12px;color:var(--mute);line-height:1.9}
+.mnote i{flex:0 0 auto;font-style:normal;font-family:var(--label);font-size:9.5px;letter-spacing:.2em;border:1px solid var(--line);padding:2px 8px;margin-top:2px}
+
+/* ---------- space ---------- */
+.space{padding-left:0;padding-right:0;padding-bottom:clamp(40px,6vw,90px);overflow:hidden}
+.space .sh,.space .intro{padding:0 var(--pad)}
+.space .intro{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-bottom:clamp(60px,7vw,110px)}
+.space .intro h2{grid-column:1/7;font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
+.space .intro p{grid-column:8/12;align-self:end;color:var(--ink2)}
+.wide{position:relative;height:min(88vh,900px);margin:0 var(--pad)}
+.wide .fig{position:absolute;inset:0}
+.wide .fig img{object-position:50% 80%}
+.wide .note{position:absolute;left:clamp(20px,3vw,44px);bottom:clamp(20px,3vw,40px);z-index:2;color:#F6F1EA;max-width:24em}
+.wide .note .lab{opacity:.8}
+.wide .note p{font-family:var(--min);font-size:clamp(17px,1.5vw,21px);letter-spacing:.12em;line-height:1.9;margin-top:10px;text-shadow:0 1px 18px rgba(0,0,0,.3)}
+.wide .fig::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,18,14,.42),rgba(24,18,14,0) 45%)}
+.pair{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 var(--pad);margin-top:clamp(90px,11vw,170px);align-items:start}
+.pair .a{grid-column:1/8}
+.pair .a .fig{aspect-ratio:5/4}
+.pair .b{grid-column:9/13;margin-top:clamp(120px,16vw,260px)}
+.pair .b .fig{aspect-ratio:3/4}
+.pair figcaption{display:flex;gap:16px;align-items:baseline;margin-top:16px;font-size:12.5px;color:var(--ink2);letter-spacing:.08em}
+.pair figcaption .num{font-size:16px;color:var(--taupe2)}
+.quote{grid-column:2/8;margin-top:clamp(60px,7vw,110px);font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.4vw,52px);line-height:1.2;color:var(--taupe2);letter-spacing:.005em}
+.strip{position:relative;margin:clamp(90px,11vw,170px) 0 0;height:min(56vw,620px)}
+.strip .fig{position:absolute;inset:0}
+.strip .fig img{object-position:50% 50%}
+.strip .cap{position:absolute;right:var(--pad);bottom:22px;z-index:2;color:#F6F1EA;font-family:var(--label);font-size:10.5px;letter-spacing:.26em}
+
+/* ---------- approach ---------- */
+.ap-top{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-bottom:clamp(70px,8vw,120px)}
+.ap-top h2{grid-column:1/8;font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
+.ap-top p{grid-column:8/12;align-self:end;color:var(--ink2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,3vw,48px);list-style:none;align-items:start}
+.st:nth-child(2){margin-top:clamp(60px,8vw,130px)}
+.st:nth-child(3){margin-top:clamp(120px,16vw,260px)}
+.st .fig{aspect-ratio:4/5;margin-bottom:28px}
+.st .row{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.st .row .num{font-size:44px;line-height:1;color:var(--taupe)}
+.st .row .lab{color:var(--taupe2)}
+.st h3{font-family:var(--min);font-weight:400;font-size:20px;letter-spacing:.14em;line-height:1.7}
+.st p{margin-top:12px;font-size:13.5px;color:var(--ink2);line-height:2}
+.promise{margin-top:clamp(90px,10vw,150px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.promise li{list-style:none;padding:26px 24px 0 0;font-size:13px;color:var(--ink2);line-height:1.9}
+.promise li b{display:block;font-family:var(--min);font-weight:400;font-size:15.5px;color:var(--ink);letter-spacing:.1em;margin-bottom:6px}
+
+/* ---------- access ---------- */
+.access{background:var(--esp);color:var(--ivory);padding-bottom:clamp(60px,8vw,120px)}
+.access .sh .num,.access .sh .lab{color:var(--taupe)}
+.access .sh .rule{background:rgba(243,238,230,.18)}
+.acc{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+.acc .fig{grid-column:1/6;aspect-ratio:4/5;background:var(--esp2)}
+.acc .body{grid-column:7/13}
+.acc h2{font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
+.acc .lead{margin-top:18px;color:rgba(243,238,230,.7);max-width:30em}
+.acc dl{margin-top:clamp(40px,4vw,60px);border-top:1px solid rgba(243,238,230,.16)}
+.acc dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgba(243,238,230,.16);font-size:14px}
+.acc dt{font-family:var(--label);font-size:11px;letter-spacing:.24em;color:var(--taupe);padding-top:3px}
+.acc dd small{display:block;font-size:11.5px;color:rgba(243,238,230,.5);margin-top:2px;letter-spacing:.06em}
+.ph-tag{display:inline-block;font-family:var(--label);font-size:9.5px;letter-spacing:.2em;border:1px solid rgba(243,238,230,.3);padding:1px 8px;margin-left:10px;vertical-align:2px;color:rgba(243,238,230,.7)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.access .btn{color:var(--ivory)}
+.access .btn:hover span,.access .btn:focus-visible span{color:var(--esp)}
+.access .btn.ghost{border-color:rgba(243,238,230,.3)}
+.btn[aria-disabled="true"]{cursor:default}
+
+.end{background:var(--esp);color:var(--ivory);padding:0 var(--pad) calc(36px + env(safe-area-inset-bottom));overflow:hidden}
+.end .mark{font-family:var(--serif);font-size:clamp(70px,17.5vw,300px);line-height:.8;padding-bottom:.18em;letter-spacing:.03em;white-space:nowrap;text-align:center;color:rgba(243,238,230,.92);padding-top:clamp(40px,6vw,90px)}
+.end .mark span{font-style:italic;color:var(--taupe)}
+.end .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(40px,5vw,70px);padding-top:22px;border-top:1px solid rgba(243,238,230,.14);font-family:var(--label);font-size:10.5px;letter-spacing:.18em;color:rgba(243,238,230,.6)}
+.end .foot .jpn{font-family:var(--sans);letter-spacing:.08em}
+.end .made{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border:1px solid rgba(243,238,230,.16);font-size:13px;color:rgba(243,238,230,.82)}
+.end .made b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.14em;color:var(--ivory);margin-right:18px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav a.l{display:none}
+  .concept .vt{grid-column:1/5}
+}
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .sp{display:inline}
+  br.pc-only{display:none}
+  .hd{padding:14px 18px}
+  .hd.solid{padding-top:10px;padding-bottom:10px}
+  .wm{font-size:20px}.wm small{display:none}
+  .nav{gap:6px}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .hero{min-height:560px}
+  .hero .fig img{object-position:52% 30%}
+  .hero .fig::after{background:linear-gradient(0deg,rgba(24,18,14,.82) 0%,rgba(24,18,14,.35) 48%,rgba(24,18,14,.05) 72%),linear-gradient(180deg,rgba(24,18,14,.35),rgba(24,18,14,0) 22%)}
+  .hero .in{grid-template-columns:1fr;gap:0;bottom:96px;left:22px;right:22px}
+  .hero .big{order:-1;text-align:left;font-size:19vw;margin-bottom:26px}
+  .hero .big em{margin:12px 0 0;letter-spacing:.5em;font-size:.2em}
+  .hero .lab{margin-bottom:14px}
+  .hero h1{font-size:23px;line-height:1.7;letter-spacing:.08em}
+  .hero .sub{font-size:13px;margin-top:14px}
+  .hero .tag{display:none}
+  .cue i{height:44px}
+  .sec{padding:96px 22px}
+  .sh{margin-bottom:40px;gap:14px}
+  .sh .rule{flex-basis:36px}
+  .concept{display:block}
+  .concept .vt{writing-mode:horizontal-tb;height:auto;width:auto;text-align:left;justify-self:start;margin-right:0;font-size:24px;line-height:1.8;letter-spacing:.1em;margin:0 0 40px}
+  .concept .txt{margin-top:34px}
+  .concept .txt p{font-size:15px;line-height:2.15}
+  .concept .side{width:62%;margin:44px 0 0 auto}
+  .words{grid-template-columns:1fr;margin-top:70px}
+  .words div{padding:22px 0;border-bottom:1px solid var(--line)}
+  .words b{font-size:30px}
+  .mgrid{display:block}
+  .mstage{display:none}
+  .mi{grid-template-columns:40px 1fr;padding:30px 0}
+  .mi .mfig{display:block;grid-column:1/-1;aspect-ratio:3/2;margin-bottom:22px}
+  .mi .en{font-size:30px}
+  .mi p{grid-column:1/-1;margin-top:14px}
+  .mi .meta{grid-column:1/-1;grid-row:auto;display:flex;justify-content:space-between;align-items:baseline;text-align:left;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+  .mi .meta b{margin:0;font-size:26px}
+  .space .sh,.space .intro{padding:0 22px}
+  .space .intro{display:block;margin-bottom:46px}
+  .space .intro p{margin-top:18px}
+  .wide{height:72vh;margin:0}
+  .pair{display:block;padding:0 22px;margin-top:70px}
+  .pair .b{width:70%;margin:56px 0 0 auto}
+  .quote{font-size:30px;margin-top:56px}
+  .strip{height:64vw;margin-top:70px}
+  .ap-top{display:block;margin-bottom:56px}
+  .ap-top p{margin-top:18px}
+  .steps{display:block}
+  .st{margin:0 0 64px!important}
+  .st:nth-child(2){width:86%;margin-left:auto!important}
+  .st .fig{aspect-ratio:4/3}
+  .promise{grid-template-columns:1fr 1fr;margin-top:30px}
+  .promise li{padding:22px 14px 0 0;font-size:12.5px}
+  .promise li b{font-size:14px;letter-spacing:.06em}
+  .acc{display:block}
+  .acc .fig{aspect-ratio:4/3;margin-bottom:46px}
+  .acc dl div{grid-template-columns:88px 1fr;gap:10px;font-size:13.5px}
+  .acts .btn{flex:1 1 100%;justify-content:space-between;padding:17px 22px}
+  .end .made{display:block}
+  .end .made b{display:block;margin-bottom:6px}
+  .end .foot{display:block}
+  .end .foot span{display:block;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv,.reveal,.reveal img,.hero .ld,.hero .fig img,.mstage .fig img{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+  .cue i::after{animation:none}
+  .mstage .fig{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a class="wm" href="#top" aria-label="ÉLAN BEAUTY トップへ">ÉLAN<small>BEAUTY</small></a>
+  <nav class="nav" aria-label="ページ内メニュー">
+    <a class="l" href="#concept">Concept</a>
+    <a class="l" href="#menu">Menu</a>
+    <a class="l" href="#space">Space</a>
+    <a class="l" href="#approach">Approach</a>
+    <a class="l" href="#access">Access</a>
+    <a class="btn" href="#access"><span>ご予約</span><span class="ar">→</span></a>
+    <button class="burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="ov"><i></i><i></i></button>
+  </nav>
+</header>
+<div class="ov" id="ov" aria-hidden="true">
+  <a href="#concept"><span class="num">01</span>Concept<small>想い</small></a>
+  <a href="#menu"><span class="num">02</span>Menu<small>メニュー</small></a>
+  <a href="#space"><span class="num">03</span>Space<small>空間</small></a>
+  <a href="#approach"><span class="num">04</span>Approach<small>ご来店の流れ</small></a>
+  <a href="#access"><span class="num">05</span>Access<small>アクセス・ご予約</small></a>
+  <p>架空のサロンのコンセプト作品です。</p>
+</div>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="fig"><img data-img="hero" data-w="1200,1800,2600" sizes="100vw" alt="窓からの光を受けて、目を閉じる女性" fetchpriority="high"></div>
+  <div class="in">
+    <div>
+      <p class="lab ld">Beauty salon — Skin &amp; Hair care</p>
+      <h1 class="jp ld l2">肌と髪に、<br>静かな余白を。</h1>
+      <p class="sub jp ld l3">一人ひとりの肌や髪、その日の気分に寄り添って。<br class="pc-only">日々のなかに、心地よい変化を届けるビューティーサロンです。</p>
+    </div>
+    <p class="big ld l4" aria-hidden="true">ÉLAN<em>BEAUTY</em></p>
+  </div>
+  <p class="tag" aria-hidden="true">A FICTIONAL CONCEPT SALON — YUKI WEB</p>
+  <a class="cue ld l4" href="#concept" aria-label="下へスクロール">SCROLL<i></i></a>
+</section>
+
+<!-- ===== CONCEPT ===== -->
+<section class="sec" id="concept">
+  <div class="concept">
+    <div class="sh rv"><span class="num">01</span><span class="rule"></span><span class="lab">Concept</span></div>
+    <h2 class="vt rv">自分らしい美しさと、<br>静かに向き合う時間。</h2>
+    <div class="main"><div class="fig reveal par" data-par="0.06"><img data-img="skin" data-w="900,1400,2000" sizes="(max-width:760px) 100vw, 56vw" alt="光の当たる肌と、閉じたまぶた" loading="lazy"></div></div>
+    <div class="txt">
+      <p class="jp rv">流行りの「正解」に合わせるのではなく、<br class="pc-only">その人の肌と髪が、いちばん心地よくいられる状態へ。</p>
+      <p class="jp rv d1">一人ひとりの肌や悩みに寄り添い、<br class="pc-only">日々のなかに、心地よい変化を。</p>
+    </div>
+    <figure class="side rv d2"><div class="fig"><img data-img="shadow" data-w="600,900,1300" sizes="(max-width:760px) 62vw, 24vw" alt="クリーム色の壁に落ちる、窓の影" loading="lazy"></div><figcaption>午後の光と、窓の影。</figcaption></figure>
+    <div class="words">
+      <div class="rv"><b>Listen</b><span>まず、話を聞くことから。<br>肌も髪も、その日の気分も。</span></div>
+      <div class="rv d1"><b>Gentle</b><span>強すぎず、急ぎすぎず。<br>心地よさを、いちばんに。</span></div>
+      <div class="rv d2"><b>Everyday</b><span>特別な日だけでなく、<br>毎日の自分が、少し楽になるように。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="sec menu" id="menu">
+  <div class="sh rv"><span class="num">02</span><span class="rule"></span><span class="lab">Menu</span></div>
+  <div class="mgrid">
+    <div class="mstage" aria-hidden="true">
+      <div class="fig on" data-k="0"><img data-img="facial" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
+      <div class="fig" data-k="1"><img data-img="headspa" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
+      <div class="fig" data-k="2"><img data-img="cream" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
+      <div class="fig" data-k="3"><img data-img="linen" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
+      <span class="cap" id="mcap">01 / 04</span>
+    </div>
+    <div>
+      <div class="mhead">
+        <h2 class="jp rv">いまの肌と髪に、<br>必要なものだけを。</h2>
+        <p class="jp rv d1">メニューは4つだけ。どれを選ぶか迷ったら、カウンセリングで一緒に決めましょう。</p>
+      </div>
+      <ol class="mlist">
+        <li class="mi on" data-k="0">
+          <div class="mfig fig"><img data-img="facial" data-w="600,900,1300" sizes="100vw" alt="フェイシャルの施術" loading="lazy"></div>
+          <span class="num">01</span>
+          <div><p class="en">Facial</p><h3>フェイシャル・トリートメント</h3></div>
+          <div class="meta"><span>75 MIN</span><b>¥16,500<small>例</small></b></div>
+          <p class="jp">クレンジングから、ていねいなハンドトリートメントまで。肌の状態に合わせて、使うものと手の強さを選びます。</p>
+        </li>
+        <li class="mi" data-k="1">
+          <div class="mfig fig"><img data-img="headspa" data-w="600,900,1300" sizes="100vw" alt="ヘッドスパの施術" loading="lazy"></div>
+          <span class="num">02</span>
+          <div><p class="en">Head Spa</p><h3>ヘッドスパ</h3></div>
+          <div class="meta"><span>60 MIN</span><b>¥12,100<small>例</small></b></div>
+          <p class="jp">頭皮をゆっくりほぐし、髪を洗い上げます。仕事終わりや、考えごとの多い日に。</p>
+        </li>
+        <li class="mi" data-k="2">
+          <div class="mfig fig"><img data-img="cream" data-w="600,900,1300" sizes="100vw" alt="ベージュの上の、白いクリーム" loading="lazy"></div>
+          <span class="num">03</span>
+          <div><p class="en">Hand &amp; Décolleté</p><h3>ハンド・デコルテケア</h3></div>
+          <div class="meta"><span>45 MIN</span><b>¥8,800<small>例</small></b></div>
+          <p class="jp">手もとと首まわりを、香りのよいクリームで。ほかのメニューに足すこともできます。</p>
+        </li>
+        <li class="mi" data-k="3">
+          <div class="mfig fig"><img data-img="linen" data-w="600,900,1300" sizes="100vw" alt="木のテーブルに重ねた、リネンのタオル" loading="lazy"></div>
+          <span class="num">04</span>
+          <div><p class="en">Élan Course</p><h3>エラン・コース（フェイシャル＋ヘッドスパ）</h3></div>
+          <div class="meta"><span>120 MIN</span><b>¥26,400<small>例</small></b></div>
+          <p class="jp">顔と頭を、ひと続きの時間で。はじめての方や、自分のために時間をとりたい日に。</p>
+        </li>
+      </ol>
+      <p class="mnote rv"><i>NOTE</i><span>表示している時間と料金は、コンセプト作品のための例です（税込表記・実在のお店の料金ではありません）。施術による効果を約束するものではありません。</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPACE ===== -->
+<section class="sec space" id="space">
+  <div class="sh rv"><span class="num">03</span><span class="rule"></span><span class="lab">Space</span></div>
+  <div class="intro">
+    <h2 class="jp rv">光と、素材と、<br>少しの静けさ。</h2>
+    <p class="jp rv d1">石、木、リネン、ガラス。手ざわりのある素材と、時間とともに移ろう自然光で、空間をつくりました。</p>
+  </div>
+  <div class="wide">
+    <div class="fig reveal par" data-par="0.1"><img data-img="room" data-w="1200,1800,2600" sizes="100vw" alt="窓の光が入る施術室" loading="lazy"></div>
+    <div class="note rv"><p class="lab">Treatment room</p><p class="jp">窓の光が届く、ひとつだけの施術室。</p></div>
+  </div>
+  <div class="pair">
+    <figure class="a"><div class="fig reveal par" data-par="0.05"><img data-img="chair" data-w="900,1400,2000" sizes="(max-width:760px) 100vw, 56vw" alt="窓辺の白いチェアとランプ" loading="lazy"></div><figcaption class="rv"><span class="num">i.</span>施術の前後に過ごす、窓辺のラウンジ。</figcaption></figure>
+    <figure class="b"><div class="fig reveal par" data-par="0.08"><img data-img="curtain" data-w="600,900,1300" sizes="(max-width:760px) 70vw, 30vw" alt="カーテン越しの光" loading="lazy"></div><figcaption class="rv"><span class="num">ii.</span>やわらかな光を通す、リネンのカーテン。</figcaption></figure>
+    <p class="quote rv" aria-hidden="true">“Quiet light,<br>honest materials.”</p>
+  </div>
+  <div class="strip">
+    <div class="fig reveal par" data-par="0.12"><img data-img="slit" data-w="1200,1800,2600" sizes="100vw" alt="高窓から差しこむ光と、壁の陰影" loading="lazy"></div>
+    <p class="cap">iii. — LIGHT FROM ABOVE</p>
+  </div>
+</section>
+
+<!-- ===== APPROACH ===== -->
+<section class="sec" id="approach">
+  <div class="sh rv"><span class="num">04</span><span class="rule"></span><span class="lab">Approach</span></div>
+  <div class="ap-top">
+    <h2 class="jp rv">ご来店から、<br>お帰りになるまで。</h2>
+    <p class="jp rv d1">施術の時間と同じくらい、話す時間と、休む時間を大切にしています。</p>
+  </div>
+  <ol class="steps">
+    <li class="st"><div class="fig reveal"><img data-img="freckle" data-w="600,900,1300" sizes="(max-width:760px) 100vw, 30vw" alt="そばかすのある肌の近景" loading="lazy"></div>
+      <div class="row rv"><span class="num">01</span><span class="lab">Counseling</span></div>
+      <h3 class="jp rv">肌と髪を、見て、聞く。</h3>
+      <p class="jp rv d1">いまの状態、気になっていること、苦手な香りや強さ。最初の15分ほどで、ゆっくりうかがいます。</p></li>
+    <li class="st"><div class="fig reveal"><img data-img="headspa2" data-w="600,900,1300" sizes="(max-width:760px) 86vw, 30vw" alt="施術者が、そっと耳もとに手を添える" loading="lazy"></div>
+      <div class="row rv"><span class="num">02</span><span class="lab">Treatment</span></div>
+      <h3 class="jp rv">その都度、確かめながら。</h3>
+      <p class="jp rv d1">手の強さや温度は、途中でも遠慮なくお伝えください。施術中は、話しても、眠ってしまっても大丈夫です。</p></li>
+    <li class="st"><div class="fig reveal"><img data-img="tea" data-w="600,900,1300" sizes="(max-width:760px) 100vw, 30vw" alt="木の上に影を落とす、白いカップ" loading="lazy"></div>
+      <div class="row rv"><span class="num">03</span><span class="lab">Aftercare</span></div>
+      <h3 class="jp rv">お茶を飲みながら、少し休む。</h3>
+      <p class="jp rv d1">施術のあとは、温かいお茶をご用意します。ご自宅でできるケアを、ひとつだけお伝えします。</p></li>
+  </ol>
+  <ul class="promise">
+    <li class="rv"><b>完全予約制</b>ほかのお客さまと重ならない時間に。</li>
+    <li class="rv d1"><b>無理なおすすめはしない</b>商品や回数券をすすめることはありません。</li>
+    <li class="rv d2"><b>香りを選べる</b>オイルの香りは、その日の気分で。</li>
+    <li class="rv d3"><b>パウダールーム</b>お帰りの前に、身支度を整えられます。</li>
+  </ul>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section class="sec access" id="access">
+  <div class="sh rv"><span class="num">05</span><span class="rule"></span><span class="lab">Access &amp; Reservation</span></div>
+  <div class="acc">
+    <div class="fig reveal"><img data-img="sill" data-w="700,1100,1500" sizes="(max-width:760px) 100vw, 40vw" alt="日の当たる窓辺の、小さな鉢植え" loading="lazy"></div>
+    <div class="body">
+      <h2 class="jp rv">駅から少し歩いた、<br>静かな通りに。</h2>
+      <p class="lead jp rv d1">ご予約は、お電話またはWebから。はじめての方は、カウンセリングの時間を含めて少し長めにお取りします。</p>
+      <dl class="rv d2">
+        <div><dt>ADDRESS</dt><dd>〒000-0000　○○市○○町 0-0-0<span class="ph-tag">SAMPLE</span><small>実在の住所ではありません</small></dd></div>
+        <div><dt>HOURS</dt><dd>10:00 – 19:00（最終受付 17:00）<span class="ph-tag">SAMPLE</span></dd></div>
+        <div><dt>CLOSED</dt><dd>火曜日・第3水曜日<span class="ph-tag">SAMPLE</span></dd></div>
+        <div><dt>TEL</dt><dd>000-0000-0000<span class="ph-tag">SAMPLE</span><small>実在の電話番号ではありません</small></dd></div>
+      </dl>
+      <div class="acts rv d3">
+        <a class="btn" href="#access" aria-disabled="true" data-demo><span>Webで予約する（見本）</span><span class="ar">→</span></a>
+        <a class="btn ghost" href="#access" aria-disabled="true" data-demo><span>LINEで相談する（見本）</span><span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <p class="mark" aria-hidden="true">Élan <span>beauty</span></p>
+  <div class="made rv"><div><b>YUKI WEB</b>このサイトは、架空のビューティーサロンのコンセプト作品です。</div><span>あなたのお店の写真と言葉で、作ります。</span></div>
+  <div class="foot"><span>ÉLAN BEAUTY — A FICTIONAL CONCEPT SALON</span><span class="jpn">店名・料金・住所・電話番号はすべて例です。写真：Unsplash</span><span>© 2026 YUKI WEB</span></div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+/* 写真（Unsplash。直接つないでいる） */
+const IMG = {
+  hero:'photo-1581182800629-7d90925ad072', skin:'photo-1627361358783-164528683cfe', shadow:'photo-1781545342501-dced7bb72aeb',
+  facial:'photo-1790244342922-ed883c586179', headspa:'photo-1757066033634-bbbf874ce525', cream:'photo-1585945037805-5fd82c2e60b1',
+  linen:'photo-1591625591034-75d303d2e1a4', room:'photo-1787651343620-8d5303006ecb', chair:'photo-1619992677751-cb736bd47e2e',
+  curtain:'photo-1768037320731-80340e8f01d2', slit:'photo-1774151731588-bd02ab5059f9', tea:'photo-1761384595903-9b339edd72ed',
+  sill:'photo-1775728601622-9068ca103cc3', freckle:'photo-1572262281472-20505d615a24', headspa2:'photo-1757066033606-b9552acb2dd0'
+};
+const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=78&w=${w}`;
+document.querySelectorAll('img[data-img]').forEach(im => {
+  const id = IMG[im.dataset.img], ws = im.dataset.w.split(',');
+  im.srcset = ws.map(w => `${U(id, w)} ${w}w`).join(', ');
+  im.src = U(id, ws[1]);
+});
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* 読み込み → ヒーローを出す */
+const heroImg = $('.hero img');
+const go = () => document.documentElement.classList.add('loaded');
+if (heroImg.complete) requestAnimationFrame(go); else { heroImg.addEventListener('load', go); heroImg.addEventListener('error', go); setTimeout(go, 2500); }
+
+/* なめらかなスクロール */
+let lenis = null;
+if (!REDUCED && window.Lenis) {
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
+const toHash = h => { const el = h === '#top' ? document.body : $(h); if (!el) return; if (lenis) lenis.scrollTo(h === '#top' ? 0 : el, { offset: h === '#top' ? 0 : -10 }); else el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); };
+
+/* ヘッダー：ヒーローを過ぎたら背景をつける */
+const hd = $('#hd'), acc = $('#access');
+const onScroll = () => {
+  const y = scrollY;
+  hd.classList.toggle('solid', y > innerHeight * 0.78);
+  hd.classList.toggle('dark', acc.getBoundingClientRect().top < 60);
+  if (!REDUCED) parallax();
+};
+
+/* 写真のゆっくりした動き */
+const pars = [...document.querySelectorAll('.par')];
+function parallax(){
+  const vh = innerHeight;
+  for (const el of pars) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) continue;
+    const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));      // 画面の真ん中で 0
+    const k = parseFloat(el.dataset.par) || .06;
+    el.firstElementChild.style.translate = `0 ${(-p * k * 100).toFixed(2)}%`;
+  }
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+/* 出てくる動き */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.rv,.reveal').forEach(el => REDUCED ? el.classList.add('in') : io.observe(el));
+
+/* メニュー：行に合わせて左の写真を切りかえる */
+const rows = [...document.querySelectorAll('.mi')], figs = [...document.querySelectorAll('.mstage .fig')], mcap = $('#mcap');
+const setRow = k => {
+  rows.forEach(r => r.classList.toggle('on', r.dataset.k == k));
+  figs.forEach(f => f.classList.toggle('on', f.dataset.k == k));
+  mcap.textContent = `0${+k + 1} / 04`;
+};
+rows.forEach(r => r.addEventListener('mouseenter', () => setRow(r.dataset.k)));
+const mio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setRow(e.target.dataset.k); }), { rootMargin: '-45% 0px -45% 0px' });
+rows.forEach(r => mio.observe(r));
+
+/* ページ内リンク・スマホのメニュー */
+const burger = $('#burger'), ov = $('#ov');
+const setMenu = on => {
+  document.body.classList.toggle('menu-open', on);
+  burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'メニューを閉じる' : 'メニューを開く');
+  ov.setAttribute('aria-hidden', !on);
+  if (lenis) on ? lenis.stop() : lenis.start();
+};
+burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault();
+  if (a.hasAttribute('data-demo')) { a.querySelector('span').textContent = 'コンセプト作品のため、予約はできません'; return; }
+  setMenu(false); toHash(a.getAttribute('href'));
+});
+</script>
+</body>
+</html>
