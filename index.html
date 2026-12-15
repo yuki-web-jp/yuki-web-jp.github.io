@@ -371,7 +371,7 @@ html.tour{overscroll-behavior:none}
 .tour .journey{height:100svh}
 .tour .nav{pointer-events:none}.tour .nav>*{pointer-events:auto}   /* 上の帯（透明）が、現在地のボタン（01 Lobby など）の上にかぶって押せなかったため。ロゴとメニューだけ押せる */
 .tour .poster{opacity:1;transition:none}
-.tour .t{display:block;position:absolute;inset:0;z-index:2;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.tour .t{display:block;position:absolute;inset:0;z-index:2;overflow:hidden;overflow:clip;touch-action:none;-webkit-user-select:none;user-select:none;color:#fff;-webkit-tap-highlight-color:transparent}
 .t-sc{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
 .t-sc.on{visibility:visible}
 .t-tn{position:absolute;inset:0}
@@ -782,6 +782,22 @@ html.tour{overscroll-behavior:none}
 }
 @media (max-width:600px) and (max-height:740px){.t-p.t-v{top:160px}}
 @media (max-width:370px){.t .t-vn{right:6px;padding:0}}   /* 幅の狭いスマホ: 「ロビー」とぶつからないように、案内を右へ寄せる */
+
+/* ===== スマホ・タブレットは軽くする（2026-12-16 オーナー「スマホで重くて起動しない」） =====
+   すりガラス（backdrop-filter）とぼかし・光のにじみ（filter）は、3D の中で使うとスマホの描画がとても重くなる。
+   スマホでは使わず、そのぶん下地の色を少し濃くして、文字の読みやすさは同じにする */
+@media (hover:none),(pointer:coarse),(max-width:900px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .t-flr i,.fx-hs polyline,.fx-ln,.t-p1 .h.jp,.t-v .h.en,.t-p1 .rf,.vw li::before,.t-v1::after,.t-v2::after,.t-v3::after,.t-v4::after{filter:none!important}
+  .t-flr i,.fx-hs polyline{animation:none!important;opacity:0!important}
+  .t-p:not(.t-p1){background:rgba(15,19,26,.74)}
+  html .t-ctp,html .t-v1,html .t-v2,html .t-v3,html .t-v4{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(112deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 26%),linear-gradient(165deg,rgba(255,255,255,.96),rgba(242,246,251,.93) 44%,rgba(229,236,245,.95))!important}
+  .t-name,.t-go,.t-back,.t-peek,.btn-hud,.room-x{background-color:rgba(15,19,26,.72)}
+  .t-vn{background:rgba(12,16,22,.62)}
+  .tour:not(.in-room) .ig-fix{background:rgba(24,28,34,.78)}
+  .menu{background:rgba(18,20,24,.96)}
+  .nav.solid{background:rgba(248,243,235,.97)}
+}
 </style>
 </head>
 <body>
@@ -941,8 +957,8 @@ const WORKS = [
   // 実際に担当したお店を載せるときは real:true を付ける（「実際に担当」と表示される）。付けないものは「架空のお店・コンセプト作品」と表示される
   { id:'noire',  href:'noire/',        jp:'NOIRÉ', mood:'黒 ・ 深紅 ・ 高級感', glow:'182,28,46', en:'Nail atelier, Ginza', kind:'ネイルアトリエ', tone:'linear-gradient(150deg,#2B1416,#0C0909)', feature:true,
     text:'スクロールに合わせて、光が爪の上を流れる。動きで見せる、高級店のページ。開いた瞬間から、お店の世界に入ってもらう作りです。' },
-  { id:'elan',   href:'works/elan/',   jp:'ÉLAN BEAUTY', mood:'自然光 ・ 石と布 ・ 静けさ', glow:'236,212,182', en:'Skin & hair care salon', kind:'ビューティーサロン', tone:'linear-gradient(160deg,#DCCFBE,#5A4636)',
-    text:'大きな写真と、たっぷりの余白。メニューは4つにしぼり、時間と料金（例）を並べて。カウンセリングからお帰りまでの流れも、先に見せています。' },
+  { id:'elan',   href:'works/elan/',   jp:'ÉLAN BEAUTY', mood:'日差し ・ テラコッタ ・ バター色', glow:'240,200,140', en:'Maison de soin — Skin & Hair', kind:'ビューティーサロン', tone:'linear-gradient(160deg,#F0DDA8,#A9412A)',
+    text:'日差しの似合う肌と髪のサロン。色を大きく切りかえながら、メニューは4つ、時間と料金（例）を並べて。ご来店の流れも、写真で先に見せています。' },
   { id:'migiwa', href:'works/migiwa/', jp:'汀', mood:'海 ・ 夕暮れ ・ 静けさ', glow:'238,178,148', glow2:'96,132,172', en:'Seaside inn — TEI', kind:'海辺の宿', tone:'linear-gradient(160deg,#9FB1BE,#3F5361)',
     text:'夕方の海と、大きな一文字。泊まる前に、宿の空気が伝わるように。七部屋だけの宿という設定です。' },
   { id:'itto',   href:'works/itto/',   jp:'鮨 一灯', mood:'余白 ・ 灯り ・ 上質', glow:'224,162,94', en:'Sushi counter', kind:'鮨店', tone:'linear-gradient(160deg,#6A4A32,#21160F)',

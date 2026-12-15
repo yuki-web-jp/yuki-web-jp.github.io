@@ -3,583 +3,659 @@
 <head><meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ÉLAN BEAUTY — 肌と髪を整える、静かなビューティーサロン（コンセプト作品）</title>
-<meta name="description" content="ÉLAN BEAUTY（エラン ビューティー）— 一人ひとりの肌と悩みに寄り添う、静かなビューティーサロン。架空のお店のコンセプト作品です。Concept work by YUKI WEB.">
-<meta name="theme-color" content="#F3EEE6">
+<title>ÉLAN BEAUTY — 肌と髪のためのビューティーサロン（コンセプト作品）</title>
+<meta name="description" content="ÉLAN BEAUTY — 肌と髪のためのビューティーサロン。架空のお店のコンセプト作品です。Concept work by YUKI WEB.">
+<meta name="theme-color" content="#2A1712">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Serif+JP:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
 <style>
+/* ÉLAN BEAUTY v7 — 「光をまとう、肌と髪へ。」
+   軸：ひとりの写真家が同じ日に撮った、日差しの中の女性の写真（Fleur Kaan / Unsplash）。
+   テイスト：海外のファッション誌。欧文＝Bodoni（大きく、まっすぐ）、日本語＝ゴシック（詰めて、太く）。明朝は使わない。
+   色：写真の日差しから4色。クリーム・バター（日差しの黄）・テラコッタ（日焼けした赤）・ショコラ（影）。
+       セクションごとに背景の色そのものが切りかわる。 */
 :root{
-  --ivory:#F3EEE6; --paper:#EAE3D8; --sand:#DCD0C0; --taupe:#A8988A; --taupe2:#7C6E62;
-  --esp:#2A211B; --esp2:#3A2F27; --ink:#1F1915; --ink2:#4A4039; --mute:rgba(31,25,21,.56); --line:rgba(31,25,21,.14);
-  --serif:"Instrument Serif","Didot",serif; --label:"Instrument Sans","Helvetica Neue",sans-serif;
-  --min:"Noto Serif JP","Hiragino Mincho ProN",serif; --sans:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
-  --pad:clamp(22px,4.4vw,72px); --ease:cubic-bezier(.22,.7,.12,1);
+  --cream:#F6EFE3; --butter:#F0DDA8; --terra:#A9412A; --choco:#2A1712;
+  --bg:var(--cream); --fg:var(--choco); --fg2:rgba(42,23,18,.74); --ln:rgba(42,23,18,.18); --acc:var(--terra);
+  --serif:"Bodoni Moda",Didot,"Times New Roman",serif; --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif; --lab:"Jost",system-ui,sans-serif;
+  --pad:clamp(22px,4.6vw,84px); --ease:cubic-bezier(.2,.7,.1,1); --ease2:cubic-bezier(.76,0,.24,1);
 }
+[data-tone="cream"],body[data-t="cream"]{--bg:var(--cream);--fg:var(--choco);--fg2:rgba(42,23,18,.74);--ln:rgba(42,23,18,.18);--acc:var(--terra)}
+[data-tone="butter"],body[data-t="butter"]{--bg:var(--butter);--fg:var(--choco);--fg2:rgba(42,23,18,.76);--ln:rgba(42,23,18,.22);--acc:var(--terra)}
+[data-tone="choco"],body[data-t="choco"]{--bg:var(--choco);--fg:var(--cream);--fg2:rgba(246,239,227,.7);--ln:rgba(246,239,227,.17);--acc:var(--butter)}
+[data-tone="terra"],body[data-t="terra"]{--bg:var(--terra);--fg:#FBF3E6;--fg2:rgba(251,243,230,.84);--ln:rgba(251,243,230,.28);--acc:var(--butter)}
+[data-tone]{background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:2;letter-spacing:.04em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:clip}
-a{color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--fg);font-family:var(--jp);font-weight:400;font-size:17px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased;transition:background-color 1s var(--ease),color 1s var(--ease);overflow-x:hidden}
 img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--sand)}
-.jp{word-break:auto-phrase;line-break:strict}
-.sp{display:none}
-.lab{font-family:var(--label);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase}
-.num{font-family:var(--serif);font-style:italic;letter-spacing:0}
-.fig{position:relative;overflow:hidden;background:var(--paper)}
-.fig img{width:100%;height:100%;object-fit:cover}
+::selection{background:var(--terra);color:#fff}
+.lab{font-family:var(--lab);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
 
-/* ---------- motion ---------- */
-.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
-.reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease)}
-.reveal img{transform:scale(1.12);transition:transform 2.4s var(--ease)}
-.reveal.in{clip-path:inset(0 0 0 0)}
-.reveal.in img{transform:scale(1)}
-.par img{will-change:translate;position:relative;height:130%!important;top:-15%}
+/* 紙の粒 */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-/* ---------- header ---------- */
-.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);color:#F6F1EA;transition:color .6s var(--ease),background .6s var(--ease),padding .6s var(--ease)}
-.hd::before{content:"";position:absolute;inset:0;background:rgba(243,238,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .6s var(--ease);z-index:-1;border-bottom:1px solid var(--line)}
-.hd.solid{color:var(--ink);padding-top:14px;padding-bottom:14px}
+/* はじめの演出：黒 → 白い ÉLAN → 写真が下から全面に開く → そのまま表紙へ */
+.intro{position:fixed;inset:0;z-index:100;background:var(--choco);transition:opacity .7s ease}
+.intro .ip{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease2)}
+.intro .ip img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.24);transition:transform 2.6s var(--ease)}
+.intro .ip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,23,18,.3),rgba(42,23,18,0) 30%,rgba(42,23,18,0) 55%,rgba(42,23,18,.42))}
+.intro.ph .ip{clip-path:inset(0 0 0 0)}
+.intro.ph .ip img{transform:scale(1)}
+.intro .mk{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--cream);font-size:clamp(72px,12vw,210px);line-height:.9;letter-spacing:.02em;transition:opacity .5s ease,letter-spacing 1.6s var(--ease)}
+.intro .mk span{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.16em}
+.intro .mk i{display:inline-block;font-style:normal;transform:translateY(108%);transition:transform 1.25s var(--ease)}
+.intro .mk span:nth-child(2) i{transition-delay:.07s}.intro .mk span:nth-child(3) i{transition-delay:.14s}.intro .mk span:nth-child(4) i{transition-delay:.21s}
+.intro.t .mk i{transform:none}
+.intro.ph .mk{letter-spacing:.14em}
+.intro.fly .mk{opacity:0}
+.intro.done{opacity:0;pointer-events:none}
+
+/* ヘッダー */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px var(--pad);color:var(--fg);transition:padding .7s var(--ease),transform .8s var(--ease),color .6s ease}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);opacity:0;transition:opacity .7s var(--ease),background-color 1s var(--ease)}
+.hd.solid{padding-top:14px;padding-bottom:14px}
 .hd.solid::before{opacity:1}
-.hd.dark{color:var(--ivory)}
-.hd.dark::before{background:rgba(42,33,27,.86);border-color:rgba(243,238,230,.12)}
-.hd.dark .btn:hover span{color:var(--esp)}
-.wm{font-family:var(--serif);font-size:23px;letter-spacing:.2em;line-height:1;white-space:nowrap}
-.wm small{font-family:var(--label);font-size:9.5px;letter-spacing:.42em;margin-left:.9em;vertical-align:3px;opacity:.8}
-.nav{display:flex;align-items:center;gap:34px}
-.nav a.l{position:relative;font-family:var(--label);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;padding:8px 0}
-.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}
-.nav a.l:hover::after,.nav a.l:focus-visible::after{transform:scaleX(1);transform-origin:left}
-.btn{position:relative;display:inline-flex;align-items:center;gap:14px;font-family:var(--label);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;padding:13px 24px;border:1px solid currentColor;overflow:hidden;isolation:isolate;transition:color .6s var(--ease)}
-.btn::before{content:"";position:absolute;inset:0;background:currentColor;transform:translateY(101%);transition:transform .7s var(--ease);z-index:-1}
-.btn span{transition:color .6s var(--ease)}
-.btn .ar{display:inline-block;transition:transform .7s var(--ease)}
-.btn:hover::before,.btn:focus-visible::before{transform:none}
-.btn:hover span,.btn:focus-visible span{color:var(--ivory)}
-.hd:not(.solid) .btn:hover span,.hd:not(.solid) .btn:focus-visible span{color:var(--esp)}
-.btn:hover .ar{transform:translateX(4px)}
-.burger{display:none;width:44px;height:44px;position:relative}
-.burger i{position:absolute;left:11px;right:11px;height:1px;background:currentColor;transition:transform .6s var(--ease),top .6s var(--ease)}
-.burger i:first-child{top:18px}.burger i:last-child{top:25px}
-.menu-open .burger i:first-child{top:22px;transform:rotate(20deg)}
-.menu-open .burger i:last-child{top:22px;transform:rotate(-20deg)}
-.ov{position:fixed;inset:0;z-index:40;background:var(--esp);color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) calc(44px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
-.menu-open .ov{opacity:1;visibility:visible}
-.ov a{display:flex;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid rgba(243,238,230,.14);font-family:var(--serif);font-size:38px;line-height:1.2}
-.ov a small{font-family:var(--sans);font-size:12px;letter-spacing:.14em;opacity:.6;margin-left:auto}
-.ov p{margin-top:30px;font-size:11.5px;opacity:.55;letter-spacing:.1em}
-.menu-open .hd{color:var(--ivory)}
-.menu-open .hd::before{opacity:0}
+.hd.hide{transform:translateY(-100%)}
+.hd.onimg{color:var(--cream)}
+.hd nav{display:flex;gap:32px;font-size:14px;font-weight:500;letter-spacing:.08em}
+.hd nav.r{justify-content:flex-end;align-items:center}
+.hd nav a{position:relative;padding:8px 0}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease)}
+.hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.3em;line-height:1;text-align:center;padding-left:.3em}
+.logo small{display:block;font-family:var(--lab);font-size:8.5px;letter-spacing:.5em;margin-top:6px;padding-left:.5em}
+.burger{display:none;justify-self:end;width:40px;height:40px;position:relative}
+.burger i{position:absolute;left:8px;right:8px;height:1px;background:currentColor;transition:transform .6s var(--ease)}
+.burger i:first-child{top:16px}.burger i:last-child{top:23px}
+.menu-open .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open .hd{color:var(--cream)}
+.ov{position:fixed;inset:0;z-index:45;background:var(--terra);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px;gap:4px;clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease2)}
+.menu-open .ov{clip-path:inset(0 0 0 0)}
+.ov a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(251,243,230,.25)}
+.ov a span:first-child{font-family:var(--serif);font-size:40px;line-height:1.1}
+.ov a span:last-child{font-size:13px;font-weight:500}
 
-/* ---------- hero ---------- */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;color:#F6F1EA;overflow:hidden;background:#1d1611}
-.hero .fig{position:absolute;inset:0;background:#1d1611}
-.hero .fig img{object-position:50% 38%;transform:scale(1.08);transition:transform 3.6s var(--ease),opacity 1.6s ease;opacity:0}
-.loaded .hero .fig img{transform:scale(1);opacity:1}
-.hero .fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,18,14,.42) 0%,rgba(24,18,14,0) 18%),linear-gradient(90deg,rgba(24,18,14,.62) 0%,rgba(24,18,14,.18) 46%,rgba(24,18,14,0) 70%),linear-gradient(0deg,rgba(24,18,14,.55) 0%,rgba(24,18,14,0) 42%)}
-.hero .in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
-.hero .lab{opacity:.8;margin-bottom:26px}
-.hero h1{font-family:var(--min);font-weight:300;font-size:clamp(30px,3.3vw,50px);line-height:1.62;letter-spacing:.12em}
-.hero .sub{margin-top:22px;font-size:14px;line-height:2.1;max-width:30em;color:rgba(246,241,234,.82)}
-.hero .big{font-family:var(--serif);font-size:clamp(64px,10.4vw,168px);line-height:.84;letter-spacing:.04em;text-align:right;white-space:nowrap}
-.hero .big em{display:block;font-size:.3em;letter-spacing:.62em;font-style:normal;font-family:var(--label);font-weight:400;margin:18px -.62em 0 0}
-.hero .tag{position:absolute;top:50%;right:var(--pad);transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--label);font-size:10.5px;letter-spacing:.3em;opacity:.7}
-.cue{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px;font-family:var(--label);font-size:10px;letter-spacing:.34em;color:rgba(246,241,234,.78)}
-.cue i{position:relative;width:1px;height:62px;background:rgba(246,241,234,.22);overflow:hidden}
-.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#F6F1EA;animation:cue 2.6s var(--ease) infinite}
+/* 1. 表紙：全面の写真が、スクロールで額に収まる。ÉLAN は額の中では白、外ではショコラ */
+.hero{position:relative;height:230vh;height:230svh}
+.hero .stg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--cream)}
+.hero .big{position:absolute;left:0;right:0;bottom:3.2vh;text-align:center;font-family:var(--serif);font-weight:400;font-size:24.5vw;line-height:.74;letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+.hero .big.ink{color:var(--choco)}
+.hero .hp{position:absolute;inset:0;clip-path:inset(0 0 0 0);will-change:clip-path}
+.hero .hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:50% 40%}
+.hero .hp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,23,18,.3),rgba(42,23,18,0) 30%,rgba(42,23,18,0) 55%,rgba(42,23,18,.42))}
+.hero .big.wh{color:var(--cream);z-index:2}
+.hero .big .ch{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.2em;margin-top:-.2em}
+.hero .big .ch span{display:inline-block;transform:translateY(105%);transition:transform 1.5s var(--ease)}
+.hero .big .ch:nth-child(2) span{transition-delay:.07s}.hero .big .ch:nth-child(3) span{transition-delay:.14s}.hero .big .ch:nth-child(4) span{transition-delay:.21s}
+.loaded .hero .big .ch span{transform:none}
+.hero .top{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:16vh;display:flex;justify-content:space-between;align-items:flex-start;color:var(--cream)}
+.hero .top p{font-size:13px;line-height:2;font-weight:500}
+.hero .top p:last-child{text-align:right}
+.hero .fade{opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--ease) .9s,transform 1.4s var(--ease) .9s}
+.loaded .hero .fade{opacity:1;transform:none}
+.hero .after{position:absolute;z-index:1;top:13vh;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:var(--choco);pointer-events:none}
+.hero .after>div{width:27vw;opacity:0;transform:translateY(30px)}
+.hero .after .lab{color:var(--terra)}
+.hero .after h2{font-weight:700;font-size:clamp(24px,2.3vw,38px);line-height:1.45;letter-spacing:.02em;margin-top:14px}
+.hero .after p{font-size:14.5px;margin-top:14px;color:rgba(42,23,18,.78)}
+.hero .after .r{text-align:right}
+.cue{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);width:1px;height:56px;background:rgba(246,239,227,.3);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;width:1px;height:40%;background:var(--cream);animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{top:-40%}70%,100%{top:100%}}
-.hero .ld{opacity:0;transform:translateY(18px);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}
-.loaded .hero .ld{opacity:1;transform:none}
-.loaded .hero .l2{transition-delay:.25s}.loaded .hero .l3{transition-delay:.45s}.loaded .hero .l4{transition-delay:.7s}
 
-/* ---------- section heads ---------- */
-.sec{position:relative;padding:clamp(110px,15vw,210px) var(--pad)}
-.sh{display:flex;align-items:baseline;gap:22px;margin-bottom:clamp(50px,6vw,90px)}
-.sh .num{font-size:20px;color:var(--taupe2)}
-.sh .rule{flex:0 0 64px;height:1px;background:var(--line);transform:translateY(-4px)}
-.sh .lab{color:var(--taupe2)}
+/* 見出し：大きな Bodoni をまっすぐ */
+.disp{font-family:var(--serif);font-weight:400;font-size:clamp(68px,10.4vw,190px);line-height:.9;letter-spacing:-.025em}
+.disp .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .04em .2em;margin:-.1em -.04em -.2em}
+.disp .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
+.disp .w:nth-child(2)>span,.disp .w:nth-of-type(2)>span{transition-delay:.1s}
+.disp .w:nth-of-type(3)>span{transition-delay:.2s}
+.disp.in .w>span{transform:none}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.3s var(--ease),transform 1.5s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+.lead{font-size:18px;line-height:1.9;max-width:24em}
+.jh{font-weight:700;font-size:clamp(26px,2.6vw,44px);line-height:1.45;letter-spacing:.01em}
+/* 写真が下から開く */
+.clip{overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease2)}
+.clip img{transform:scale(1.2);transition:transform 2.2s var(--ease)}
+.clip.in{clip-path:inset(0 0 0 0)}
+.clip.in img{transform:scale(1)}
 
-/* ---------- concept ---------- */
-.concept{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
-.concept .sh{grid-column:1/-1}
-.concept .vt{grid-column:2/5;grid-row:2/4;writing-mode:vertical-rl;font-family:var(--min);font-weight:300;font-size:clamp(26px,2.5vw,38px);line-height:2.05;letter-spacing:.2em;height:min(30em,640px);justify-self:end;margin-right:clamp(0px,2vw,30px)}
-.concept .main{grid-column:6/13;grid-row:2}
-.concept .main .fig{aspect-ratio:16/10}
-.concept .main .fig img{object-position:60% 40%}
-.concept .txt{grid-column:6/10;grid-row:3;margin-top:clamp(40px,5vw,72px)}
-.concept .txt p{font-family:var(--min);font-size:16px;line-height:2.25;letter-spacing:.1em;color:var(--ink2)}
-.concept .txt p+p{margin-top:1.4em}
-.concept .side{grid-column:10/13;grid-row:3;margin-top:clamp(-120px,-8vw,-60px)}
-.concept .side .fig{aspect-ratio:4/5}
-.concept .side figcaption{margin-top:12px;font-size:11.5px;color:var(--mute);letter-spacing:.1em}
-.words{grid-column:2/12;grid-row:4;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(90px,10vw,150px);border-top:1px solid var(--line)}
-.words div{padding:28px 28px 0 0}
-.words b{display:block;font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;letter-spacing:.02em}
-.words span{display:block;margin-top:10px;font-size:13px;color:var(--ink2);line-height:1.9}
+/* 2. 想い（バター）：雑誌の見開きのように */
+.stm{padding:clamp(130px,15vw,230px) var(--pad) clamp(110px,13vw,200px)}
+.stm .disp{max-width:12em}
+.stm .disp .w:nth-of-type(3){margin-left:1.4em}
+.stm .g{display:grid;grid-template-columns:5fr 1fr 3fr 1fr 2fr;margin-top:clamp(60px,7vw,110px);align-items:start}
+.stm .f1{grid-column:1;grid-row:1/3;aspect-ratio:4/5}
+.stm .f1 img,.stm .f2 img{width:100%;height:100%;object-fit:cover}
+.stm .tx{grid-column:3/6;grid-row:1;padding-top:2vw}
+.stm .tx p{margin-top:26px}
+.stm .f2{grid-column:4/6;grid-row:2;aspect-ratio:4/5;align-self:end;margin-top:70px}
 
-/* ---------- menu ---------- */
-.menu{background:var(--paper)}
-.mgrid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:start}
-.mstage{position:sticky;top:110px;aspect-ratio:4/5;max-height:calc(100vh - 150px);width:100%}
-.mstage .fig{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease)}
-.mstage .fig img{transform:scale(1.06);transition:transform 2.6s var(--ease)}
-.mstage .fig.on{opacity:1}
-.mstage .fig.on img{transform:scale(1)}
-.mstage .cap{position:absolute;left:18px;bottom:16px;z-index:2;color:#F6F1EA;font-family:var(--label);font-size:10.5px;letter-spacing:.26em}
-.mhead h2{font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
-.mhead p{margin-top:20px;color:var(--ink2);max-width:30em}
-.mlist{list-style:none;margin-top:clamp(50px,5vw,80px);border-top:1px solid var(--line)}
-.mi{position:relative;display:grid;grid-template-columns:56px 1fr auto;column-gap:20px;padding:34px 0 32px;border-bottom:1px solid var(--line);cursor:default;transition:padding .7s var(--ease)}
-.mi::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
-.mi.on::before{transform:scaleX(1)}
-.mi .num{font-size:20px;color:var(--taupe2);padding-top:6px}
-.mi .en{font-family:var(--serif);font-size:clamp(30px,2.7vw,42px);line-height:1.1;letter-spacing:.01em;transition:transform .8s var(--ease)}
-.mi.on .en{transform:translateX(6px)}
-.mi h3{font-family:var(--min);font-weight:400;font-size:15px;letter-spacing:.14em;margin-top:8px}
-.mi p{grid-column:2/3;margin-top:12px;font-size:13.5px;color:var(--ink2);line-height:1.95;max-width:27em}
-.mi .meta{grid-column:3;grid-row:1/3;text-align:right;align-self:start;padding-top:6px}
-.mi .meta span{display:block;font-family:var(--label);font-size:11px;letter-spacing:.2em;color:var(--taupe2)}
-.mi .meta b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:.02em;margin-top:6px;white-space:nowrap}
-.mi .meta b small{font-family:var(--sans);font-size:11px;letter-spacing:.08em;margin-left:4px;color:var(--mute)}
-.mi .mfig{display:none}
-.mnote{margin-top:28px;display:flex;gap:14px;align-items:flex-start;font-size:12px;color:var(--mute);line-height:1.9}
-.mnote i{flex:0 0 auto;font-style:normal;font-family:var(--label);font-size:9.5px;letter-spacing:.2em;border:1px solid var(--line);padding:2px 8px;margin-top:2px}
+/* 3. メニュー（ショコラ）：左の写真が入れかわり、右の項目が開く（PC） */
+.rit{position:relative}
+.rit .rh{padding:clamp(120px,13vw,190px) var(--pad) 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.rit .pinwrap{height:340vh}
+.rit .stg{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:42fr 58fr;gap:clamp(30px,5vw,90px);align-items:center;padding:0 var(--pad)}
+.rit .frame{position:relative;height:78vh;overflow:hidden}
+.rit .frame .im{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease2)}
+.rit .frame .im.on{clip-path:inset(0 0 0 0)}
+.rit .frame .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 2s var(--ease)}
+.rit .frame .im.on img{transform:scale(1)}
+.rit .frame .cnt{position:absolute;z-index:3;left:22px;bottom:16px;color:var(--cream);font-family:var(--serif);font-size:24px}
+.rit .list{list-style:none;border-top:1px solid var(--ln)}
+.rit .item{border-bottom:1px solid var(--ln);padding:20px 0;opacity:.42;transition:opacity .8s var(--ease)}
+.rit .item.on{opacity:1}
+.rit .item .row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.rit .item .fr{display:block;font-family:var(--serif);font-size:clamp(40px,4.2vw,72px);line-height:1;letter-spacing:-.02em}
+.rit .item h3{font-size:14px;font-weight:500;margin-top:10px;letter-spacing:.06em}
+.rit .item .pr{text-align:right;font-family:var(--serif);font-size:clamp(26px,2.2vw,36px);line-height:1;color:var(--acc)}
+.rit .item .pr small{display:block;font-family:var(--jp);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.04em}
+.rit .item .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--ease)}
+.rit .item.on .more{grid-template-rows:1fr}
+.rit .item .more>div{overflow:hidden}
+.rit .item .more p{font-size:16px;color:var(--fg2);padding-top:14px;max-width:30em}
+.rit .item .sp-im{display:none}
+.rit .note{padding:36px var(--pad) clamp(110px,12vw,170px);font-size:13px;color:var(--fg2);line-height:1.9;max-width:70em}
 
-/* ---------- space ---------- */
-.space{padding-left:0;padding-right:0;padding-bottom:clamp(40px,6vw,90px);overflow:hidden}
-.space .sh,.space .intro{padding:0 var(--pad)}
-.space .intro{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-bottom:clamp(60px,7vw,110px)}
-.space .intro h2{grid-column:1/7;font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
-.space .intro p{grid-column:8/12;align-self:end;color:var(--ink2)}
-.wide{position:relative;height:min(88vh,900px);margin:0 var(--pad)}
-.wide .fig{position:absolute;inset:0}
-.wide .fig img{object-position:50% 80%}
-.wide .note{position:absolute;left:clamp(20px,3vw,44px);bottom:clamp(20px,3vw,40px);z-index:2;color:#F6F1EA;max-width:24em}
-.wide .note .lab{opacity:.8}
-.wide .note p{font-family:var(--min);font-size:clamp(17px,1.5vw,21px);letter-spacing:.12em;line-height:1.9;margin-top:10px;text-shadow:0 1px 18px rgba(0,0,0,.3)}
-.wide .fig::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,18,14,.42),rgba(24,18,14,0) 45%)}
-.pair{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 var(--pad);margin-top:clamp(90px,11vw,170px);align-items:start}
-.pair .a{grid-column:1/8}
-.pair .a .fig{aspect-ratio:5/4}
-.pair .b{grid-column:9/13;margin-top:clamp(120px,16vw,260px)}
-.pair .b .fig{aspect-ratio:3/4}
-.pair figcaption{display:flex;gap:16px;align-items:baseline;margin-top:16px;font-size:12.5px;color:var(--ink2);letter-spacing:.08em}
-.pair figcaption .num{font-size:16px;color:var(--taupe2)}
-.quote{grid-column:2/8;margin-top:clamp(60px,7vw,110px);font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.4vw,52px);line-height:1.2;color:var(--taupe2);letter-spacing:.005em}
-.strip{position:relative;margin:clamp(90px,11vw,170px) 0 0;height:min(56vw,620px)}
-.strip .fig{position:absolute;inset:0}
-.strip .fig img{object-position:50% 50%}
-.strip .cap{position:absolute;right:var(--pad);bottom:22px;z-index:2;color:#F6F1EA;font-family:var(--label);font-size:10.5px;letter-spacing:.26em}
+/* 4. 光（テラコッタ）：小さな窓が、画面いっぱいに広がる */
+.lum{position:relative;height:260vh;height:260svh}
+.lum .stg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.lum .word{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:center;font-family:var(--serif);font-size:clamp(100px,19vw,340px);line-height:1;letter-spacing:-.03em;color:var(--butter);white-space:nowrap;pointer-events:none}
+.lum .word span{display:inline-block;will-change:transform}
+.lum .win{position:absolute;inset:0;clip-path:inset(31vh 37vw 31vh 37vw);will-change:clip-path}
+.lum .win img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:transform}
+.lum .win::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,23,18,0) 45%,rgba(42,23,18,.6))}
+.lum .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:9vh;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:var(--cream);opacity:0;transform:translateY(30px)}
+.lum .cap h2{font-weight:700;font-size:clamp(28px,3vw,50px);line-height:1.4}
+.lum .cap p{font-size:15px;max-width:24em}
 
-/* ---------- approach ---------- */
-.ap-top{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-bottom:clamp(70px,8vw,120px)}
-.ap-top h2{grid-column:1/8;font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
-.ap-top p{grid-column:8/12;align-self:end;color:var(--ink2)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,3vw,48px);list-style:none;align-items:start}
-.st:nth-child(2){margin-top:clamp(60px,8vw,130px)}
-.st:nth-child(3){margin-top:clamp(120px,16vw,260px)}
-.st .fig{aspect-ratio:4/5;margin-bottom:28px}
-.st .row{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
-.st .row .num{font-size:44px;line-height:1;color:var(--taupe)}
-.st .row .lab{color:var(--taupe2)}
-.st h3{font-family:var(--min);font-weight:400;font-size:20px;letter-spacing:.14em;line-height:1.7}
-.st p{margin-top:12px;font-size:13.5px;color:var(--ink2);line-height:2}
-.promise{margin-top:clamp(90px,10vw,150px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.promise li{list-style:none;padding:26px 24px 0 0;font-size:13px;color:var(--ink2);line-height:1.9}
-.promise li b{display:block;font-family:var(--min);font-weight:400;font-size:15.5px;color:var(--ink);letter-spacing:.1em;margin-bottom:6px}
+/* 5. 空間（クリーム）：横に流れる（PC）／指でめくる（スマホ） */
+.mai{padding-top:clamp(120px,13vw,190px)}
+.mai .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.hz{position:relative;margin-top:clamp(30px,4vw,60px)}
+.hz .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz .track{display:flex;align-items:center;gap:clamp(24px,3vw,56px);padding:0 var(--pad);will-change:transform;width:max-content}
+.hz .hi{position:relative;flex:none;height:68vh;overflow:hidden}
+.hz .hi.a{width:calc(68vh * .8)}.hz .hi.b{width:calc(68vh * 1.45)}.hz .hi.c{width:calc(54vh * .75);height:54vh;align-self:flex-end}
+.hz .hi img{position:absolute;top:0;left:-8%;width:116%;height:100%;object-fit:cover;will-change:transform}
+.hz .hi figcaption{position:absolute;left:20px;bottom:16px;color:var(--cream);display:flex;gap:14px;align-items:baseline;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hz .hi figcaption span:first-child{font-family:var(--serif);font-size:28px}
+.hz .hi figcaption span:last-child{font-size:13px;font-weight:500}
+.hz .meta{display:flex;align-items:center;gap:20px;padding:28px var(--pad) 0}
+.hz .meta .bar{flex:1;max-width:320px;height:1px;background:var(--ln);position:relative}
+.hz .meta .bar i{position:absolute;inset:0;background:var(--fg);transform-origin:left;transform:scaleX(0)}
+.hz .meta b{font-family:var(--serif);font-weight:400;font-size:16px}
 
-/* ---------- access ---------- */
-.access{background:var(--esp);color:var(--ivory);padding-bottom:clamp(60px,8vw,120px)}
-.access .sh .num,.access .sh .lab{color:var(--taupe)}
-.access .sh .rule{background:rgba(243,238,230,.18)}
-.acc{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
-.acc .fig{grid-column:1/6;aspect-ratio:4/5;background:var(--esp2)}
-.acc .body{grid-column:7/13}
-.acc h2{font-family:var(--min);font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.7;letter-spacing:.12em}
-.acc .lead{margin-top:18px;color:rgba(243,238,230,.7);max-width:30em}
-.acc dl{margin-top:clamp(40px,4vw,60px);border-top:1px solid rgba(243,238,230,.16)}
-.acc dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgba(243,238,230,.16);font-size:14px}
-.acc dt{font-family:var(--label);font-size:11px;letter-spacing:.24em;color:var(--taupe);padding-top:3px}
-.acc dd small{display:block;font-size:11.5px;color:rgba(243,238,230,.5);margin-top:2px;letter-spacing:.06em}
-.ph-tag{display:inline-block;font-family:var(--label);font-size:9.5px;letter-spacing:.2em;border:1px solid rgba(243,238,230,.3);padding:1px 8px;margin-left:10px;vertical-align:2px;color:rgba(243,238,230,.7)}
-.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
-.access .btn{color:var(--ivory)}
-.access .btn:hover span,.access .btn:focus-visible span{color:var(--esp)}
-.access .btn.ghost{border-color:rgba(243,238,230,.3)}
-.btn[aria-disabled="true"]{cursor:default}
+/* 6. ご来店の流れ（バター）：行にカーソルを乗せると写真が浮かぶ（PC） */
+.app{padding:clamp(120px,13vw,190px) var(--pad)}
+.app .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.steps{list-style:none;margin-top:clamp(60px,7vw,110px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,56px);align-items:start}
+.steps li:nth-child(2){margin-top:14vh}
+.steps li:nth-child(3){margin-top:6vh}
+.steps figure{aspect-ratio:4/5}
+.steps figure img{width:100%;height:100%;object-fit:cover}
+.steps .n{position:relative;z-index:2;display:block;margin:-.52em 0 0 .12em;font-family:var(--serif);font-size:clamp(110px,10vw,180px);line-height:1;color:var(--acc)}
+.steps .k{font-family:var(--serif);font-size:20px;opacity:.75;margin-top:4px}
+.steps h3{font-weight:700;font-size:clamp(22px,1.9vw,30px);line-height:1.45;margin-top:6px}
+.steps .t{font-size:16px;color:var(--fg2);margin-top:14px}
 
-.end{background:var(--esp);color:var(--ivory);padding:0 var(--pad) calc(36px + env(safe-area-inset-bottom));overflow:hidden}
-.end .mark{font-family:var(--serif);font-size:clamp(70px,17.5vw,300px);line-height:.8;padding-bottom:.18em;letter-spacing:.03em;white-space:nowrap;text-align:center;color:rgba(243,238,230,.92);padding-top:clamp(40px,6vw,90px)}
-.end .mark span{font-style:italic;color:var(--taupe)}
-.end .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(40px,5vw,70px);padding-top:22px;border-top:1px solid rgba(243,238,230,.14);font-family:var(--label);font-size:10.5px;letter-spacing:.18em;color:rgba(243,238,230,.6)}
-.end .foot .jpn{font-family:var(--sans);letter-spacing:.08em}
-.end .made{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border:1px solid rgba(243,238,230,.16);font-size:13px;color:rgba(243,238,230,.82)}
-.end .made b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.14em;color:var(--ivory);margin-right:18px}
+/* 7. ご予約（テラコッタ） */
+.res{position:relative;overflow:hidden}
+.res .grid{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.res .rc{padding:clamp(110px,10vw,170px) var(--pad);align-self:center}
+.res .disp{font-size:clamp(64px,7.4vw,140px)}
+.res .lead{margin-top:34px}
+.res dl{margin-top:44px;display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--fg)}
+.res dt,.res dd{padding:16px 0;border-bottom:1px solid var(--ln);font-size:16px}
+.res dt{font-weight:500;font-size:14px}
+.res .fine{font-size:13px;color:var(--fg2);margin-top:14px}
+.res .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.btn{position:relative;z-index:0;display:inline-flex;align-items:center;gap:14px;padding:20px 34px;border:1px solid currentColor;font-size:14px;font-weight:500;letter-spacing:.06em;border-radius:999px;overflow:hidden;transition:color .6s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--fg);transform:translateY(101%);transition:transform .7s var(--ease);z-index:-1}
+.btn:hover{color:var(--bg)}
+.btn:hover::before{transform:none}
+.btn.fill{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.fill::before{background:var(--butter)}
+.btn.fill:hover{color:var(--choco)}
+.res .ph{position:relative;order:-1;min-height:100vh;overflow:hidden}
+.res .ph img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 30%}
+.toast{position:fixed;left:50%;bottom:30px;z-index:80;transform:translate(-50%,160%);background:var(--choco);color:var(--cream);padding:14px 22px;font-size:13.5px;border-radius:999px;transition:transform .7s var(--ease);max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0)}
 
-/* ---------- responsive ---------- */
+/* フッター（ショコラ） */
+.ft{padding:clamp(80px,10vw,140px) var(--pad) 34px;overflow:hidden}
+.ft .disp{font-size:27vw;line-height:.8;text-align:center;margin:0 calc(-1 * var(--pad));color:var(--butter)}
+.ft .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;font-size:12px;color:var(--fg2);border-top:1px solid var(--ln);padding-top:22px}
+
+/* カーソル（PC） */
+.cur{position:fixed;z-index:95;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--terra);pointer-events:none;transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),background .5s;display:none}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:rgba(240,221,168,.95)}
+.cur span{position:absolute;inset:0;display:grid;place-items:center;color:var(--choco);font-family:var(--lab);font-size:10px;letter-spacing:.24em;opacity:0;transition:opacity .4s}
+.cur.big span{opacity:1}
+.has-cur .cur{display:block}
+
+
 @media (max-width:1100px){
-  .nav a.l{display:none}
-  .concept .vt{grid-column:1/5}
+  .hd nav a.x{display:none}
 }
-@media (max-width:760px){
-  body{font-size:14.5px}
-  .sp{display:inline}
-  br.pc-only{display:none}
-  .hd{padding:14px 18px}
-  .hd.solid{padding-top:10px;padding-bottom:10px}
-  .wm{font-size:20px}.wm small{display:none}
-  .nav{gap:6px}
-  .nav .btn{display:none}
-  .burger{display:block}
-  .hero{min-height:560px}
-  .hero .fig img{object-position:52% 30%}
-  .hero .fig::after{background:linear-gradient(0deg,rgba(24,18,14,.82) 0%,rgba(24,18,14,.35) 48%,rgba(24,18,14,.05) 72%),linear-gradient(180deg,rgba(24,18,14,.35),rgba(24,18,14,0) 22%)}
-  .hero .in{grid-template-columns:1fr;gap:0;bottom:96px;left:22px;right:22px}
-  .hero .big{order:-1;text-align:left;font-size:19vw;margin-bottom:26px}
-  .hero .big em{margin:12px 0 0;letter-spacing:.5em;font-size:.2em}
-  .hero .lab{margin-bottom:14px}
-  .hero h1{font-size:23px;line-height:1.7;letter-spacing:.08em}
-  .hero .sub{font-size:13px;margin-top:14px}
-  .hero .tag{display:none}
-  .cue i{height:44px}
-  .sec{padding:96px 22px}
-  .sh{margin-bottom:40px;gap:14px}
-  .sh .rule{flex-basis:36px}
-  .concept{display:block}
-  .concept .vt{writing-mode:horizontal-tb;height:auto;width:auto;text-align:left;justify-self:start;margin-right:0;font-size:24px;line-height:1.8;letter-spacing:.1em;margin:0 0 40px}
-  .concept .txt{margin-top:34px}
-  .concept .txt p{font-size:15px;line-height:2.15}
-  .concept .side{width:62%;margin:44px 0 0 auto}
-  .words{grid-template-columns:1fr;margin-top:70px}
-  .words div{padding:22px 0;border-bottom:1px solid var(--line)}
-  .words b{font-size:30px}
-  .mgrid{display:block}
-  .mstage{display:none}
-  .mi{grid-template-columns:40px 1fr;padding:30px 0}
-  .mi .mfig{display:block;grid-column:1/-1;aspect-ratio:3/2;margin-bottom:22px}
-  .mi .en{font-size:30px}
-  .mi p{grid-column:1/-1;margin-top:14px}
-  .mi .meta{grid-column:1/-1;grid-row:auto;display:flex;justify-content:space-between;align-items:baseline;text-align:left;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
-  .mi .meta b{margin:0;font-size:26px}
-  .space .sh,.space .intro{padding:0 22px}
-  .space .intro{display:block;margin-bottom:46px}
-  .space .intro p{margin-top:18px}
-  .wide{height:72vh;margin:0}
-  .pair{display:block;padding:0 22px;margin-top:70px}
-  .pair .b{width:70%;margin:56px 0 0 auto}
-  .quote{font-size:30px;margin-top:56px}
-  .strip{height:64vw;margin-top:70px}
-  .ap-top{display:block;margin-bottom:56px}
-  .ap-top p{margin-top:18px}
-  .steps{display:block}
-  .st{margin:0 0 64px!important}
-  .st:nth-child(2){width:86%;margin-left:auto!important}
-  .st .fig{aspect-ratio:4/3}
-  .promise{grid-template-columns:1fr 1fr;margin-top:30px}
-  .promise li{padding:22px 14px 0 0;font-size:12.5px}
-  .promise li b{font-size:14px;letter-spacing:.06em}
-  .acc{display:block}
-  .acc .fig{aspect-ratio:4/3;margin-bottom:46px}
-  .acc dl div{grid-template-columns:88px 1fr;gap:10px;font-size:13.5px}
-  .acts .btn{flex:1 1 100%;justify-content:space-between;padding:17px 22px}
-  .end .made{display:block}
-  .end .made b{display:block;margin-bottom:6px}
-  .end .foot{display:block}
-  .end .foot span{display:block;margin-top:6px}
+@media (max-width:900px){
+  body{font-size:15px}
+  .hd{padding:16px var(--pad)}
+  .hd nav{display:none}
+  .burger{display:block;grid-column:3}
+  .logo{grid-column:2;font-size:22px}
+  .hero{height:200vh;height:200svh}
+  .hero .big{font-size:31vw;bottom:2.4vh}
+  .hero .top{top:auto;bottom:calc(31vw + 4vh);flex-direction:column;gap:10px}
+  .hero .top p:last-child{text-align:left}
+  .hero .top p{font-size:12px}
+  .hero .after{top:9vh;flex-direction:column}
+  .hero .after>div{width:auto}
+  .hero .after .r{display:none}
+  .hero .after h2{font-size:22px;margin-top:6px;line-height:1.4}
+  .hero .after p{display:none}
+  .cue{display:none}
+  .disp{font-size:17vw}
+  .stm .disp .w:nth-of-type(3){margin-left:.6em}
+  .stm .g{grid-template-columns:1fr 1fr;gap:0 16px}
+  .stm .f1{grid-column:1/3;grid-row:1}
+  .stm .tx{grid-column:1/3;grid-row:2;padding-top:40px}
+  .stm .f2{grid-column:1/3;grid-row:3;margin-top:44px;aspect-ratio:4/3}
+  .rit .pinwrap{height:auto}
+  .rit .stg{position:static;height:auto;display:block}
+  .rit .frame{display:none}
+  .rit .item{opacity:1;padding:0 0 54px;border:0}
+  .rit .item .more{grid-template-rows:1fr}
+  .rit .item .sp-im{display:block;height:118vw;max-height:540px;overflow:hidden;margin-bottom:22px}
+  .rit .item .sp-im img{width:100%;height:100%;object-fit:cover}
+  .rit .list{border:0}
+  .rit .item .fr{font-size:44px}
+  .lum{height:220vh;height:220svh}
+  .lum .word{font-size:28vw}
+  .lum .cap{flex-direction:column;align-items:flex-start;gap:12px;bottom:7vh}
+  .hz .pin{position:static;height:auto}
+  .hz .track{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .hz .track::-webkit-scrollbar{display:none}
+  .hz .hi,.hz .hi.a,.hz .hi.b,.hz .hi.c{width:78vw;height:calc(78vw * 1.25);align-self:auto;scroll-snap-align:center}
+  .hz .hi img{left:0;width:100%}
+  .steps{grid-template-columns:1fr;gap:70px}
+  .steps li:nth-child(n){margin-top:0}
+  .steps .n{font-size:110px}
+  .res .grid{grid-template-columns:1fr;min-height:0}
+  .res .ph{min-height:0;height:115vw}
+  .res .rc{padding:70px var(--pad) 90px}
+  .res dl{grid-template-columns:5.5em 1fr}
+  .ft .disp{font-size:29vw}
 }
 @media (prefers-reduced-motion:reduce){
-  .rv,.reveal,.reveal img,.hero .ld,.hero .fig img,.mstage .fig img{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
-  .cue i::after{animation:none}
-  .mstage .fig{transition:none}
+  .grain{animation:none}
+  .intro{display:none}
+  .hero,.lum{height:auto}
+  .hero .stg{position:relative}
+  .hero .after{display:none}
+  .lum .stg{position:relative;height:100vh}
+  .lum .win{clip-path:none!important}
+  .lum .word{display:none}
+  .lum .cap{opacity:1;transform:none}
+  .rv,.disp .w>span,.hero .big .ch span,.hero .fade,.clip img{opacity:1!important;transform:none!important;transition:none!important}
+  .clip{clip-path:none!important}
+  .rit .pinwrap{height:auto}
+  .rit .stg{position:static;height:auto;display:block}
+  .rit .frame{display:none}
+  .rit .item{opacity:1}
+  .rit .item .more{grid-template-rows:1fr}
+  .rit .item .sp-im{display:block;height:60vh;overflow:hidden;margin:20px 0}
+  .rit .item .sp-im img{width:100%;height:100%;object-fit:cover}
 }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="ip"><img alt=""></div><p class="mk"><span><i>É</i></span><span><i>L</i></span><span><i>A</i></span><span><i>N</i></span></p></div>
+<div class="cur" id="cur" aria-hidden="true"><span>View</span></div>
 
-<header class="hd" id="hd">
-  <a class="wm" href="#top" aria-label="ÉLAN BEAUTY トップへ">ÉLAN<small>BEAUTY</small></a>
-  <nav class="nav" aria-label="ページ内メニュー">
-    <a class="l" href="#concept">Concept</a>
-    <a class="l" href="#menu">Menu</a>
-    <a class="l" href="#space">Space</a>
-    <a class="l" href="#approach">Approach</a>
-    <a class="l" href="#access">Access</a>
-    <a class="btn" href="#access"><span>ご予約</span><span class="ar">→</span></a>
-    <button class="burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="ov"><i></i><i></i></button>
-  </nav>
+<header class="hd onimg" id="hd">
+  <nav class="l" aria-label="メニュー左"><a href="#philosophy">想い</a><a href="#rituals">メニュー</a><a href="#maison" class="x">空間</a></nav>
+  <a href="#top" class="logo" aria-label="ÉLAN BEAUTY トップへ">ÉLAN<small>BEAUTY</small></a>
+  <nav class="r" aria-label="メニュー右"><a href="#approach" class="x">ご来店の流れ</a><a href="#reserve">ご予約・アクセス</a></nav>
+  <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"><i></i><i></i></button>
 </header>
-<div class="ov" id="ov" aria-hidden="true">
-  <a href="#concept"><span class="num">01</span>Concept<small>想い</small></a>
-  <a href="#menu"><span class="num">02</span>Menu<small>メニュー</small></a>
-  <a href="#space"><span class="num">03</span>Space<small>空間</small></a>
-  <a href="#approach"><span class="num">04</span>Approach<small>ご来店の流れ</small></a>
-  <a href="#access"><span class="num">05</span>Access<small>アクセス・ご予約</small></a>
-  <p>架空のサロンのコンセプト作品です。</p>
-</div>
+<nav class="ov" id="ov" aria-label="メニュー">
+  <a href="#philosophy"><span>Philosophie</span><span>想い</span></a>
+  <a href="#rituals"><span>Menu</span><span>メニュー</span></a>
+  <a href="#lumiere"><span>Lumière</span><span>光</span></a>
+  <a href="#maison"><span>Maison</span><span>空間</span></a>
+  <a href="#approach"><span>Visite</span><span>ご来店の流れ</span></a>
+  <a href="#reserve"><span>Réserver</span><span>ご予約・アクセス</span></a>
+</nav>
 
 <main>
-<!-- ===== HERO ===== -->
-<section class="hero" id="top">
-  <div class="fig"><img data-img="hero" data-w="1200,1800,2600" sizes="100vw" alt="窓からの光を受けて、目を閉じる女性" fetchpriority="high"></div>
-  <div class="in">
-    <div>
-      <p class="lab ld">Beauty salon — Skin &amp; Hair care</p>
-      <h1 class="jp ld l2">肌と髪に、<br>静かな余白を。</h1>
-      <p class="sub jp ld l3">一人ひとりの肌や髪、その日の気分に寄り添って。<br class="pc-only">日々のなかに、心地よい変化を届けるビューティーサロンです。</p>
+<!-- 1. 表紙 -->
+<section class="hero" id="top" data-tone="cream" data-name="Accueil">
+  <div class="stg">
+    <p class="big ink" aria-hidden="true"><span class="ch"><span>É</span></span><span class="ch"><span>L</span></span><span class="ch"><span>A</span></span><span class="ch"><span>N</span></span></p>
+    <div class="after" id="after">
+      <div><p class="lab">Maison de soin</p><h2>光をまとう、<br>肌と髪へ。</h2><p>肌と髪のための、ビューティーサロン。</p></div>
+      <div class="r"><p class="lab" style="color:var(--terra)">Skin &amp; Hair</p><p>一人ひとりの肌に合わせて、<br>毎日に、心地よい変化を。</p></div>
     </div>
-    <p class="big ld l4" aria-hidden="true">ÉLAN<em>BEAUTY</em></p>
-  </div>
-  <p class="tag" aria-hidden="true">A FICTIONAL CONCEPT SALON — YUKI WEB</p>
-  <a class="cue ld l4" href="#concept" aria-label="下へスクロール">SCROLL<i></i></a>
-</section>
-
-<!-- ===== CONCEPT ===== -->
-<section class="sec" id="concept">
-  <div class="concept">
-    <div class="sh rv"><span class="num">01</span><span class="rule"></span><span class="lab">Concept</span></div>
-    <h2 class="vt rv">自分らしい美しさと、<br>静かに向き合う時間。</h2>
-    <div class="main"><div class="fig reveal par" data-par="0.06"><img data-img="skin" data-w="900,1400,2000" sizes="(max-width:760px) 100vw, 56vw" alt="光の当たる肌と、閉じたまぶた" loading="lazy"></div></div>
-    <div class="txt">
-      <p class="jp rv">流行りの「正解」に合わせるのではなく、<br class="pc-only">その人の肌と髪が、いちばん心地よくいられる状態へ。</p>
-      <p class="jp rv d1">一人ひとりの肌や悩みに寄り添い、<br class="pc-only">日々のなかに、心地よい変化を。</p>
+    <div class="hp" id="hp">
+      <img data-img="sun" sizes="100vw" alt="目を閉じ、日差しを浴びる女性のポートレート" fetchpriority="high">
+      <h1 class="big wh" aria-label="ÉLAN BEAUTY"><span class="ch"><span>É</span></span><span class="ch"><span>L</span></span><span class="ch"><span>A</span></span><span class="ch"><span>N</span></span></h1>
     </div>
-    <figure class="side rv d2"><div class="fig"><img data-img="shadow" data-w="600,900,1300" sizes="(max-width:760px) 62vw, 24vw" alt="クリーム色の壁に落ちる、窓の影" loading="lazy"></div><figcaption>午後の光と、窓の影。</figcaption></figure>
-    <div class="words">
-      <div class="rv"><b>Listen</b><span>まず、話を聞くことから。<br>肌も髪も、その日の気分も。</span></div>
-      <div class="rv d1"><b>Gentle</b><span>強すぎず、急ぎすぎず。<br>心地よさを、いちばんに。</span></div>
-      <div class="rv d2"><b>Everyday</b><span>特別な日だけでなく、<br>毎日の自分が、少し楽になるように。</span></div>
+    <div class="top fade" id="htop">
+      <p class="lab">Skin &amp; Hair<br>Maison de soin</p>
+      <p>架空のサロンの<br>コンセプト作品 — YUKI WEB</p>
     </div>
+    <span class="cue" aria-hidden="true"></span>
   </div>
 </section>
 
-<!-- ===== MENU ===== -->
-<section class="sec menu" id="menu">
-  <div class="sh rv"><span class="num">02</span><span class="rule"></span><span class="lab">Menu</span></div>
-  <div class="mgrid">
-    <div class="mstage" aria-hidden="true">
-      <div class="fig on" data-k="0"><img data-img="facial" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
-      <div class="fig" data-k="1"><img data-img="headspa" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
-      <div class="fig" data-k="2"><img data-img="cream" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
-      <div class="fig" data-k="3"><img data-img="linen" data-w="700,1100,1500" sizes="40vw" alt="" loading="lazy"></div>
-      <span class="cap" id="mcap">01 / 04</span>
+<!-- 2. 想い（バター） -->
+<section class="stm" id="philosophy" data-tone="butter" data-name="Philosophie">
+  <h2 class="disp" aria-label="Une peau qui aime la lumière."><span class="w"><span>Une peau</span></span><br><span class="w"><span>qui aime</span></span><br><span class="w"><span>la lumière.</span></span></h2>
+  <div class="g">
+    <figure class="f1 clip" data-cur="view"><img data-img="blind" sizes="44vw" loading="lazy" alt="ブラインド越しの日差しを受ける手"></figure>
+    <div class="tx">
+      <h3 class="jh rv">日差しの似合う、<br>肌と髪に。</h3>
+      <p class="lead rv d1">流行りの正解に合わせるのではなく、あなたの肌と髪が、いちばん心地よくいられる状態へ。その日の肌を見て、手の強さも、使うものも決めていきます。</p>
     </div>
-    <div>
-      <div class="mhead">
-        <h2 class="jp rv">いまの肌と髪に、<br>必要なものだけを。</h2>
-        <p class="jp rv d1">メニューは4つだけ。どれを選ぶか迷ったら、カウンセリングで一緒に決めましょう。</p>
+    <figure class="f2 clip" data-cur="view"><img data-img="dabs" sizes="18vw" loading="lazy" alt="腕にのせたクリーム"></figure>
+  </div>
+</section>
+
+<!-- 3. メニュー（ショコラ） -->
+<section class="rit" id="rituals" data-tone="choco" data-name="Menu">
+  <div class="rh">
+    <h2 class="disp"><span class="w"><span>Menu</span></span></h2>
+    <p class="lead rv d1">メニューは4つだけ。迷ったら、カウンセリングで一緒に決めましょう。</p>
+  </div>
+  <div class="pinwrap" id="ritpin">
+    <div class="stg">
+      <div class="frame" data-cur="view">
+        <div class="im on"><img data-img="cream" sizes="42vw" loading="lazy" alt="なめらかなクリーム"></div>
+        <div class="im"><img data-img="hair" sizes="42vw" loading="lazy" alt="光に透ける髪"></div>
+        <div class="im"><img data-img="hands" sizes="42vw" loading="lazy" alt="腕をほぐす手"></div>
+        <div class="im"><img data-img="oil" sizes="42vw" loading="lazy" alt="タオルとオイル"></div>
+        <span class="cnt" id="ritn">1 / 4</span>
       </div>
-      <ol class="mlist">
-        <li class="mi on" data-k="0">
-          <div class="mfig fig"><img data-img="facial" data-w="600,900,1300" sizes="100vw" alt="フェイシャルの施術" loading="lazy"></div>
-          <span class="num">01</span>
-          <div><p class="en">Facial</p><h3>フェイシャル・トリートメント</h3></div>
-          <div class="meta"><span>75 MIN</span><b>¥16,500<small>例</small></b></div>
-          <p class="jp">クレンジングから、ていねいなハンドトリートメントまで。肌の状態に合わせて、使うものと手の強さを選びます。</p>
+      <ol class="list" id="ritlist">
+        <li class="item on">
+          <div class="sp-im"><img data-img="cream" sizes="100vw" loading="lazy" alt=""></div>
+          <div class="row"><div><span class="fr">Visage</span><h3>フェイシャル・トリートメント</h3></div><p class="pr">¥16,500<small>75分（例）</small></p></div>
+          <div class="more"><div><p>クレンジングから、ていねいなハンドトリートメントまで。肌の状態に合わせて、使うものと手の強さを選びます。</p></div></div>
         </li>
-        <li class="mi" data-k="1">
-          <div class="mfig fig"><img data-img="headspa" data-w="600,900,1300" sizes="100vw" alt="ヘッドスパの施術" loading="lazy"></div>
-          <span class="num">02</span>
-          <div><p class="en">Head Spa</p><h3>ヘッドスパ</h3></div>
-          <div class="meta"><span>60 MIN</span><b>¥12,100<small>例</small></b></div>
-          <p class="jp">頭皮をゆっくりほぐし、髪を洗い上げます。仕事終わりや、考えごとの多い日に。</p>
+        <li class="item">
+          <div class="sp-im"><img data-img="hair" sizes="100vw" loading="lazy" alt=""></div>
+          <div class="row"><div><span class="fr">Tête</span><h3>ヘッド＆スカルプケア</h3></div><p class="pr">¥12,100<small>60分（例）</small></p></div>
+          <div class="more"><div><p>頭皮をゆっくりほぐし、髪を洗い上げます。仕事終わりや、考えごとの多い日に。</p></div></div>
         </li>
-        <li class="mi" data-k="2">
-          <div class="mfig fig"><img data-img="cream" data-w="600,900,1300" sizes="100vw" alt="ベージュの上の、白いクリーム" loading="lazy"></div>
-          <span class="num">03</span>
-          <div><p class="en">Hand &amp; Décolleté</p><h3>ハンド・デコルテケア</h3></div>
-          <div class="meta"><span>45 MIN</span><b>¥8,800<small>例</small></b></div>
-          <p class="jp">手もとと首まわりを、香りのよいクリームで。ほかのメニューに足すこともできます。</p>
+        <li class="item">
+          <div class="sp-im"><img data-img="hands" sizes="100vw" loading="lazy" alt=""></div>
+          <div class="row"><div><span class="fr">Mains</span><h3>ハンド＆デコルテケア</h3></div><p class="pr">¥8,800<small>45分（例）</small></p></div>
+          <div class="more"><div><p>手もとと首まわりを、香りのよいオイルで。ほかのメニューに足すこともできます。</p></div></div>
         </li>
-        <li class="mi" data-k="3">
-          <div class="mfig fig"><img data-img="linen" data-w="600,900,1300" sizes="100vw" alt="木のテーブルに重ねた、リネンのタオル" loading="lazy"></div>
-          <span class="num">04</span>
-          <div><p class="en">Élan Course</p><h3>エラン・コース（フェイシャル＋ヘッドスパ）</h3></div>
-          <div class="meta"><span>120 MIN</span><b>¥26,400<small>例</small></b></div>
-          <p class="jp">顔と頭を、ひと続きの時間で。はじめての方や、自分のために時間をとりたい日に。</p>
+        <li class="item">
+          <div class="sp-im"><img data-img="oil" sizes="100vw" loading="lazy" alt=""></div>
+          <div class="row"><div><span class="fr">Élan</span><h3>フェイシャル＋ヘッドスパ</h3></div><p class="pr">¥26,400<small>120分（例）</small></p></div>
+          <div class="more"><div><p>フェイシャルとヘッドスパを、ひと続きの時間で。はじめての方や、自分のために時間をとりたい日に。</p></div></div>
         </li>
       </ol>
-      <p class="mnote rv"><i>NOTE</i><span>表示している時間と料金は、コンセプト作品のための例です（税込表記・実在のお店の料金ではありません）。施術による効果を約束するものではありません。</span></p>
+    </div>
+  </div>
+  <p class="note">時間と料金は、コンセプト作品のための例です（税込。実在のお店の料金ではありません）。施術による効果を約束するものではありません。</p>
+</section>
+
+<!-- 4. 光（テラコッタ） -->
+<section class="lum" id="lumiere" data-tone="terra" data-name="Lumière">
+  <div class="stg">
+    <p class="word" aria-hidden="true"><span id="lumL">Lumi</span><span id="lumR">ère</span></p>
+    <div class="win" id="lumwin"><img data-img="veil" sizes="100vw" loading="lazy" alt="カーテンに落ちる葉の影"></div>
+    <div class="cap" id="lumcap">
+      <h2>窓から入る光のように、<br>やわらかく。</h2>
+      <p>強い言葉や、急な変化ではなく。肌と髪の状態を見ながら、一回ごとの時間を、ていねいに重ねていきます。</p>
     </div>
   </div>
 </section>
 
-<!-- ===== SPACE ===== -->
-<section class="sec space" id="space">
-  <div class="sh rv"><span class="num">03</span><span class="rule"></span><span class="lab">Space</span></div>
-  <div class="intro">
-    <h2 class="jp rv">光と、素材と、<br>少しの静けさ。</h2>
-    <p class="jp rv d1">石、木、リネン、ガラス。手ざわりのある素材と、時間とともに移ろう自然光で、空間をつくりました。</p>
+<!-- 5. 空間（クリーム） -->
+<section class="mai" id="maison" data-tone="cream" data-name="Maison">
+  <div class="head wrap" style="padding:0 var(--pad)">
+    <h2 class="disp"><span class="w"><span>Maison</span></span></h2>
+    <p class="lead rv d1">日差しと影が、ゆっくり動く部屋。施術の前もあとも、ゆったり過ごしていただけるように。</p>
   </div>
-  <div class="wide">
-    <div class="fig reveal par" data-par="0.1"><img data-img="room" data-w="1200,1800,2600" sizes="100vw" alt="窓の光が入る施術室" loading="lazy"></div>
-    <div class="note rv"><p class="lab">Treatment room</p><p class="jp">窓の光が届く、ひとつだけの施術室。</p></div>
-  </div>
-  <div class="pair">
-    <figure class="a"><div class="fig reveal par" data-par="0.05"><img data-img="chair" data-w="900,1400,2000" sizes="(max-width:760px) 100vw, 56vw" alt="窓辺の白いチェアとランプ" loading="lazy"></div><figcaption class="rv"><span class="num">i.</span>施術の前後に過ごす、窓辺のラウンジ。</figcaption></figure>
-    <figure class="b"><div class="fig reveal par" data-par="0.08"><img data-img="curtain" data-w="600,900,1300" sizes="(max-width:760px) 70vw, 30vw" alt="カーテン越しの光" loading="lazy"></div><figcaption class="rv"><span class="num">ii.</span>やわらかな光を通す、リネンのカーテン。</figcaption></figure>
-    <p class="quote rv" aria-hidden="true">“Quiet light,<br>honest materials.”</p>
-  </div>
-  <div class="strip">
-    <div class="fig reveal par" data-par="0.12"><img data-img="slit" data-w="1200,1800,2600" sizes="100vw" alt="高窓から差しこむ光と、壁の陰影" loading="lazy"></div>
-    <p class="cap">iii. — LIGHT FROM ABOVE</p>
-  </div>
-</section>
-
-<!-- ===== APPROACH ===== -->
-<section class="sec" id="approach">
-  <div class="sh rv"><span class="num">04</span><span class="rule"></span><span class="lab">Approach</span></div>
-  <div class="ap-top">
-    <h2 class="jp rv">ご来店から、<br>お帰りになるまで。</h2>
-    <p class="jp rv d1">施術の時間と同じくらい、話す時間と、休む時間を大切にしています。</p>
-  </div>
-  <ol class="steps">
-    <li class="st"><div class="fig reveal"><img data-img="freckle" data-w="600,900,1300" sizes="(max-width:760px) 100vw, 30vw" alt="そばかすのある肌の近景" loading="lazy"></div>
-      <div class="row rv"><span class="num">01</span><span class="lab">Counseling</span></div>
-      <h3 class="jp rv">肌と髪を、見て、聞く。</h3>
-      <p class="jp rv d1">いまの状態、気になっていること、苦手な香りや強さ。最初の15分ほどで、ゆっくりうかがいます。</p></li>
-    <li class="st"><div class="fig reveal"><img data-img="headspa2" data-w="600,900,1300" sizes="(max-width:760px) 86vw, 30vw" alt="施術者が、そっと耳もとに手を添える" loading="lazy"></div>
-      <div class="row rv"><span class="num">02</span><span class="lab">Treatment</span></div>
-      <h3 class="jp rv">その都度、確かめながら。</h3>
-      <p class="jp rv d1">手の強さや温度は、途中でも遠慮なくお伝えください。施術中は、話しても、眠ってしまっても大丈夫です。</p></li>
-    <li class="st"><div class="fig reveal"><img data-img="tea" data-w="600,900,1300" sizes="(max-width:760px) 100vw, 30vw" alt="木の上に影を落とす、白いカップ" loading="lazy"></div>
-      <div class="row rv"><span class="num">03</span><span class="lab">Aftercare</span></div>
-      <h3 class="jp rv">お茶を飲みながら、少し休む。</h3>
-      <p class="jp rv d1">施術のあとは、温かいお茶をご用意します。ご自宅でできるケアを、ひとつだけお伝えします。</p></li>
-  </ol>
-  <ul class="promise">
-    <li class="rv"><b>完全予約制</b>ほかのお客さまと重ならない時間に。</li>
-    <li class="rv d1"><b>無理なおすすめはしない</b>商品や回数券をすすめることはありません。</li>
-    <li class="rv d2"><b>香りを選べる</b>オイルの香りは、その日の気分で。</li>
-    <li class="rv d3"><b>パウダールーム</b>お帰りの前に、身支度を整えられます。</li>
-  </ul>
-</section>
-
-<!-- ===== ACCESS ===== -->
-<section class="sec access" id="access">
-  <div class="sh rv"><span class="num">05</span><span class="rule"></span><span class="lab">Access &amp; Reservation</span></div>
-  <div class="acc">
-    <div class="fig reveal"><img data-img="sill" data-w="700,1100,1500" sizes="(max-width:760px) 100vw, 40vw" alt="日の当たる窓辺の、小さな鉢植え" loading="lazy"></div>
-    <div class="body">
-      <h2 class="jp rv">駅から少し歩いた、<br>静かな通りに。</h2>
-      <p class="lead jp rv d1">ご予約は、お電話またはWebから。はじめての方は、カウンセリングの時間を含めて少し長めにお取りします。</p>
-      <dl class="rv d2">
-        <div><dt>ADDRESS</dt><dd>〒000-0000　○○市○○町 0-0-0<span class="ph-tag">SAMPLE</span><small>実在の住所ではありません</small></dd></div>
-        <div><dt>HOURS</dt><dd>10:00 – 19:00（最終受付 17:00）<span class="ph-tag">SAMPLE</span></dd></div>
-        <div><dt>CLOSED</dt><dd>火曜日・第3水曜日<span class="ph-tag">SAMPLE</span></dd></div>
-        <div><dt>TEL</dt><dd>000-0000-0000<span class="ph-tag">SAMPLE</span><small>実在の電話番号ではありません</small></dd></div>
-      </dl>
-      <div class="acts rv d3">
-        <a class="btn" href="#access" aria-disabled="true" data-demo><span>Webで予約する（見本）</span><span class="ar">→</span></a>
-        <a class="btn ghost" href="#access" aria-disabled="true" data-demo><span>LINEで相談する（見本）</span><span class="ar">→</span></a>
+  <div class="hz" id="hz">
+    <div class="pin">
+      <div class="track" id="track">
+        <figure class="hi a" data-cur="view"><img data-img="arch" sizes="60vh" loading="lazy" alt="白い壁のアーチと日差し"><figcaption><span>Entrée</span><span>入口</span></figcaption></figure>
+        <figure class="hi b" data-cur="view"><img data-img="sofa" sizes="110vh" loading="lazy" alt="日の当たるソファ"><figcaption><span>Salon</span><span>ラウンジ</span></figcaption></figure>
+        <figure class="hi c" data-cur="view"><img data-img="wall" sizes="45vh" loading="lazy" alt="壁に落ちる日差し"><figcaption><span>Lumière</span><span>午後の光</span></figcaption></figure>
+        <figure class="hi b" data-cur="view"><img data-img="couch" sizes="110vh" loading="lazy" alt="やわらかな光の部屋"><figcaption><span>Chambre</span><span>施術室</span></figcaption></figure>
+        <figure class="hi a" data-cur="view"><img data-img="dusk" sizes="60vh" loading="lazy" alt="夕方の光が差す部屋"><figcaption><span>Soir</span><span>夕方</span></figcaption></figure>
       </div>
+      <div class="meta"><b id="hzn">01</b><span class="bar"><i id="hzb"></i></span><b>05</b></div>
     </div>
   </div>
 </section>
-</main>
 
-<footer class="end">
-  <p class="mark" aria-hidden="true">Élan <span>beauty</span></p>
-  <div class="made rv"><div><b>YUKI WEB</b>このサイトは、架空のビューティーサロンのコンセプト作品です。</div><span>あなたのお店の写真と言葉で、作ります。</span></div>
-  <div class="foot"><span>ÉLAN BEAUTY — A FICTIONAL CONCEPT SALON</span><span class="jpn">店名・料金・住所・電話番号はすべて例です。写真：Unsplash</span><span>© 2026 YUKI WEB</span></div>
+<!-- 6. ご来店の流れ（バター） -->
+<section class="app" id="approach" data-tone="butter" data-name="Visite">
+  <div class="head">
+    <h2 class="disp"><span class="w"><span>Visite</span></span></h2>
+    <p class="lead rv d1">施術の時間と同じくらい、話す時間を大切にしています。カウンセリングから、お帰りまで。</p>
+  </div>
+  <ol class="steps" id="steps">
+    <li class="rv"><figure class="clip"><img data-img="tea" sizes="30vw" loading="lazy" alt="日差しの中のお茶"></figure><span class="n">1</span><p class="k">Conseil</p><h3>まず、15分ほど<br>話を聞きます。</h3><p class="t">いまの肌と髪の状態、気になっていること、苦手な香りや強さ。最初にゆっくりうかがいます。</p></li>
+    <li class="rv d1"><figure class="clip"><img data-img="stairs" sizes="30vw" loading="lazy" alt="日の差す白い階段"></figure><span class="n">2</span><p class="k">Soin</p><h3>強さや温度は、<br>途中でも変えられます。</h3><p class="t">施術中も、遠慮なくお伝えください。使うものは、その日の肌に合わせて選びます。</p></li>
+    <li class="rv d2"><figure class="clip"><img data-img="amber" sizes="30vw" loading="lazy" alt="夕方の光"></figure><span class="n">3</span><p class="k">Après</p><h3>おうちでのケアを、<br>ひとつだけ。</h3><p class="t">ご自宅でできるケアを、ひとつだけお伝えします。商品や回数券を、無理におすすめすることはありません。</p></li>
+  </ol>
+</section>
+
+<!-- 7. ご予約（テラコッタ） -->
+<section class="res" id="reserve" data-tone="terra" data-name="Réserver">
+  <div class="grid">
+    <div class="rc">
+      <h2 class="disp"><span class="w"><span>Réserver</span></span></h2>
+      <p class="lead rv">ご予約は、お電話またはWebから。はじめての方は、カウンセリングの時間を含めて少し長めにお取りします。</p>
+      <dl class="rv">
+        <dt>住所</dt><dd>〒000-0000　○○市○○町 0-0-0</dd>
+        <dt>営業時間</dt><dd>10:00 – 19:00（最終受付 17:00）</dd>
+        <dt>定休日</dt><dd>火曜日・第3水曜日</dd>
+        <dt>電話</dt><dd>000-0000-0000</dd>
+      </dl>
+      <p class="fine">※ 住所・営業時間・電話番号は、コンセプト作品のための架空のものです。</p>
+      <div class="btns"><a href="#" class="btn fill demo">Webで予約する <span aria-hidden="true">→</span></a><a href="#" class="btn demo">お問い合わせ <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="ph" data-cur="view"><img data-img="drape" sizes="50vw" loading="lazy" alt="カーテン越しのやわらかな光" class="par" data-par=".12"></div>
+  </div>
+</section>
+
+<footer class="ft" data-tone="choco" data-name="Fin">
+  <p class="disp" aria-hidden="true"><span class="w"><span>ÉLAN</span></span></p>
+  <div class="row"><span>ÉLAN BEAUTY — 架空のサロン。店名・料金・住所・電話番号はすべて例です。</span><span>写真：Fleur Kaan ほか／Unsplash</span><span>コンセプト作品 © 2026 YUKI WEB</span></div>
 </footer>
+</main>
+<div class="toast" id="toast" role="status">コンセプト作品のため、予約・お問い合わせはできません。</div>
 
 <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
 <script>
-/* 写真（Unsplash。直接つないでいる） */
 const IMG = {
-  hero:'photo-1581182800629-7d90925ad072', skin:'photo-1627361358783-164528683cfe', shadow:'photo-1781545342501-dced7bb72aeb',
-  facial:'photo-1790244342922-ed883c586179', headspa:'photo-1757066033634-bbbf874ce525', cream:'photo-1585945037805-5fd82c2e60b1',
-  linen:'photo-1591625591034-75d303d2e1a4', room:'photo-1787651343620-8d5303006ecb', chair:'photo-1619992677751-cb736bd47e2e',
-  curtain:'photo-1768037320731-80340e8f01d2', slit:'photo-1774151731588-bd02ab5059f9', tea:'photo-1761384595903-9b339edd72ed',
-  sill:'photo-1775728601622-9068ca103cc3', freckle:'photo-1572262281472-20505d615a24', headspa2:'photo-1757066033606-b9552acb2dd0'
+  // 同じ日の撮影（Fleur Kaan）
+  sun:'photo-1581182800629-7d90925ad072', gaze:'photo-1581182786510-168e6bc0013d', bokeh:'photo-1581182815808-b6eb627a8798',
+  calm:'photo-1581182830442-e8bc7babbf15', window:'photo-1581182682182-8d3d805268ba', window2:'photo-1581182653084-cfa6b0946a1e',
+  // 日差しと影の部屋
+  arch:'photo-1567016376408-0226e4d0c1ea', sofa:'photo-1529047033375-f402d3da24ca', wall:'photo-1565419672978-6ba05e8859d5',
+  couch:'photo-1656911049973-a61b178a49d1', dusk:'photo-1596423893182-e2cdbe9df186', stairs:'photo-1601993957728-1e56ab70c5a8',
+  amber:'photo-1651284355490-1c4f60d6980d',
+  // 肌・手・道具（顔なし）
+  blind:'photo-1586423669195-d9df98e5a20e', dabs:'photo-1603401712778-ab0575182f12', cream:'photo-1632127579802-ff69469091a4',
+  hair:'photo-1576831122753-9ae7a2181827', hands:'photo-1757689314932-bec6e9c39e51', oil:'photo-1662467191853-dcb403313f16',
+  tea:'photo-1615227875116-ae28a77814fb', drape:'photo-1764867179307-fd0767e626d8', veil:'photo-1682421938316-4b186e25174c'
 };
-const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=78&w=${w}`;
-document.querySelectorAll('img[data-img]').forEach(im => {
-  const id = IMG[im.dataset.img], ws = im.dataset.w.split(',');
-  im.srcset = ws.map(w => `${U(id, w)} ${w}w`).join(', ');
-  im.src = U(id, ws[1]);
-});
-
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $ = s => document.querySelector(s);
+const FINE = matchMedia('(pointer:fine)').matches;
+const REEL = /[?&]reel=1/.test(location.search);
+const INTRO = !REDUCED && (!REEL || /[?&]intro=1/.test(location.search));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const isSP = () => innerWidth <= 900;
 
-/* 読み込み → ヒーローを出す */
-const heroImg = $('.hero img');
-const go = () => document.documentElement.classList.add('loaded');
-if (heroImg.complete) requestAnimationFrame(go); else { heroImg.addEventListener('load', go); heroImg.addEventListener('error', go); setTimeout(go, 2500); }
-
-/* なめらかなスクロール */
-let lenis = null;
-if (!REDUCED && window.Lenis) {
-  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
-}
-const toHash = h => { const el = h === '#top' ? document.body : $(h); if (!el) return; if (lenis) lenis.scrollTo(h === '#top' ? 0 : el, { offset: h === '#top' ? 0 : -10 }); else el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); };
-
-/* ヘッダー：ヒーローを過ぎたら背景をつける */
-const hd = $('#hd'), acc = $('#access');
-const onScroll = () => {
-  const y = scrollY;
-  hd.classList.toggle('solid', y > innerHeight * 0.78);
-  hd.classList.toggle('dark', acc.getBoundingClientRect().top < 60);
-  if (!REDUCED) parallax();
-};
-
-/* 写真のゆっくりした動き */
-const pars = [...document.querySelectorAll('.par')];
-function parallax(){
-  const vh = innerHeight;
-  for (const el of pars) {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < -100 || r.top > vh + 100) continue;
-    const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));      // 画面の真ん中で 0
-    const k = parseFloat(el.dataset.par) || .06;
-    el.firstElementChild.style.translate = `0 ${(-p * k * 100).toFixed(2)}%`;
-  }
-}
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
-onScroll();
-
-/* 出てくる動き */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-document.querySelectorAll('.rv,.reveal').forEach(el => REDUCED ? el.classList.add('in') : io.observe(el));
-
-/* メニュー：行に合わせて左の写真を切りかえる */
-const rows = [...document.querySelectorAll('.mi')], figs = [...document.querySelectorAll('.mstage .fig')], mcap = $('#mcap');
-const setRow = k => {
-  rows.forEach(r => r.classList.toggle('on', r.dataset.k == k));
-  figs.forEach(f => f.classList.toggle('on', f.dataset.k == k));
-  mcap.textContent = `0${+k + 1} / 04`;
-};
-rows.forEach(r => r.addEventListener('mouseenter', () => setRow(r.dataset.k)));
-const mio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setRow(e.target.dataset.k); }), { rootMargin: '-45% 0px -45% 0px' });
-rows.forEach(r => mio.observe(r));
-
-/* ページ内リンク・スマホのメニュー */
-const burger = $('#burger'), ov = $('#ov');
-const setMenu = on => {
-  document.body.classList.toggle('menu-open', on);
-  burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'メニューを閉じる' : 'メニューを開く');
-  ov.setAttribute('aria-hidden', !on);
-  if (lenis) on ? lenis.stop() : lenis.start();
-};
-burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]'); if (!a) return;
-  e.preventDefault();
-  if (a.hasAttribute('data-demo')) { a.querySelector('span').textContent = 'コンセプト作品のため、予約はできません'; return; }
-  setMenu(false); toHash(a.getAttribute('href'));
+/* 写真：画面に広げたあとの大きさに合わせて読む。最初の写真は元データ最大の6000pxまで */
+const U = (id, w, q) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=${q}&w=${w}`;
+const LADDER = [600, 900, 1200, 1600, 2000, 2600, 3200, 4000, 5000, 6000];
+const imgs = $$('img[data-img]');
+if (REEL) imgs.forEach(i => i.loading = 'eager');
+imgs.forEach(im => {
+  const id = IMG[im.dataset.img], hero = im.dataset.img === 'sun';
+  const max = hero ? 6000 : 5000, q = hero ? 90 : 85;
+  im.srcset = LADDER.filter(w => w <= max).map(w => `${U(id, w, q)} ${w}w`).join(', ');
+  im.src = U(id, 1200, q);
 });
+const fitSizes = im => {
+  if (!im.naturalWidth) return;
+  const r = im.getBoundingClientRect(); if (!r.width) return;
+  const ar = im.naturalWidth / im.naturalHeight;
+  im.sizes = Math.ceil(Math.max(r.width, r.height * ar)) + 'px';
+};
+imgs.forEach(im => { if (im.complete) fitSizes(im); else im.addEventListener('load', () => fitSizes(im), { once: true }); });
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => imgs.forEach(fitSizes), 300); });
+
+/* 大きな欧文の見出し・ふわっと出る要素・下から開く写真 */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+$$('.rv,.disp,.clip').forEach(el => io.observe(el));
+
+/* はじめ */
+const heroImg = $('#hp img'), intro = $('#intro');
+const go = () => document.documentElement.classList.add('loaded');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const loadOf = (im, cap) => new Promise(r => { if (im.complete && im.naturalWidth) r(); else { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); } setTimeout(r, cap); });
+let lenis = null;
+if (!REDUCED && window.Lenis) { lenis = new Lenis({ duration: 1.25, smoothWheel: true }); if (INTRO) lenis.stop(); }
+if (!INTRO) { intro.remove(); if (REEL) setTimeout(go, 300); else go(); }
+else {
+  const H = document.documentElement; H.style.overflow = 'hidden';
+  const iim = intro.querySelector('img');
+  iim.srcset = heroImg.srcset; iim.sizes = Math.ceil(Math.max(innerWidth, innerHeight * 1.5)) + 'px'; iim.src = heroImg.src;
+  (async () => {
+    await Promise.race([document.fonts.ready, wait(900)]);
+    await wait(120); intro.classList.add('t');                 // 白い ÉLAN が上がる
+    await Promise.all([loadOf(iim, 2600), wait(1000)]);
+    intro.classList.add('ph');                                  // 写真が下から全面に開く
+    await wait(1750);
+    intro.classList.add('fly'); go();                           // 字が消え、表紙の ÉLAN が下から上がる
+    await wait(350);
+    intro.classList.add('done'); H.style.overflow = ''; lenis && lenis.start();
+    await wait(800); intro.remove();
+  })();
+}
+
+/* メニュー（スマホ） */
+const burger = $('#burger');
+burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); });
+const toHash = h => { const el = $(h); if (!el) return; document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); if (h === '#top') { lenis ? lenis.scrollTo(0) : scrollTo({ top: 0 }); return; } lenis ? lenis.scrollTo(el) : el.scrollIntoView(); };
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length > 1) { e.preventDefault(); toHash(h); } }));
+const toast = $('#toast'); let toastT;
+$$('.demo').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 3200); }));
+
+/* 横に流れる空間（PC） */
+const hz = $('#hz'), track = $('#track');
+const sizeHz = () => { if (isSP() || REDUCED) { hz.style.height = ''; return; } hz.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; };
+sizeHz(); addEventListener('resize', sizeHz); addEventListener('load', sizeHz); setTimeout(sizeHz, 1500);
+track.addEventListener('scroll', () => { if (!isSP()) return; const p = track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth); $('#hzn').textContent = '0' + (1 + Math.round(p * 4)); $('#hzb').style.transform = `scaleX(${p})`; }, { passive: true });
+
+/* カーソル（PC） */
+const cur = $('#cur'); let cx = -100, cy = -100, kx = -100, ky = -100;
+if (FINE && !REDUCED && !REEL) {
+  document.body.classList.add('has-cur');
+  addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+  $$('[data-cur="view"]').forEach(el => { el.addEventListener('mouseenter', () => cur.classList.add('big')); el.addEventListener('mouseleave', () => cur.classList.remove('big')); });
+}
+
+/* 毎フレーム */
+const hd = $('#hd'), hero = $('.hero'), hp = $('#hp'), htop = $('#htop'), afterD = $$('#after>div');
+const ritpin = $('#ritpin'), ritIms = $$('.rit .frame .im'), ritItems = $$('#ritlist .item'), ritn = $('#ritn');
+const lum = $('#lumiere'), lumwin = $('#lumwin'), lumImg = $('#lumwin img'), lumL = $('#lumL'), lumR = $('#lumR'), lumcap = $('#lumcap');
+const hzImgs = $$('#track .hi img');
+const secs = $$('[data-tone]');
+const pars = $$('.par');
+let lastY = 0, ritK = -1, tone = '';
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+
+function frame(now) {
+  if (lenis) lenis.raf(now);
+  const y = scrollY, vh = innerHeight, vw = innerWidth, sp = isSP();
+  const loaded = document.documentElement.classList.contains('loaded');
+
+  // 表紙：額に収まる
+  if (!REDUCED) {
+    const p = prog(hero), e = ease(clamp(p / .8));
+    const t = sp ? [24, 10, 13, 10] : [14, 33, 15, 33];          // 上・右・下・左（vh / vw）
+    hp.style.clipPath = `inset(${(t[0] * e).toFixed(2)}vh ${(t[1] * e).toFixed(2)}vw ${(t[2] * e).toFixed(2)}vh ${(t[3] * e).toFixed(2)}vw)`;
+    heroImg.style.transform = `scale(${(1 + .1 * e).toFixed(4)})`;
+    if (loaded) htop.style.opacity = 1 - clamp(p / .2);
+    const a = clamp((p - .55) / .3);
+    afterD.forEach(d => { d.style.opacity = a; d.style.transform = `translateY(${(1 - a) * 30}px)`; });
+    hd.classList.toggle('onimg', p < .4);
+  } else hd.classList.toggle('onimg', y < vh * .8);
+
+  // ヘッダー
+  const past = y > vh * 1.6;
+  hd.classList.toggle('solid', past);
+  if (past && y > lastY + 2 && !document.body.classList.contains('menu-open')) hd.classList.add('hide');
+  if (y < lastY - 2 || !past) hd.classList.remove('hide');
+
+  // メニュー（PC）：写真が入れかわる
+  if (!sp && !REDUCED) {
+    const k = Math.min(3, Math.floor(prog(ritpin) * 4));
+    if (k !== ritK) { ritIms.forEach((im, i) => im.classList.toggle('on', i <= k)); ritItems.forEach((it, i) => it.classList.toggle('on', i === k)); ritn.textContent = (k + 1) + ' / 4'; ritK = k; }
+  }
+
+  // 光：窓が広がる
+  if (!REDUCED) {
+    const p = prog(lum), e = ease(clamp(p / .75));
+    const t = sp ? [30, 14] : [31, 37];
+    lumwin.style.clipPath = `inset(${(t[0] * (1 - e)).toFixed(2)}vh ${(t[1] * (1 - e)).toFixed(2)}vw)`;
+    lumImg.style.transform = `scale(${(1.3 - .3 * e).toFixed(4)})`;
+    const d = e * (sp ? 40 : 34);
+    lumL.style.transform = `translateX(${-d}vw)`; lumR.style.transform = `translateX(${d}vw)`;
+    const c = clamp((p - .72) / .2);
+    lumcap.style.opacity = c; lumcap.style.transform = `translateY(${(1 - c) * 30}px)`;
+  }
+
+  // 空間：横に流れる（PC）
+  if (!sp && !REDUCED) {
+    const p = prog(hz), max = track.scrollWidth - vw;
+    track.style.transform = `translate3d(${(-p * max).toFixed(1)}px,0,0)`;
+    hzImgs.forEach(im => { const r = im.parentNode.getBoundingClientRect(); const c = (r.left + r.width / 2 - vw / 2) / vw; im.style.transform = `translate3d(${(-c * 6).toFixed(2)}%,0,0)`; });
+    $('#hzn').textContent = '0' + (1 + Math.round(p * 4)); $('#hzb').style.transform = `scaleX(${p})`;
+  }
+
+  // 写真のゆっくりした視差
+  if (!REDUCED) pars.forEach(el => { if (el.parentNode.classList.contains('clip') && !el.parentNode.classList.contains('in')) return; const r = el.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const c = (r.top + r.height / 2 - vh / 2) / vh; el.style.transform = `translate3d(0,${(-c * (+el.dataset.par || .06) * 100).toFixed(2)}px,0) scale(1.08)`; });
+
+  // 背景の色（真ん中を通るセクション）
+  let cs = secs[0];
+  for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= vh * .5 && r.bottom > vh * .5) { cs = s; break; } }
+  if (cs.dataset.tone !== tone) { tone = cs.dataset.tone; document.body.dataset.t = tone; }
+
+  // カーソル・浮かぶ写真
+  if (FINE && !REEL) {
+    kx = lerp(kx, cx, .22); ky = lerp(ky, cy, .22); cur.style.transform = `translate3d(${kx}px,${ky}px,0)`;
+  }
+  lastY = y;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
