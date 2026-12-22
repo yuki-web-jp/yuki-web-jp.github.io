@@ -59,7 +59,7 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
       <li><b>01</b><strong>Webサイトのデザイン</strong><span>お店の雰囲気に合わせて、色・写真・文字の見せ方を考えます。</span></li>
       <li><b>02</b><strong>Webサイトの制作</strong><span>考えたデザインを、コードで一つひとつ形にします。</span></li>
       <li><b>03</b><strong>スマートフォン対応</strong><span>スマホでも読みやすく、操作しやすいページにします。</span></li>
-      <li><b>04</b><strong>公開サポート</strong><span>ドメインの取得や、公開の設定をお手伝いします。</span></li></ol></div>`),
+      <li><b>04</b><strong>公開サポート</strong><span>無料のURLでの公開まで、お手伝いします。</span></li></ol></div>`),
     // 3. PRICE: いちばん目立つ板。料金と「ご納得いただけた場合にお支払い」をはっきり
     mk(`<div class="t-p t-v t-v2"><span class="k">PRICE</span><span class="h en">SIMPLE &amp; TRANSPARENT</span><span class="pl">ONE-PAGE WEBSITE</span><span class="yen"><i>¥</i>20,000<small>（税込）</small></span><span class="pn">1ページのWebサイト制作</span><span class="pay"><em>PAYMENT</em>完成したサイトをご確認いただいた後、<br>ご納得いただけた場合にお支払い</span><ul class="pi"><li>月額管理費なし</li><li>ドメイン取得・更新費用は別途</li></ul><button type="button" class="t-tx" data-room="service">くわしい条件・よくあるご質問<span class="ar">→</span></button></div>`),
     // 4. PROCESS: 光の線の上に、6つの点（スマホでは縦に並ぶ）
@@ -80,7 +80,7 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
   // ロビーの窓（2つ）: 球体 → ABOUT YUKI WEB ／ 名前（YUKI WEB の四角い印） → 松本 悠生のこと。どちらも、閉じるとロビーに戻る
   const dlg = {
     about: mk(`<div class="t-ct" role="dialog" aria-modal="true" aria-labelledby="tdAb"><div class="t-p t-ctp t-ab"><button class="t-x" type="button" aria-label="閉じて、ロビーに戻る"></button><span class="k">ABOUT YUKI WEB</span><span class="h jp" id="tdAb">小さなWebデザインスタジオ。</span><span class="ln"></span><span class="s">ご相談からデザイン、制作まで、<br>ゆうきが真心込めて担当させていただきます。</span><span class="s">お店やブランドが持つ個性を、<br>それぞれのお店に合ったデザインで表現します。</span><span class="b"><button type="button" class="t-cb" data-v="intro">サービスと料金を見る<span class="ar">→</span></button><button type="button" class="t-tx" data-x>ロビーに戻る</button></span></div></div>`),
-    owner: mk(`<div class="t-ct" role="dialog" aria-modal="true" aria-labelledby="tdOw"><div class="t-p t-ctp t-ow"><button class="t-x" type="button" aria-label="閉じて、ロビーに戻る"></button><span class="k">YUKI WEB — OWNER</span><span class="h jp" id="tdOw">松本 悠生</span><span class="q"><span>お店に来る前から<br class="nw">お店の良さをお客様へ。</span><span>コードで一つ一つ丁寧に作ることで<br>唯一無二のサイトへ。</span></span><span class="b"><button type="button" class="t-cb" data-d="about">ABOUT YUKI WEB<span class="ar">→</span></button><button type="button" class="t-tx" data-x>ロビーに戻る</button></span></div></div>`),
+    owner: mk(`<div class="t-ct" role="dialog" aria-modal="true" aria-labelledby="tdOw"><div class="t-p t-ctp t-ow"><button class="t-x" type="button" aria-label="閉じて、ロビーに戻る"></button><img class="me" src="img/me-s.jpg" width="240" height="240" alt="松本 悠生" decoding="async"><span class="k">YUKI WEB — OWNER</span><span class="h jp" id="tdOw">松本 悠生</span><span class="q"><span>お店に来る前から<br class="nw">お店の良さをお客様へ。</span><span>コードで一つ一つ丁寧に作ることで<br>唯一無二のサイトへ。</span></span><span class="b"><button type="button" class="t-cb" data-d="about">ABOUT YUKI WEB<span class="ar">→</span></button><button type="button" class="t-tx" data-x>ロビーに戻る</button></span></div></div>`),
   };
   el.prepend(lobby, bk, cor, wall, hall, vg, flash, dk);   // bk = 廊下・壁の後ろに敷く暗い面（体の向きを変えるあいだ、ロビーの写真が透けて見えないように）
   el.append(pCor, pExit, pCap, ...pHall, vnav, hud, back, peek, go, dlg.about, dlg.owner);
@@ -281,7 +281,7 @@ export function initTour({ el, works, onOpen, onRoom, reduce = false, contact = 
       // 廊下に着いて止まってから、壁・床・天井の絵を、目に見えない濃さで先に描いておく（壁のほうへ向きはじめた瞬間に引っかからないように）
     if (narrow) { try { if (k === 'cor' || k === 'work') sessionStorage.setItem('yw-gal', '1'); else sessionStorage.removeItem('yw-gal'); } catch (e) {} }   // スマホがギャラリーで落ちて読み直したら、次は 2D で開く（index.html の最初の script）
     root.classList.toggle('t-lite', k === 'hall'); if (k === 'exit' || (k === 'work' && st.i >= n - 2)) needHall();   // ホールは床が白いので、右下のボタンを濃くする
-    if (on && k === 'work') { const w = works[st.i], c = pCap.children; c[0].textContent = `${String(st.i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} — ${w.kind}`; c[1].firstElementChild.textContent = w.jp; c[1].lastElementChild.textContent = w.mood || ''; pCap.style.setProperty('--c', w.glow || '200,215,235'); c[2].firstElementChild.textContent = w.real ? '実際に担当' : '架空のお店・コンセプト作品'; }
+    if (on && k === 'work') { const w = works[st.i], c = pCap.children; c[0].textContent = `${String(st.i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')} — ${w.kind}`; c[1].firstElementChild.textContent = w.jp; c[1].lastElementChild.textContent = w.mood || ''; pCap.style.setProperty('--c', w.glow || '200,215,235'); c[2].firstElementChild.textContent = w.real ? '実際のお店の公式サイト' : '架空のお店・コンセプト作品'; }
     pCap.classList.toggle('on', on && k === 'work');
     go.classList.toggle('on', on); back.classList.toggle('on', on && k !== 'lobby');
     const pk = on && k === 'lobby' && panMax > 0; peek.classList.toggle('on', pk); peek.dataset.d = V.lx ? 'l' : 'r'; peekTx.textContent = V.lx ? '戻る' : '球体を見る';

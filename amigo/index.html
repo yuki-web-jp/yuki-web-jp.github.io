@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://yuki-web-jp.github.io/amigo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HAIR GROOVY AMIGO｜札幌市清田区平岡の理容室（床屋）">
-<meta property="og:description" content="予約優先、マンツーマン接客。毎週月曜日・第3火曜日定休。駐車場2台。ご予約は 011-885-2334。">
+<meta property="og:description" content="1998年開業。毎週月曜日・第3火曜日定休。駐車場2台。ご予約は 011-885-2334。">
 <meta property="og:url" content="https://yuki-web-jp.github.io/amigo/">
 <meta property="og:image" content="https://yuki-web-jp.github.io/amigo/img/ogp.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
  "@type": "HairSalon",
  "name": "HAIR GROOVY AMIGO",
  "alternateName": "ヘア・グルービー・アミーゴ",
- "description": "札幌市清田区平岡の理容室（床屋）。予約優先、マンツーマン接客。",
+ "description": "札幌市清田区平岡の理容室（床屋）。1998年開業。",
  "url": "https://yuki-web-jp.github.io/amigo/",
  "image": "https://yuki-web-jp.github.io/amigo/img/ogp.jpg",
  "telephone": "+81-11-885-2334",
@@ -71,7 +71,7 @@
 </script>
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="description" content="札幌市清田区平岡の理容室（床屋）HAIR GROOVY AMIGO（ヘア・グルービー・アミーゴ）。1998年開業。学割・65歳以上の割引あり。予約優先、マンツーマン接客。火曜日、営業してます（月曜日・第3火曜日は定休日）。駐車場2台。お支払いは現金のみ。ご予約は 011-885-2334。">
+<meta name="description" content="札幌市清田区平岡の理容室（床屋）HAIR GROOVY AMIGO（ヘア・グルービー・アミーゴ）。1998年開業。学割・65歳以上の割引あり。火曜日、営業してます（月曜日・第3火曜日は定休日）。駐車場2台。お支払いは現金のみ。ご予約は 011-885-2334。">
 <meta name="theme-color" content="#0f0f10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -542,6 +542,20 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
   .callbar svg{width:22px;height:22px}
   .callbar .num{font-size:25px;font-weight:800}
 }
+/* 12/22 ハンコの動きがスマホの画面の外にはみ出さないように */
+.coupon{overflow-x:clip}
+/* 12/22 タイトルロゴをシンプルに（お父さんの希望） */
+.plate{border-top:0;max-width:720px;padding:58px 56px 52px}
+.plate h1{font-weight:500;font-size:clamp(38px,4.6vw,60px);line-height:1.2;letter-spacing:.08em;margin:20px 0 0;color:#fff}
+.plate h1 span{display:inline;font-size:inherit;font-weight:inherit}
+.plate h1:after{content:"";display:block;width:44px;height:3px;background:var(--red);margin:22px auto 0}
+.plate .kana{margin-top:20px}
+.plate .cta{margin-top:36px}
+@media (max-width:900px){
+  .plate{padding:44px 22px 38px}
+  .plate h1{font-size:min(11vw,48px)}
+  .plate h1 span{display:block}
+}
 </style>
 </head>
 <body>
@@ -575,9 +589,8 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
   <div class="center">
     <div class="plate">
       <p class="area">札幌市清田区平岡の理容室</p>
-      <h1><span>HAIR GROOVY</span><strong>AMIGO</strong><em class="sr">札幌市清田区平岡の理容室</em></h1>
+      <h1><span>HAIR GROOVY</span> <span>AMIGO</span><em class="sr">札幌市清田区平岡の理容室</em></h1>
       <p class="kana">ヘア・グルービー・アミーゴ</p>
-      <p class="copy">予約優先、マンツーマン接客</p>
       <div class="cta">
         <a class="tel" href="tel:0118852334"><svg class="i"><use href="#i-tel"/></svg><span class="lb">お電話でご予約</span><span class="num">011-885-2334</span></a>
         <span class="today" id="today"><i></i><span></span></span>
@@ -587,7 +600,7 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
   <div class="scroll">SCROLL</div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="track" id="track"><span>予約優先、マンツーマン接客</span><span>おかげさまで28年</span><span>学生、65歳以上の方、割引メニューあります</span><span>駐車場2台</span><span>ご来店お待ちしております</span></div></div>
+<div class="band" aria-hidden="true"><div class="track" id="track"><span>おかげさまで28年</span><span>学生、65歳以上の方、割引メニューあります</span><span>駐車場2台</span><span>ご来店お待ちしております</span></div></div>
 
 <section class="dark" id="hours"><div class="wrap">
   <div class="head rv"><p class="label">OPEN</p><h2>営業時間・お休み</h2></div>
@@ -615,16 +628,15 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
 <section class="about light" id="about"><div class="wrap grid">
   <div class="rv">
     <p class="label">ABOUT</p>
-    <h2><span class="mask"><span>マンツーマン接客で</span></span><span class="mask"><span>個室のような</span></span><span class="mask"><span>くつろげる空間です。</span></span></h2>
-    <p class="lead">完全予約制ではありませんが、予約優先になります。<br>お気軽にお電話下さい。</p>
+    <h2><span class="mask"><span>個室のような</span></span><span class="mask"><span>くつろげる空間です。</span></span></h2>
     <p class="note">おかげさまで、11月でお店は28年になりました。いつもありがとうございます。これからもよろしくお願いします。</p>
     <p class="note">学生、65歳以上の方、割引メニューあります。親子でのご来店もお待ちしております。</p>
+    <p class="note">完全予約制ではありませんが、予約優先になります。お気軽にお電話下さい。</p>
     <p class="years rv"><small>おかげさまで</small><span class="cnt" id="years">28</span><small>年</small></p>
     <div class="since"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><b>SINCE 1998</b><small>1998年11月1日 開業・おかげさまで28年</small></div></div>
   </div>
   <ul class="feat">
-    <li class="rv"><span class="n">1<small>対</small>1</span><div><b>マンツーマン接客</b><span>個室のようなくつろげる空間です。</span></div></li>
-    <li class="rv"><span class="n">TEL</span><div><b>予約優先</b><span>ご予約はお電話で。011-885-2334</span></div></li>
+    <li class="rv"><span class="n">TEL</span><div><b>ご予約はお電話で</b><span>011-885-2334（マンツーマンでご案内します）</span></div></li>
     <li class="rv"><span class="n">2<small>台</small></span><div><b>駐車場あり</b><span>お車で来られる方もどうぞ。</span></div></li>
   </ul>
 </div></section>
@@ -632,7 +644,7 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
 <section class="shop" id="shop"><div class="wrap">
   <div class="head rv"><p class="label">SHOP</p><h2>お店のなか</h2><p>赤いイスが目印の店内と、マンガやテレビのある待合スペースです。</p></div>
   <div class="photos">
-    <figure class="pf"><div class="ph"><img src="img/shop-2.jpg" alt="赤いイスが並ぶ店内" loading="lazy" data-par=".06"></div><figcaption><b>店内</b><span>マンツーマン接客でご案内します。</span></figcaption></figure>
+    <figure class="pf"><div class="ph"><img src="img/shop-2.jpg" alt="赤いイスが並ぶ店内" loading="lazy" data-par=".06"></div><figcaption><b>店内</b><span>赤いイスが並びます。</span></figcaption></figure>
     <figure class="pf"><div class="ph"><img src="img/shop-3.jpg" alt="マンガの棚とテレビ、赤いソファの待合スペース" loading="lazy" data-par=".1"></div><figcaption><b>待合スペース</b><span>マンガやテレビもあります。</span></figcaption></figure>
     <figure class="pf"><div class="ph sv"><iframe src="https://www.google.com/maps/embed?pb=!4v1797388217579!6m8!1m7!1sggx91s7IgFb03Y42M5AuEg!2m2!1d43.00350139191459!2d141.4564871533375!3f167!4f7!5f2.6" title="HAIR GROOVY AMIGO の外観（Googleストリートビュー）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption><b>外観</b><span>赤い「AMIGO」の看板が目印です。<br><a class="svlink" href="https://www.google.com/maps/@43.0035014,141.4564872,3a,60y,170h,90t/data=!3m6!1e1!3m4!1sggx91s7IgFb03Y42M5AuEg!2e0!7i16384!8i8192" target="_blank" rel="noopener">ストリートビューで見る（2025年6月）</a></span></figcaption></figure>
   </div>
@@ -717,7 +729,7 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
   <div class="wrap">
     <p class="label">RESERVE</p>
     <h2>ご予約は、お電話で。</h2>
-    <p>完全予約制ではありませんが、予約優先になります。<br>お気軽にお電話下さい。ご来店お待ちしております。</p>
+    <p>お気軽にお電話下さい。ご来店お待ちしております。</p>
     <ol class="flow">
       <li><b>1</b><span>お電話する</span><small>011-885-2334</small></li>
       <li><b>2</b><span>お名前とご希望の日時を伝える</span><small>クーポンの方は「クーポン見ました」</small></li>
@@ -848,10 +860,6 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
     box.insertAdjacentHTML('beforeend', h);
   }
 
-
-  // AMIGO の文字が1文字ずつ跳ねて出る
-  const am = document.querySelector('.plate h1 strong');
-  if (am) { am.innerHTML = [...am.textContent].map((c, i) => '<span class="ch" style="transition-delay:' + (1.5 + i * .09) + 's">' + c + '</span>').join(''); am.setAttribute('aria-label', 'AMIGO'); }
 
   // 上の細いサインポール色の線＝どこまで読んだか
   const pg = document.getElementById('progress');

@@ -252,6 +252,11 @@ a{color:inherit;text-decoration:none}
 .vals .ser{font-size:30px;color:var(--gold-l);line-height:1}
 .vals b{display:block;font-family:var(--min);font-weight:600;font-size:19px;margin-bottom:4px}
 .vals span{font-size:13.5px;color:#DCD6CE}
+.ab .me{margin:clamp(36px,4vw,56px) 0 0;width:min(300px,72%)}
+.ab .me img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid rgba(246,241,234,.45);box-shadow:0 24px 50px -24px rgba(0,0,0,.55)}
+.ab .me figcaption{margin-top:16px;font-family:var(--min);font-weight:600;font-size:15px;letter-spacing:.08em;color:#F6F1EA}
+.ab .me figcaption span{display:block;margin-top:6px;white-space:nowrap;font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.12em;color:#E3DED6}
+@media (max-width:860px){.ab .me{width:180px;margin-top:28px}}
 .about .who{margin-top:40px;font-size:12px;letter-spacing:.2em;color:#E3DED6}
 @media (max-width:860px){.ab{grid-template-columns:1fr}}
 
@@ -540,6 +545,7 @@ html.tour{overscroll-behavior:none}
 .t-ctp .ln{width:56px;height:1px;margin:18px auto 14px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff,rgba(255,255,255,0));box-shadow:0 0 10px rgba(190,220,255,.75)}
 .t-ctp .s{line-height:1.9}.t-ctp .s+.s{margin-top:10px}
 .t-ab{width:min(540px,100%)!important}
+.t-ow .me{display:block;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 26px -10px rgba(20,30,45,.45)}
 .t-ctp{word-break:auto-phrase;text-wrap:pretty}
 .t-p.t-ab .h.jp{font-size:clamp(21px,1.95vw,27px)}
 .t-ow{width:min(520px,100%)!important}
@@ -859,7 +865,7 @@ html.tour{overscroll-behavior:none}
 <section class="sec works" id="works">
   <div class="wrap">
     <div class="head"><span class="no">01</span><h2 class="rv">Selected <span class="it">Works</span></h2><span class="jp rv d1">制作作品</span></div>
-    <p class="intro rv">業種ごとに、写真の切り取り方・文字・色を変えています。<br>すべて、架空のお店を想定したコンセプト作品です。実在のお店の制作実績ではありません。</p>
+    <p class="intro rv">業種ごとに、写真の切り取り方・文字・色を変えています。<br>「実際のお店の公式サイト」と書いたもの以外は、架空のお店を想定したコンセプト作品です。</p>
     <div id="worklist"></div>
     <p class="more rv">実際の制作では、お店の写真と言葉で、お店ごとに作ります。</p>
   </div>
@@ -871,7 +877,10 @@ html.tour{overscroll-behavior:none}
   <div class="wrap">
     <div class="head"><span class="no">02</span><h2 class="rv">About</h2><span class="jp rv d1">YUKI WEB について</span></div>
     <div class="ab">
+      <div>
       <div class="big rv">Yuki<br><span class="it">Web.</span></div>
+      <figure class="me rv d1"><img src="img/me.jpg" width="720" height="720" alt="YUKI WEB の松本 悠生" loading="lazy" decoding="async"><figcaption>松本 悠生<span>制作も、やりとりも、ひとりで。</span></figcaption></figure>
+      </div>
       <div>
         <div class="state rv">ひとりで営む、<br>小さなWebデザイン<br class="sp">スタジオです。</div>
         <p class="intro rv d1" id="introTx"></p>
@@ -902,7 +911,7 @@ html.tour{overscroll-behavior:none}
         <p class="why" id="whyTx"></p>
         <dl>
           <div><dt>月額の制作費</dt><dd>なし</dd></div>
-          <div><dt>ドメイン費用</dt><dd>お店のご負担（実費）<small>年2,000円ほどが目安で、ドメインによって変わります。お店の名義で取得・管理するので、ずっとお店のものです。</small></dd></div>
+          <div><dt>公開後の費用</dt><dd>0円から<small>無料のURLで公開できます。「.com」などの独自ドメインをご希望の場合だけ、年2,000円ほどの実費がかかります。</small></dd></div>
           <div><dt>無料修正</dt><dd>公開前に2回まで</dd></div>
           <div><dt>お支払い</dt><dd>完成後<small>完成したサイトをご確認いただき、ご納得いただけた場合のみ。</small></dd></div>
           <div><dt>制作期間</dt><dd>原則7〜14日<small>必要な情報・写真・素材がそろってから。</small></dd></div>
@@ -957,9 +966,11 @@ html.tour{overscroll-behavior:none}
 /* ===== 中身（ここを直せば、サイトに反映される） ===== */
 const WORKS = [
   // id: 画像の名前（img/w/<id>-pc.jpg と -sp.jpg）, href: 作品ページ, tone: 作品ごとの舞台の色, mood: 世界観を表す言葉, glow: ギャラリーで壁にうつる光の色（glow2 = 床の色）
-  // 実際に担当したお店を載せるときは real:true を付ける（「実際に担当」と表示される）。付けないものは「架空のお店・コンセプト作品」と表示される
+  // 実際に担当したお店を載せるときは real:true を付ける（「実際のお店の公式サイト」と表示される）。付けないものは「架空のお店・コンセプト作品」と表示される
   { id:'noire',  href:'noire/',        jp:'NOIRÉ', mood:'黒 ・ 深紅 ・ 高級感', glow:'182,28,46', en:'Nail atelier, Ginza', kind:'ネイルアトリエ', tone:'linear-gradient(150deg,#2B1416,#0C0909)', feature:true,
     text:'スクロールに合わせて、光が爪の上を流れる。動きで見せる、高級店のページ。開いた瞬間から、お店の世界に入ってもらう作りです。' },
+  { id:'amigo',  href:'https://hair-groovy-amigo.pages.dev/', jp:'AMIGO', mood:'赤 ・ 黒 ・ サインポール', glow:'214,44,50', en:'Barber — HAIR GROOVY AMIGO', kind:'理容室', tone:'linear-gradient(160deg,#A8262C,#161314)', real:true,
+    text:'実際に営業している理容室の公式サイトです。営業日のカレンダーと料金をすぐ見られるようにして、電話の予約までを短くしました。' },
   { id:'elan',   href:'works/elan/',   jp:'ÉLAN BEAUTY', mood:'日差し ・ テラコッタ ・ バター色', glow:'240,200,140', en:'Maison de soin — Skin & Hair', kind:'ビューティーサロン', tone:'linear-gradient(160deg,#F0DDA8,#A9412A)',
     text:'日差しの似合う肌と髪のサロン。色を大きく切りかえながら、メニューは4つ、時間と料金（例）を並べて。ご来店の流れも、写真で先に見せています。' },
   { id:'migiwa', href:'works/migiwa/', jp:'汀', mood:'海 ・ 夕暮れ ・ 静けさ', glow:'238,178,148', glow2:'96,132,172', en:'Seaside inn — TEI', kind:'海辺の宿', tone:'linear-gradient(160deg,#9FB1BE,#3F5361)',
@@ -982,13 +993,13 @@ const STEPS = [
   ['お支払いの確認後に公開','お店専用のアドレスで公開します。'],
 ];
 const QA = [
-  ['本当に20,000円で制作できますか？','はい。制作費は20,000円（税込）です。このほか、ドメインの取得・更新費用（年2,000円ほどが目安）を、お店にご負担いただきます。','※大幅な仕様変更・追加機能は、別途お見積もりとなります。'],
-  ['月額費用はありますか？','月額の制作費はかかりません。ドメインの更新費用など、公開に必要な費用は、ご相談の際に先にご説明します。',''],
+  ['本当に20,000円で制作できますか？','はい。制作費は20,000円（税込）です。無料のURLで公開する場合、このほかの費用は今のところかかりません。','※大幅な仕様変更・追加機能は、別途お見積もりとなります。'],
+  ['月額費用はありますか？','かかりません。無料のURLで公開する場合、公開後の費用も今のところ0円です。',''],
   ['制作期間はどれくらいですか？','必要な情報・写真・素材がすべてそろってから、原則7〜14日です。ご確認や素材のご準備に時間がかかった場合は、その分延びます。',''],
   ['修正はできますか？','公開前の無料修正は2回まで承ります。一緒に確認しながら仕上げます。','※大幅な仕様変更・追加機能は、別途お見積もりとなります。'],
   ['スマートフォンに対応していますか？','はい。スマートフォンで見やすいことを一番に作っています。パソコンでもきれいに表示されます。',''],
   ['ご納得いただけなかった場合は？','料金はかかりません。サイトは公開せず、納品もしません。ご納得いただけた場合のみ、お支払いを確認してから公開します。',''],
-  ['ドメイン費用はどうなりますか？','お店の名義で取得・管理し、取得・更新の費用はお店のご負担です（年2,000円ほどが目安。ドメインによって変わります）。取得や設定は、こちらでサポートします。',''],
+  ['独自ドメインは必要ですか？','なくても大丈夫です。基本は、お店の名前を入れた無料のURLで公開します。名刺や看板にURLを載せたい場合などは、「.com」などの独自ドメインも選べます（お店の名義で取得、年2,000円ほどが目安）。',''],
 ];
 /* 自己紹介（About）。※いまは仮の文章。年齢・出身は入れていない */
 const INTRO = 'YUKI WEB は、松本 悠生がひとりで作っています。小さなお店の魅力を、Webでちゃんと伝えたい。そう思って、ホームページを作っています。最初のご相談から公開まで、同じひとりが担当します。';
@@ -1000,7 +1011,7 @@ const VALUES = [
 ];
 /* 作るもの・料金（Service） */
 const INCL = [['スマホで見やすい1ページ','One page'],['メニュー・料金・アクセス・営業日','Contents'],['LINE・インスタ・電話への予約ボタン','Booking'],['お店専用アドレスの取得・設定サポート','Domain'],['広告の表示なし','No ads']];
-const TERMS = [['月額の制作費','なし'],['ドメイン費用','お店のご負担（実費）'],['無料修正','公開前に2回まで'],['お支払い','完成後・ご納得いただけてから'],['制作期間','原則7〜14日']];   // 3D の料金の板に出る。くわしい説明は下の HTML（.price）に
+const TERMS = [['月額の制作費','なし'],['公開後の費用','0円から（無料のURL）'],['無料修正','公開前に2回まで'],['お支払い','完成後・ご納得いただけてから'],['制作期間','原則7〜14日']];   // 3D の料金の板に出る。くわしい説明は下の HTML（.price）に
 const WHY = 'いまは実績を増やしている段階のため、この価格でお受けしています。';
 
 /* ===== 組み立て ===== */
@@ -1013,7 +1024,7 @@ document.getElementById('worklist').innerHTML = WORKS.map((w,i)=>`
     <div class="txt">
       <div class="fig rv">Fig. ${String(i+1).padStart(2,'0')} — ${w.en}</div>
       <h3 class="rv d1">${w.jp}</h3>
-      <div class="kind rv d1"><span>${w.kind}</span>${w.real ? '<span class="real">実際に担当</span>' : '<span>架空のお店・コンセプト作品</span>'}</div>
+      <div class="kind rv d1"><span>${w.kind}</span>${w.real ? '<span class="real">実際のお店の公式サイト</span>' : '<span>架空のお店・コンセプト作品</span>'}</div>
       <p class="rv d2">${w.text}</p>
       <a class="tlink rv d2" href="${w.href}">サイトを見る<span class="ar">→</span></a>
     </div>
