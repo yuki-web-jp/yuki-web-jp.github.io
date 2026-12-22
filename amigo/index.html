@@ -604,9 +604,9 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
       <p class="memo">第3火曜日のほかの火曜日は、営業しています。</p>
     </div>
   </div>
-  <div class="news rv" id="news" data-until="2027-01-01">
+  <div class="news rv" id="news" data-until="2027-01-05">
     <p class="news-h">今月のお知らせ<small>2026.12.01</small></p>
-    <p class="body">通常通りの月曜日と第3火曜日がお休みです。<br>大晦日の31日は午前中のみ営業します。<br>週末、年末の予約は混雑が予想されますので、早めの予約お願いします。</p>
+    <p class="body">通常通りの月曜日と第3火曜日がお休みです。<br>大晦日の31日は午前中のみ営業します。<br>年始は1月1日〜4日がお休みで、5日（火）から営業します。<br>週末、年末の予約は混雑が予想されますので、早めの予約お願いします。</p>
     <p class="body news-sub">毎月のお休みは、インスタグラムと公式LINEでもお知らせしています。</p>
     <div class="sns"><a class="ig" href="https://www.instagram.com/hair_groovy_amigo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 2.8c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9.1 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8C4.4 4.2 5.6 3 8.2 2.9c1-.1 1.3-.1 3.8-.1zM12 1c-2.6 0-2.9 0-3.9.1C4.6 1.2 2.6 3.2 2.4 6.7 2.3 7.7 2.3 8 2.3 10.6v2.8c0 2.6 0 2.9.1 3.9.2 3.5 2.2 5.5 5.7 5.7 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.5-.2 5.5-2.2 5.7-5.7.1-1 .1-1.3.1-3.9v-2.8c0-2.6 0-2.9-.1-3.9-.2-3.5-2.2-5.5-5.7-5.7C14.9 1 14.6 1 12 1z"/></svg>Instagram</a><a class="ln" data-line href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/></svg>公式LINE</a></div>
   </div>
@@ -685,9 +685,9 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
 </div></section>
 
 <section class="light" id="calendar"><div class="wrap">
-  <div class="head rv"><p class="label">CALENDAR</p><h2>営業カレンダー</h2><p>赤い日がお休みです（毎週月曜日・第3火曜日）。臨時のお休みは、毎月インスタグラムでお知らせしています。</p></div>
+  <div class="head rv"><p class="label">CALENDAR</p><h2>営業カレンダー</h2><p>赤い日がお休みです（毎週月曜日・第3火曜日・年始など）。臨時のお休みは、毎月インスタグラムでお知らせしています。</p></div>
   <div class="cal-grid" id="cals"></div>
-  <div class="legend"><span><i style="background:var(--red)"></i>定休日</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>今日</span><span><i style="box-shadow:inset 0 0 0 3px var(--red)"></i>午前中のみ営業</span></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>お休み</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>今日</span><span><i style="box-shadow:inset 0 0 0 3px var(--red)"></i>午前中のみ営業</span></div>
 </div></section>
 
 
@@ -806,7 +806,7 @@ blockquote cite{margin-top:14px;font-style:normal;font-size:14px;color:var(--mut
   document.querySelectorAll('[data-line]').forEach(a => { if (LINE_URL) a.href = LINE_URL; else { a.classList.add('wait'); a.insertAdjacentHTML('beforeend', '<small>（準備中）</small>'); a.removeAttribute('href'); } });
 
   // 特別な日（ここを書きかえる）: 'am' = 午前中のみ営業 / 'off' = 臨時のお休み
-  const SPECIAL = {'2026-12-31':'am'};
+  const SPECIAL = {'2026-12-31':'am', '2027-01-01':'off', '2027-01-02':'off', '2027-01-03':'off'};
   const key = (y, m, d) => y + '-' + String(m + 1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
   const closed = (y, m, d) => { if (SPECIAL[key(y,m,d)] === 'off') return true; const w = new Date(y, m, d).getDay(); return w === 1 || (w === 2 && Math.ceil(d / 7) === 3); };
   // 今日の営業（札幌の時刻で、1分ごとに書きかえる）
